@@ -11,14 +11,14 @@
 #include "pch.h"
 #include "OctopusBoss.h"
 #include "Tentacle.h"
-#include "Patterns/SwayPattern.h"
+#include "Patterns/GroundEruptPattern.h"
 
 /// <summary>
 /// コンストラクタ
 /// </summary>
 OctopusBoss::OctopusBoss()
 	: Boss{ MAX_HP }
-	, m_pattern { std::make_unique<SwayPattern>() }
+	, m_pattern { std::make_unique<GroundEruptPattern>() }
 {
 	// 触手を1本生成して登録
 	//auto tentacle = std::make_unique<Tentacle>(/* 付け根の座標など */);
@@ -35,25 +35,7 @@ OctopusBoss::OctopusBoss()
 
 	// すべての設定が終わった最後の1行で std::move を呼ぶのが鉄則
 	m_tentacles.push_back(std::move(tentacle));
-
-
-
-
-
-	// ステップ2確認用：地面の固定位置に真上向きの触手を1本入れる
-	const float testRootX = 640.0f; // 確認用のX座標（画面の中ほどなど適当な値）
-	const Vector2D eruptRoot{ testRootX, GROUND_Y };
-
-	auto eruptTentacle = std::make_unique<Tentacle>(eruptRoot, ERUPT_SEGMENT_COUNT);
-	eruptTentacle->SetObserver(this);
-
-	// DXライブラリはY下向きなので、真上は -π/2（GameMath.h の π 定数があればそれを使用）
-	constexpr float PI_F = 3.14159265f;
-	eruptTentacle->SetRootAngle(-PI_F * 0.5f);
-
-	m_eruptTentacles.push_back(std::move(eruptTentacle));
 }
-
 
 
 
@@ -102,6 +84,12 @@ void OctopusBoss::Render() const
 	}
 
 	// 地面から生える触手
+	if (m_stage == Stage::Attack
+		&& m_pattern != nullptr)
+	{
+		m_pattern->Render();
+	}
+
 	for (const auto& tentacle : m_eruptTentacles)
 	{
 		tentacle->Render();
@@ -227,12 +215,12 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 		if (m_pattern != nullptr)// 空じゃなかったら
 		{
 			// パターンの更新
-			m_pattern->Update(elapsedTime, m_tentacles, GetTargetPosition());
+			m_pattern->Update(elapsedTime, m_eruptTentacles, GetTargetPosition());
 
 			// パターンが終わったら
 			if (m_pattern->IsFinished())
 			{
-				m_pattern->End(m_tentacles);
+				m_pattern->End(m_eruptTentacles);
 				m_stage = Stage::Chance;
 				m_stageTimer = CHANCE_TIME;
 			}
@@ -260,7 +248,7 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 					m_stage = Stage::Attack;
 					if (m_pattern != nullptr) // 空じゃなかったら
 					{
-						m_pattern->Start(m_tentacles, GetTargetPosition());
+						m_pattern->Start(m_eruptTentacles, GetTargetPosition());
 					}
 					break;
 				}
@@ -273,7 +261,7 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 				case Stage::Retreat:
 				{
 					// 画面の外にいるうちに、壊れた節を元に戻す
-					for (auto& tentacle : m_tentacles)
+					for (auto& tentacle : m_eruptTentacles)
 					{
 						if (tentacle != nullptr) // 空じゃなかったら
 						{

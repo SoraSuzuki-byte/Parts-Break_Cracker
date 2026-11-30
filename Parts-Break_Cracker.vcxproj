@@ -143,6 +143,7 @@
     <ClCompile Include="Game\Boss\Boss.cpp" />
     <ClCompile Include="Game\Boss\BossPart.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusBoss.cpp" />
+    <ClCompile Include="Game\Boss\OctopusBoss\Patterns\GroundEruptPattern.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\Tentacle.cpp" />
     <ClCompile Include="Game\Boss\States\PartBrokenState.cpp" />
@@ -173,6 +174,7 @@
     <ClInclude Include="Game\Boss\OctopusBoss\ITentacleObserver.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusBoss.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\Patterns\AttackPattern.h" />
+    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\GroundEruptPattern.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\Tentacle.h" />
     <ClInclude Include="Game\Boss\States\BossPartState.h" />
