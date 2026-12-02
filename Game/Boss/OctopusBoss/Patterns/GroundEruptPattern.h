@@ -36,7 +36,6 @@ private:
 
 
 
-
 	// パターン開始からの経過時間
 	float m_timer{};
 

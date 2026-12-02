@@ -6,6 +6,7 @@
 */
 #include "pch.h"
 #include "GroundEruptPattern.h"
+#include "Game/Screen.h"
 #include "Game/Boss/OctopusBoss/Tentacle.h"
 
 /// <summary>
@@ -17,16 +18,26 @@ void GroundEruptPattern::Start(
 	const Vector2D& playerPos)
 {
 	m_timer = 0.0f;
-
 	m_targetX = playerPos.x;
 
 
 	// 中央のインデックス
 	const float centerIndex = (ERUPT_COUNT - 1) * 0.5f;
+
+	// Playerが画面の右半分にいるか
+	const bool isRightHalf = (playerPos.x >= Screen::WIDTH * 0.5f);
+
 	// 触手のX座標を代入
 	for (int i = 0; i < ERUPT_COUNT; i++)
 	{
-		m_markX[i] = m_targetX + (centerIndex - i) * SPACING_X;
+		float offset = (centerIndex - i) * SPACING_X;
+		if (isRightHalf)
+		{
+			// プレイヤーが画面右半分にいるときは左右の並び順を反転
+			// 左から迫るため
+			offset = -offset;
+		}
+		m_markX[i] = m_targetX + offset;
 	}
 }
 
