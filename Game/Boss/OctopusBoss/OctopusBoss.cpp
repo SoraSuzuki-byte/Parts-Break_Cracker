@@ -35,6 +35,18 @@ OctopusBoss::OctopusBoss()
 
 	// すべての設定が終わった最後の1行で std::move を呼ぶのが鉄則
 	m_tentacles.push_back(std::move(tentacle));
+
+
+	//// 地面から生える触手のプールを生成
+	//m_eruptTentacles.reserve(ERUPT_COUNT);
+	//for (int i = 0; i < ERUPT_COUNT; i++)
+	//{
+	//	auto eruptTentacle = std::make_unique<Tentacle>(
+	//		ERUPT_SEGMENT_COUNT,
+	//		Vector2D(0.0f, 0.0f),// 開始位置は GroundEruptPattern::Start で設定
+	//		-DX_PI_F * 0.5f,// 上向き
+	//		);
+	//}
 }
 
 

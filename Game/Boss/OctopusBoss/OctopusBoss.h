@@ -24,8 +24,11 @@ class OctopusBoss : public Boss, public ITentacleObserver
 private:
 	// 各段階の時間（秒）
 	static constexpr float ENTER_TIME = 1.0f;		// 登場
-	static constexpr float CHANCE_TIME = 3.5f;		// チャンス
+	static constexpr float CHANCE_TIME = 2.0f;		// チャンス
 	static constexpr float RETREAT_TIME = 1.0f;		// 退場
+	// 画面外までの移動距離（ピクセル）
+	static constexpr float OFFSCREEN_DISTANCE = 700.0f; // 触手全体を画面の右端に完全に隠すために必要な横移動の量
+
 
 	// 最初に作った触手の部位数
 	static constexpr int SEGMENT_COUNT = 12;
@@ -33,8 +36,9 @@ private:
 	// 地面から生える触手の部位数
 	static constexpr int ERUPT_SEGMENT_COUNT = 6;
 
-	// 画面外までの移動距離（ピクセル）
-	static constexpr float OFFSCREEN_DISTANCE = 700.0f; // 触手全体を画面の右端に完全に隠すために必要な横移動の量
+	// 地面から生える触手の数
+	static constexpr int ERUPT_COUNT = 5;
+
 
 	/// <summary>
 	/// ボスの行動段階（1サイクルの流れ）
@@ -89,6 +93,11 @@ public:
 	// ITentacleObserver からのオーバーライド（
 	// 部位が1つ壊れたときに呼ばれる）
 	void OnSegmentBroken() override;
+
+	// 地面から生える触手リストの取得
+	const std::vector<std::unique_ptr<Tentacle>>& GetEruptTentacles() const { return m_eruptTentacles; }
+
+
 
 #pragma region 内部実装
 private:

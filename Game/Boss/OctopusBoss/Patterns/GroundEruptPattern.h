@@ -34,6 +34,17 @@ private:
 	// 触手同士の距離間隔
 	static constexpr float SPACING_X = 150.0f;
 
+	// 出現時の伸びる時間
+	static constexpr float GROW_TIME = 0.3f;
+
+	// 伸び始めも含め、攻撃判定の継続時間
+	static constexpr float ATTACK_TIME = 1.0f;
+
+	// 待機時間
+	static constexpr float WAIT_TIME = 2.0f;
+
+	// 縮んで地面に戻る時間
+	static constexpr float SHRINK_TIME = 0.3f;
 
 
 	// パターン開始からの経過時間
