@@ -19,6 +19,10 @@ class JumpState : public AirState
 public:
 	void Enter(Player& player) override;
 	unsigned int GetBodyColor() const override;
+
+	// このStateで再生するアニメ
+	virtual sora::AnimationID GetAnimationID() const { return sora::AnimationID::SlimeJump; }
+
 	const wchar_t* GetName() const override { return L"Jump"; }
 };
 

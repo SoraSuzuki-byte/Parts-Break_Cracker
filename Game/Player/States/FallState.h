@@ -16,6 +16,9 @@
 class FallState : public AirState
 {
 public:
+	// このStateで再生するアニメ
+	sora::AnimationID GetAnimationID() const override { return sora::AnimationID::SlimeFall; }
+
 	unsigned int GetBodyColor() const override;
 	const wchar_t* GetName() const override { return L"Fall"; }
 };

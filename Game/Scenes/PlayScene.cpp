@@ -23,7 +23,7 @@
 PlayScene::PlayScene(GameContext& gameContext)
     : m_gameContext{ gameContext }
 {
-    m_player = std::make_unique<Player>();
+    m_player = std::make_unique<Player>(gameContext);
 }
 
 /// <summary>

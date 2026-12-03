@@ -22,6 +22,10 @@ public:
 	PlayerState* Update(Player& player, float elapsedTime) override;
 	//unsignedは、「負の数を扱わない」
 	unsigned int GetBodyColor() const override;
+
+	// このStateで再生するアニメ
+	sora::AnimationID GetAnimationID() const override { return sora::AnimationID::SlimeIdle; }
+
 	const wchar_t* GetName() const override { return L"Idle"; }
 };
 

@@ -20,6 +20,11 @@ class RunState : public PlayerState
 public:
 	void Enter(Player& player) override;
 	PlayerState* Update(Player& player, float elapsedTime) override;
+
+	// このStateで再生するアニメ
+	sora::AnimationID GetAnimationID() const override { return sora::AnimationID::SlimeRun; }
+
+
 	unsigned int GetBodyColor() const override;
 	const wchar_t* GetName() const override { return L"Run"; }
 };

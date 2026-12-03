@@ -10,7 +10,7 @@
 
 // 前方宣言
 class SceneManager;
-class GameContext;
+struct GameContext;
 
 // クラスの定義
 class TitleScene final // 「final」を付ければ、もし　このクラスの派生クラスを作っちゃっても、コンパイラでエラーにしてくれる

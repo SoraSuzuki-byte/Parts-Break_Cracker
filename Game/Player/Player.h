@@ -22,6 +22,8 @@
 #include "Game/Player/States/AttackState.h"
 #include "Game/Player/States/FallState.h"
 
+#include "Game/Common/Animator.h"
+struct GameContext;
 
 // クラスの定義 ===============================================================
 /**
@@ -66,11 +68,15 @@ private:
 	PlayerState* m_state{nullptr}; ///< 現在の状態
 
 
+	// アニメーションの管理クラス
+	Animator m_animator;
 
+	// ゲームコンテキストのリファレンス　（インスタンス・実体ではない
+	GameContext& m_gameContext;
 // メンバ関数の宣言 -------------------------------------------------
 public:
 // コンストラクタ / デストラクタ
-	Player();
+	Player(GameContext& gameContext);
 	~Player();
 // 操作
 public:

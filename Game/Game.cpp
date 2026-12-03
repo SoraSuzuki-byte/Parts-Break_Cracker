@@ -38,6 +38,11 @@ void Game::Initialize()
     {
         m_resourceManager.LoadGraphics(entry.id, entry.path);
     }
+    // アニメーションを読み込んで登録
+    for (const auto& e : sora::ANIMATION_TABLE)
+    {
+        m_resourceManager.LoadDivGraphics(e);
+    }
 
     // デバッグ描画フラグを初期化する
     m_isDebugDraw = false;

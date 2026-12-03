@@ -19,6 +19,21 @@ namespace sora
         // ResourceTable.hの　GraphicsEntryに一行。 
     };
     
+
+    // アニメーション(分割画像)ID
+        enum class AnimationID : uint16_t
+    {
+        SlimeIdle,
+        SlimeAttack,
+        SlimeRun,
+        SlimeJump,
+		SlimeFall,
+        // 追加するときは この場所と
+        // ResourceTable.hの ANIMATION_TABLE に一行。
+    };
+
+
+
     // サウンドID
     enum class BgmID : uint8_t
     {

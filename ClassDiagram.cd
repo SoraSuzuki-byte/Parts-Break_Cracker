@@ -24,7 +24,7 @@
   <Class Name="ResourceManager" Collapsed="true">
     <Position X="17.25" Y="1.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAIAAAAAAAAAAAGAAAAAwAAAAAAAAgAAAIAAA=</HashCode>
+      <HashCode>AAAAAACAIAIAAAAAAAAAGAAIAAwAAAAAAAAgAAAIAAA=</HashCode>
       <FileName>Game\Common\ResourceManager.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -66,7 +66,7 @@
   <Class Name="Player" Collapsed="true">
     <Position X="15.5" Y="1.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>iCQhggQHACgJBSAAMCQEAgBAwAZIKkghYBEgiQABIRg=</HashCode>
+      <HashCode>iCQhigQHACgJBSAAMCQEAgBAwAZIKkghYBEgiQABIRg=</HashCode>
       <FileName>Game\Player\Player.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -80,42 +80,42 @@
   <Class Name="AttackState" Collapsed="true">
     <Position X="9.5" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAgAAAAAAAAAAAAAAAAAAAEAAAAIAAAEAAABAQ=</HashCode>
+      <HashCode>BAQAAAAgAAAAAAAAAAAAAAAAAAAEAAAAIAAAEAgABEQ=</HashCode>
       <FileName>Game\Player\States\AttackState.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="FallState" Collapsed="true">
     <Position X="5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAABAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAABEA=</HashCode>
       <FileName>Game\Player\States\FallState.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="IdleState" Collapsed="true">
     <Position X="0.5" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAEAAABAA=</HashCode>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAEAAABEA=</HashCode>
       <FileName>Game\Player\States\IdleState.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="JumpState" Collapsed="true">
     <Position X="7.25" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAEAAABAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAEAAABEA=</HashCode>
       <FileName>Game\Player\States\JumpState.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="RunState" Collapsed="true">
     <Position X="2.75" Y="1.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAEAAABAA=</HashCode>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAEAAABEA=</HashCode>
       <FileName>Game\Player\States\RunState.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PlayerState" Collapsed="true">
     <Position X="5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAgAAABAAAAAAAAAAAAAAAEAAAAIAAAEAAABAA=</HashCode>
+      <HashCode>BAQAAAAgAAABAAAAAAAAAAAAAAAEAAAAIAAAEAgABEA=</HashCode>
       <FileName>Game\Player\States\PlayerState.h</FileName>
     </TypeIdentifier>
   </Class>
@@ -197,14 +197,14 @@
     </TypeIdentifier>
   </Class>
   <Class Name="AttackPattern" Collapsed="true">
-    <Position X="1.25" Y="0.5" Width="1.5" />
+    <Position X="12" Y="10.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAYAAAAAACAAAAAAAAAAAAAgAAAAAAAABBAAAAAAACA=</HashCode>
+      <HashCode>AAYAAAAAACAAAAAAAAAAABAgAAAAAAAABBAAAAAAACA=</HashCode>
       <FileName>Game\Boss\OctopusBoss\Patterns\AttackPattern.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SwayPattern" Collapsed="true">
-    <Position X="1.25" Y="1.75" Width="1.5" />
+    <Position X="12" Y="12.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAYAAAAAACAAAAAAAAAAAEAAAAAAAAAABAAAAAAAAAQ=</HashCode>
       <FileName>Game\Boss\OctopusBoss\Patterns\SwayPattern.h</FileName>

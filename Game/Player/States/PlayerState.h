@@ -11,6 +11,7 @@
 // 多重インクルードの防止 =====================================================
 #pragma once
 #include <memory>
+#include "Game/Common/ResourceIdentifiers.h"
 
 // クラスの宣言 ===============================================================
 class Player;
@@ -47,6 +48,11 @@ public:
 
 	// 本体の色を取得
 	virtual unsigned int GetBodyColor() const = 0;
+
+	// このStateで再生するアニメ
+	virtual sora::AnimationID GetAnimationID() const = 0;
+	virtual float GetFrameTime() const { return 0.1f; }   // アニメーションの1コマあたりの表示時間（秒）を取得する
+	virtual bool  IsLoopAnimation() const { return true; }// 繰り返し再生するか
 
 	// 状態名を取得（デバッグ表示用）
 	virtual const wchar_t* GetName() const = 0;

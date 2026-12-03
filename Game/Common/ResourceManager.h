@@ -5,13 +5,19 @@
     @date   2026年10月28日
 */
 #pragma once
+#include <vector>
+#include <unordered_map>
 #include "ResourceIdentifiers.h"
+#include "ResourceTable.h"
 
 class ResourceManager
 {
 private:
     // グラフィックスハンドルの連想配列
     std::unordered_map<sora::GraphicsID, int> m_graphicsHandles{};
+    // アニメーション用:1つのIDに複数のハンドル
+    std::unordered_map<sora::AnimationID, std::vector<int>> m_animationHandles{};
+
 public:
     // 処理を書く必要がないため「= default」を使っています
     ResourceManager()  = default; // コンストラクタ
@@ -39,4 +45,14 @@ public:
 
     // 指定のグラフィックスハンドルを、取得する
     int GetGraphicsHandle(sora::GraphicsID id) const ;
+
+
+    // 分割画像を読み込んで登録する（登録済みなら何もしない）
+    bool LoadDivGraphics(const sora::AnimationEntry& entry);
+
+    // すべてのアニメーション用ハンドルを削除する
+    void DeleteAllAnimations();
+
+    // 分割画像のハンドル配列を取得する(未登録なら空の配列)
+    const std::vector<int>& GetAnimationHandles(sora::AnimationID id) const;
 };

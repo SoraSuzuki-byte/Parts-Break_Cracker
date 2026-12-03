@@ -17,8 +17,7 @@ namespace sora
 		GraphicsID id;
 		const wchar_t* path;
 	};
-
-	// ヘッダーに定義を書くので inline（複数の .cpp から読まれても多重定義にならない）
+	// 静止画
 	inline constexpr GraphicsEntry GRAPHICS_TABLE[] =
 	{
 		{ GraphicsID::TridentLogo, SORA_TEXTURE_DIR L"TridentLogo.png" },
@@ -28,7 +27,33 @@ namespace sora
 		// ResourceIdentifiers.hのGraphicsIDのenumに、1行
 		
 	};
+
+
+	struct AnimationEntry
+	{
+		AnimationID id;
+		const wchar_t* path;
+		int allNum;   // 全コマ数
+		int xNum;     // 横の分割数
+		int yNum;     // 縦の分割数
+		int xSize;    // 1コマの幅
+		int ySize;    // 1コマの高さ
+	};
+	// アニメーション
+	inline constexpr AnimationEntry ANIMATION_TABLE[] =
+	{
+		// id                      path                                  all xN yN  w   h
+		{ AnimationID::SlimeIdle,   SORA_TEXTURE_DIR L"SlimeIdle.png",   8,  8, 1,128, 34 },
+		{ AnimationID::SlimeAttack, SORA_TEXTURE_DIR L"SlimeAttack.png", 5,  5, 1, 128, 34 },
+		{ AnimationID::SlimeRun, SORA_TEXTURE_DIR L"SlimeRun.png", 7, 7, 1, 128, 34 },
+		{ AnimationID::SlimeJump, SORA_TEXTURE_DIR L"SlimeJump.png", 13, 13, 1, 128, 62 },
+		{ AnimationID::SlimeFall, SORA_TEXTURE_DIR L"SlimeFall.png", 1, 1, 1, 128, 62 },
+	};
+
+
 }
+	// ヘッダーに定義を書くので inline（複数の .cpp から読まれても多重定義にならない）
+
     // inline について
 	//ヘッダーに定義を書くと、複数の .cpp に取り込まれて多重定義になる。inline はその定義の重複を許可する指定。だから「ヘッダーに定義を書く関数・変数」に付けている。
 	// 

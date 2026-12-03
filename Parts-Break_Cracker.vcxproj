@@ -148,6 +148,7 @@
     <ClCompile Include="Game\Boss\States\PartBrokenState.cpp" />
     <ClCompile Include="Game\Boss\States\PartDamagedState.cpp" />
     <ClCompile Include="Game\Boss\States\PartNormalState.cpp" />
+    <ClCompile Include="Game\Common\Animator.cpp" />
     <ClCompile Include="Game\Common\InputManager.cpp" />
     <ClCompile Include="Game\Common\ResourceManager.cpp" />
     <ClCompile Include="Game\Player\Player.cpp" />
@@ -179,6 +180,7 @@
     <ClInclude Include="Game\Boss\States\PartBrokenState.h" />
     <ClInclude Include="Game\Boss\States\PartDamagedState.h" />
     <ClInclude Include="Game\Boss\States\PartNormalState.h" />
+    <ClInclude Include="Game\Common\Animator.h" />
     <ClInclude Include="Game\Common\GameContext.h" />
     <ClInclude Include="Game\Common\InputManager.h" />
     <ClInclude Include="Game\Common\ResourceIdentifiers.h" />

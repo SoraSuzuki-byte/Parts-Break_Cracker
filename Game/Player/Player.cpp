@@ -12,6 +12,7 @@
 #include "Player.h"
 #include <algorithm>
 
+#include "Game/Common/GameContext.h"
 #include "Game/Screen.h"
 #include "PlayerConstants.h"
 
@@ -21,7 +22,8 @@
 /// <summary>
 /// コンストラクタ
 /// </summary>
-Player::Player()
+Player::Player(GameContext& gameContext)
+	: m_gameContext(gameContext)
 {
 }
 
@@ -48,11 +50,12 @@ void Player::Initialize()
 {
 	m_x = 100.0f + PlayerConstants::HALF_WIDTH;
 	m_y = PlayerConstants::GROUND_Y;
-
 	m_hp = PlayerConstants::MAX_HP;
 
 	// 最初は IdleState
 	ChangeState(&m_idle);
+
+
 }
 
 
@@ -93,6 +96,8 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 	{
 		ChangeState(nextState);
 	}
+	// アニメーションを更新
+	m_animator.Update(elapsedTime);
 
 	// 重力の更新
 	if (!IsGrounded())
@@ -125,24 +130,37 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 /// </summary>
 void Player::Render() const
 {
-	const int left = static_cast<int>(m_x - PlayerConstants::HALF_WIDTH);
-	const int top    = static_cast<int>(m_y - PlayerConstants::HEIGHT);
-	const int right = static_cast<int>(m_x + PlayerConstants::HALF_WIDTH);
-	const int bottom = static_cast<int>(m_y);
+	//const int left = static_cast<int>(m_x - PlayerConstants::HALF_WIDTH);
+	//const int top    = static_cast<int>(m_y - PlayerConstants::HEIGHT);
+	//const int right = static_cast<int>(m_x + PlayerConstants::HALF_WIDTH);
+	//const int bottom = static_cast<int>(m_y);
 
-	// 本体（状態ごとの色）
-	DrawBox(left, top, right, bottom, m_state->GetBodyColor(), TRUE);
+	//// 本体（状態ごとの色）
+	//DrawBox(left, top, right, bottom, m_state->GetBodyColor(), TRUE);
 
-	// 向きがわかる「目」
-	int eyeX = left + 4;        // 左向きのときの位置
-	if (m_facingRight)
+	//// 向きがわかる「目」
+	//int eyeX = left + 4;        // 左向きのときの位置
+	//if (m_facingRight)
+	//{
+	//	eyeX = right - 12;      // 右向きのときの位置
+	//}
+	//DrawBox(eyeX, top + 10, eyeX + 8, top + 18, GetColor(255, 255, 255), TRUE);
+
+
+
+
+	const int handle = m_animator.GetCurrentHandle();
+	if (handle != (-1))
 	{
-		eyeX = right - 12;      // 右向きのときの位置
+		DrawRotaGraph(static_cast<int>(m_x),
+			static_cast<int>(m_y - PlayerConstants::HEIGHT / 2),
+			1.0, 0.0, handle, TRUE);
 	}
-	DrawBox(eyeX, top + 10, eyeX + 8, top + 18, GetColor(255, 255, 255), TRUE);
 
 	// 状態固有の描画（攻撃の判定など）
 	m_state->RenderEffect(*this);
+
+	
 
 
 #ifdef _DEBUG
@@ -181,6 +199,11 @@ void Player::ChangeState(PlayerState* nextState)
 	m_state = nextState;			// ②ポインタの代入
 
 	m_state->Enter(*this);			// ③新しいStateの開始処理を呼ぶ
+
+
+	m_animator.Play(
+		&m_gameContext.m_resourceManager.GetAnimationHandles(m_state->GetAnimationID()),
+		0.1f);
 }
 
 
