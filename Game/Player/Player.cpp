@@ -134,25 +134,6 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 /// </summary>
 void Player::Render() const
 {
-	//const int left = static_cast<int>(m_x - PlayerConstants::HALF_WIDTH);
-	//const int top    = static_cast<int>(m_y - PlayerConstants::HEIGHT);
-	//const int right = static_cast<int>(m_x + PlayerConstants::HALF_WIDTH);
-	//const int bottom = static_cast<int>(m_y);
-
-	//// 本体（状態ごとの色）
-	//DrawBox(left, top, right, bottom, m_state->GetBodyColor(), TRUE);
-
-	//// 向きがわかる「目」
-	//int eyeX = left + 4;        // 左向きのときの位置
-	//if (m_facingRight)
-	//{
-	//	eyeX = right - 12;      // 右向きのときの位置
-	//}
-	//DrawBox(eyeX, top + 10, eyeX + 8, top + 18, GetColor(255, 255, 255), TRUE);
-
-
-
-
 	const int handle = m_animator.GetCurrentHandle();
 	if (handle != (-1))
 	{
@@ -167,22 +148,24 @@ void Player::Render() const
 	
 
 
-#ifdef _DEBUG
-	// 当たり判定の円（確認用。輪郭だけ）
-	const Vector2D bodyCenter = GetBodyCenter();
-	DrawCircle(static_cast<int>(bodyCenter.x),
-		static_cast<int>(bodyCenter.y),
-		static_cast<int>(GetBodyRadius()),
-		GetColor(255, 255, 255),
-		FALSE);
-#endif
 
-	// デバッグ表示
-	DrawString(10, 10, L"State:", GetColor(255, 255, 255));
-	DrawString(70, 10, m_state->GetName(), GetColor(255, 255, 255));
-	DrawFormatString(10, 50, GetColor(255, 255, 255), L"VelX: %.1f", m_velocityX);
-	DrawFormatString(10, 100, GetColor(255, 255, 255), L"VelY: %.1f", m_velocityY);
-	DrawFormatString(10, 150, GetColor(255, 255, 255), L"HP: %d", m_hp);
+	// デバッグ描画
+	if (m_gameContext.m_isDebugDraw)
+	{
+		// 当たり判定の円（確認用。輪郭だけ）
+		const Vector2D bodyCenter = GetBodyCenter();
+		DrawCircle(static_cast<int>(bodyCenter.x),
+			static_cast<int>(bodyCenter.y),
+			static_cast<int>(GetBodyRadius()),
+			GetColor(255, 255, 255),
+			FALSE);
+
+		DrawString(10, 10, L"State:", GetColor(255, 255, 255));
+		DrawString(70, 10, m_state->GetName(), GetColor(255, 255, 255));
+		DrawFormatString(10, 50, GetColor(255, 255, 255), L"VelX: %.1f", m_velocityX);
+		DrawFormatString(10, 100, GetColor(255, 255, 255), L"VelY: %.1f", m_velocityY);
+		DrawFormatString(10, 150, GetColor(255, 255, 255), L"HP: %d", m_hp);
+	}
 }
 
 
