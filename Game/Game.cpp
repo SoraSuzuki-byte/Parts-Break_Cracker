@@ -55,6 +55,10 @@ void Game::Initialize()
     m_sceneManager->Initialize();
 }
 
+
+
+
+
 /// <summary>
 /// 更新
 /// </summary>
@@ -65,6 +69,9 @@ void Game::Update(float elapsedTime)
     // キートリガーの取得
     const auto& keyTrigger = m_inputManager.GetKeyTrigger();
 
+    // 入力マネジャーを更新する
+    m_inputManager.Update();
+
     // Ｑキーが押されたら
     if (keyTrigger & PAD_INPUT_7)
     {
@@ -72,12 +79,13 @@ void Game::Update(float elapsedTime)
         m_isDebugDraw = (!m_isDebugDraw);
     }
 
-    // 入力マネジャーを更新する
-    m_inputManager.Update();
-
     // シーンマネジャーを更新する
     m_sceneManager->Update(elapsedTime, keyCondition, keyTrigger);
 }
+
+
+
+
 
 /// <summary>
 /// 描画
@@ -86,7 +94,22 @@ void Game::Render()
 {
     // シーンを描画する
     m_sceneManager->Render();
+
+    // デバッグ描画フラグの状態を画面左上に表示する（確認用）
+    if (m_isDebugDraw)
+    {
+        DrawString(10, 10, L"DEBUG DRAW : ON", GetColor(255, 255, 0));
+    }
+    else
+    {
+        DrawString(10, 10, L"DEBUG DRAW : OFF", GetColor(150, 150, 150));
+    }
 }
+
+
+
+
+
 
 /// <summary>
 /// 終了処理

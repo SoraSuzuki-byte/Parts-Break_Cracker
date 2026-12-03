@@ -69,7 +69,8 @@ private:
 
 
 	// アニメーションの管理クラス
-	Animator m_animator;
+	Animator m_animator;       ///< 本体
+	Animator m_attackEffectAnimator; ///< 攻撃のエフェクト
 
 	// ゲームコンテキストのリファレンス　（インスタンス・実体ではない
 	GameContext& m_gameContext;
@@ -114,6 +115,12 @@ public:
 	/// </summary>
 	/// <param name="pushOut">押し戻すベクトル</param>
 	void ApplyPushOut(const Vector2D& pushOut);
+
+
+	/// <summary>
+	/// 攻撃のエフェクトの再生を始める
+	/// </summary>
+	void StartAttackEffect();
 
 
 // 入力
@@ -200,6 +207,12 @@ public:
 
 	// 下向きに移動しているか（落下中か）
 	bool IsFalling() const { return m_velocityY >= 0.0f; }
+
+	// 攻撃のエフェクトのアニメーションを取得
+	const Animator& GetAttackEffectAnimator() const { return m_attackEffectAnimator; }
+
+	// デバッグ描画が有効かどうか
+	bool IsDebugDraw() const { return m_gameContext.m_isDebugDraw; }
 #pragma endregion
 
 // 内部処理

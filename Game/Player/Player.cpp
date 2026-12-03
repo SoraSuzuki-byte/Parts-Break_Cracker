@@ -96,8 +96,12 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 	{
 		ChangeState(nextState);
 	}
+
+
 	// アニメーションを更新
 	m_animator.Update(elapsedTime);
+	m_attackEffectAnimator.Update(elapsedTime);
+
 
 	// 重力の更新
 	if (!IsGrounded())
@@ -283,6 +287,21 @@ void Player::ApplyPushOut(const Vector2D& pushOut)
 		}
 	}
 	ClampToScreen(); // 画面から出ないようにする
+}
+
+
+
+
+
+/// <summary>
+/// 攻撃のエフェクトの再生を始める
+/// </summary>
+void Player::StartAttackEffect()
+{
+	m_attackEffectAnimator.Play(
+		&m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::AttackEffect),
+		0.05f,
+		false);   // 1回だけ再生のためfalse
 }
 
 

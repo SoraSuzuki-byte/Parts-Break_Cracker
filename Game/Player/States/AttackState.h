@@ -9,6 +9,7 @@
  */
 #pragma once
 #include "Game/Player/States/PlayerState.h"// 基底クラスを継承するので必須
+#include "Game/Common/GameContext.h"
 class Player;
 
  /**
@@ -18,6 +19,10 @@ class AttackState : public PlayerState
 {
 private:
 	float m_timer = 0.0f;   ///< 攻撃の残り時間（この状態だけが持つデータ）
+
+	// GameContextの参照
+	//GameContext& m_gameContext;
+
 
 public:
 	void Enter(Player& player) override;

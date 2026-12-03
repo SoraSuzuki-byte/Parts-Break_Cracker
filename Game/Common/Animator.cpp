@@ -8,12 +8,14 @@
 #include "pch.h"
 #include "Animator.h"
 
-void Animator::Play(const std::vector<int>* frames, float frameTime)
+void Animator::Play(const std::vector<int>* frames, float frameTime, bool loop)
 {
     m_frames = frames;
     m_frameTime = frameTime;
+    m_loop = loop;
     m_timer = 0.0f;
     m_index = 0;      // 必ず最初のコマから
+    m_finished = false;
 }
 
 void Animator::Update(float elapsedTime)
@@ -35,7 +37,16 @@ void Animator::Update(float elapsedTime)
         // 最後まで行ったら最初に戻る（ループ）
         if (m_index >= static_cast<int>(m_frames->size()))
         {
-            m_index = 0;
+            if (m_loop)
+            {
+                m_index = 0;
+            }
+            else
+            {
+                m_index = static_cast<int>(m_frames->size()) - 1; // 最後のコマで止める
+                m_finished = true;
+                break;
+            }
         }
     }
 }

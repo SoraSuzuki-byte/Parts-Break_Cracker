@@ -13,6 +13,7 @@
 #include "Game/Player/Player.h"
 #include "IdleState.h"
 
+
  // ===========================================================================
  // AttackState（攻撃）
  // ===========================================================================
@@ -23,11 +24,13 @@
 /// <param name="player">Playerの参照</param>
 void AttackState::Enter(Player& player)
 {
-	UNREFERENCED_PARAMETER(player);
 	m_timer = PlayerConstants::ATTACK_TIME;
 
 	// 今回の攻撃用の新しい識別番号（ID）を発行する
 	player.BeginAttack();
+
+	// 攻撃のエフェクトのを開始
+	player.StartAttackEffect();
 }
 
 
@@ -70,13 +73,30 @@ PlayerState* AttackState::Update(Player& player, float elapsedTime)
 /// <param name="player">Playerの参照</param>
 void AttackState::RenderEffect(const Player& player) const
 {
-	const Vector2D center = player.GetAttackCenter();
+	// 有効な描画ハンドルがない場合（未再生・終了後など）はスキップ
+	const int handle = player.GetAttackEffectAnimator().GetCurrentHandle();
+	if (handle == (-1)) {
+		return;
+	}
 
-	DrawCircle(static_cast<int>(center.x),
+
+	const Vector2D center = player.GetAttackCenter();
+		
+	DrawRotaGraph(static_cast<int>(center.x),
 		static_cast<int>(center.y),
-		static_cast<int>(player.GetAttackRadius()),
-		GetColor(255, 180, 180),
-		TRUE);
+		1.0, 0.0, handle, TRUE,
+		!player.IsFacingRight());   // 向きに合わせて反転
+
+
+	// デバッグ描画
+	if (player.IsDebugDraw())
+	{
+		DrawCircle(static_cast<int>(center.x),
+			static_cast<int>(center.y),
+			static_cast<int>(player.GetAttackRadius()),
+			GetColor(255, 180, 180),
+			TRUE);
+	}
 }
 
 

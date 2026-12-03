@@ -48,6 +48,7 @@ namespace sora
 		{ AnimationID::SlimeRun, SORA_TEXTURE_DIR L"SlimeRun.png", 7, 7, 1, 128, 34 },
 		{ AnimationID::SlimeJump, SORA_TEXTURE_DIR L"SlimeJump.png", 13, 13, 1, 128, 62 },
 		{ AnimationID::SlimeFall, SORA_TEXTURE_DIR L"SlimeFall.png", 1, 1, 1, 128, 62 },
+		{ AnimationID::AttackEffect, SORA_TEXTURE_DIR L"AttackEffect.png", 5, 5, 1, 96, 80 },
 	};
 
 

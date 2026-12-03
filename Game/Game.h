@@ -29,9 +29,6 @@ private:
 	// リソースマネージャー
 	ResourceManager m_resourceManager{};
 
-	// デバッグ描画フラグ
-	bool m_isDebugDraw{ false };
-
 	// ゲームコンテキスト
 	std::unique_ptr<GameContext> m_gameContext{}; // このコードは、ゲームコンテキストを管理するためのポインタを用意し、最初は何も管理していない状態(nullptr)にしている
 															  // その後、必要なタイミングでこのように生成できます。
@@ -44,6 +41,8 @@ private:
 	// シーンマネージャー
 	std::unique_ptr<SceneManager> m_sceneManager{ nullptr };
 
+	// デバッグ描画フラグ
+	bool m_isDebugDraw{};
 
 // メンバ関数の宣言 ===============================================================
 public:

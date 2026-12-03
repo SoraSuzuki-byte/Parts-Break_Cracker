@@ -14,10 +14,15 @@ private:
     float m_frameTime = 0.1f;                   // 1コマを表示する秒数
     float m_timer = 0.0f;                   // 今のコマの経過時間
     int   m_index = 0;                      // 今のコマ番号
+    bool m_loop = true;        // ループさせるか
+    bool m_finished = false;   // アニメーションが終わったか
 
 public:
     // 再生開始
-    void Play(const std::vector<int>* frames, float frameTime);
+    void Play(const std::vector<int>* frames, float frameTime, bool loop = true);
+
+    // アニメーションが終わったか
+    bool IsFinished() const { return m_finished; }
 
     // 時間を進める
     void Update(float elapsedTime);
