@@ -11,6 +11,7 @@
 #include <cmath>
 #include <algorithm>
 #include "BossPart.h"
+#include "Game/Common/GameContext.h" 
 
 
 /// <summary>
@@ -58,29 +59,26 @@ void BossPart::Update(float elapsedTime)
 /// <summary>
 /// 描画
 /// </summary>
-void BossPart::Render() const
+/// <param name="gameContext">ゲームコンテキストの参照</param>
+void BossPart::Render(const GameContext& gameContext) const
 {
 	//デバッグ描画
-	/*DrawCircle(
-		static_cast<int>(m_centerPosition.x),
-		static_cast<int>(m_centerPosition.y),
-		static_cast<int>(m_radius),
-		m_state->GetBodyColor(),
-		TRUE
-	);
+	if (gameContext.m_isDebugDraw)
+	{
+		DrawCircle(
+			static_cast<int>(m_centerPosition.x),
+			static_cast<int>(m_centerPosition.y),
+			static_cast<int>(m_radius),
+			m_state->GetBodyColor(),
+			TRUE
+		);
 	
-	DrawFormatString(
-	static_cast<int>(m_centerPosition.x),
-		static_cast<int>(m_centerPosition.y),
-		GetColor(0, 0, 0),
-		L"HP: %d / %d", m_hp, m_maxHp);*/
-		//if (player.IsDebugDraw())
-		//{
-
-		//}
-
-
-
+		DrawFormatString(
+		static_cast<int>(m_centerPosition.x),
+			static_cast<int>(m_centerPosition.y),
+			GetColor(0, 0, 0),
+			L"HP: %d / %d", m_hp, m_maxHp);
+	}
 
 
 

@@ -16,6 +16,7 @@
 #include "Game/Boss/States/PartDamagedState.h"
 #include "Game/Boss/States/PartBrokenState.h"
 #include "Game/Common/Animator.h"
+struct GameContext;
 
 class BossPart
 {
@@ -81,7 +82,7 @@ public:
 	// 初期化・更新・描画
 	void Initialize();
 	void Update(float elapsedTime);
-	void Render()const;
+	void Render(const GameContext& gameContext)const;
 
 #pragma region 取得・設定
 

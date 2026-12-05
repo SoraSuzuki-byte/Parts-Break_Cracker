@@ -121,7 +121,7 @@ void Tentacle::Render() const
 	// 先端から描くと、根元の円が手前に重なる
 	for (int i = m_segmentCount - 1; i >= 0; i--)
 	{
-		m_parts[i]->Render();
+		m_parts[i]->Render(m_gameContext);
 	}
 
 	// 攻撃中は、壊れていない部位に赤い輪郭を付ける
