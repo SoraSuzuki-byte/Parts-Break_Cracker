@@ -7,6 +7,7 @@
 #include "pch.h"
 #include "Tentacle.h"
 #include "ITentacleObserver.h"
+#include "Game/Common/GameContext.h" 
 
 #include <cmath>
 #include <algorithm>
@@ -15,30 +16,41 @@
 /// コンストラクタ
 /// </summary>
 /// <param name="root">付け根の位置</param> 
-Tentacle::Tentacle(const Vector2D& root, int segmentCount)
-	: m_homeRoot { root }
-	, m_root { root }
+Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCount)
+	: m_gameContext{ gameContext }
+	, m_homeRoot{ root }
+	, m_root{ root }
 	, m_segmentCount{ std::max(0, segmentCount) }
 {
 	// 先に確保（途中で vector が再確保されてしまわないように）
 	m_parts.reserve(m_segmentCount);
-	
+
+
+	// リソースマネージャー
+	auto& rm = m_gameContext.m_resourceManager;
 
 	for (int i = 0; i < m_segmentCount; i++)
 	{
 		// 付け根から右へ、一定の間隔で並べる
 		Vector2D pos = m_root;
 		pos.x += SEGMENT_LENGTH * i;
-
 		// 根元から先端に向けて、だんだん細くする
 		const float radius = BASE_RADIUS * (1.0f - 0.5f * static_cast<float>(i) / m_segmentCount);
 
 		// その場で部位を作る（BossPartはコピーできないため、emplace_back）
 		m_parts.emplace_back(std::make_unique<BossPart>(pos, radius, PART_MAX_HP));
 		m_parts.back()->SetObserver(this, i); // 「壊れた」の通知先は、この触手。と登録
-		m_parts.back()->Initialize(); // HPは入っているので、状態（Normal）に入れる
+
+		m_parts.back()->SetImage(PartImage::OctopusNormal, rm.GetGraphicsHandle(sora::GraphicsID::TentacleNormal));
+		m_parts.back()->SetImage(PartImage::OctopusDamaged, rm.GetGraphicsHandle(sora::GraphicsID::TentacleDamaged));
+		//m_parts.back()->SetBreakFrames(&rm.GetAnimationHandles(sora::AnimationID::PartBreakEffect));
+		m_parts.back()->Initialize(); // HPは入っているので、状態（Normal）に入れる	
 	}
 }
+
+
+
+
 
 /// <summary>
 /// デストラクタ
@@ -46,6 +58,7 @@ Tentacle::Tentacle(const Vector2D& root, int segmentCount)
 Tentacle::~Tentacle()
 {
 }
+
 
 
 
@@ -68,11 +81,15 @@ void Tentacle::Update(float elapsedTime)
 	// 向きの角度は初期値
 	float currentAngle = m_rootAngle;
 
-	// 部位ごとに計算して 位置を更新する
+
+	// 部位ごとに計算し 位置とアニメを更新
 	for (int i = 0; i < m_segmentCount; i++)
 	{
 		// いまの位置を、この部位に入れる
 		m_parts[i]->SetPosition(currentPos);// 最初にこの行を実行することで、0番目の部位（i = 0）の座標が確実に付け根の位置（m_root）に固定されます。
+
+		// 破壊エフェクトなどのアニメを進める
+		m_parts[i]->Update(elapsedTime);
 
 		// 角度を曲げる(部位ごとに波をずらすので、波が付け根から先端へ伝わる)
 		currentAngle += BEND + AMPLITUDE * std::sin(m_time * SPEED - i * PHASE);
@@ -81,6 +98,8 @@ void Tentacle::Update(float elapsedTime)
 		currentPos.x += std::cos(currentAngle) * SEGMENT_LENGTH * m_lengthScale;
 		currentPos.y += std::sin(currentAngle) * SEGMENT_LENGTH * m_lengthScale;
 	}
+
+
 
 	// 崩壊を始める
 	UpdateCollapse(elapsedTime);
@@ -97,7 +116,9 @@ void Tentacle::Render() const
 {
 	if (!m_isActive) return;
 
-// 先端から描くと、根元の円が手前に重なる
+
+
+	// 先端から描くと、根元の円が手前に重なる
 	for (int i = m_segmentCount - 1; i >= 0; i--)
 	{
 		m_parts[i]->Render();
@@ -111,6 +132,10 @@ void Tentacle::Render() const
 			if (part->IsBroken()) continue;
 
 			const Vector2D c = part->GetCenter();
+
+
+
+
 			DrawCircle(static_cast<int>(c.x),
 				static_cast<int>(c.y),
 				static_cast<int>(part->GetRadius()) + 2,

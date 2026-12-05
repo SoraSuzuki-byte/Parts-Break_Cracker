@@ -28,4 +28,9 @@ public:
 	const wchar_t* GetName() const override { return L"Broken"; }
 
 	void Enter(BossPart& bossPart) override;// この状態に遷移したときの初期化処理を行なう
+
+
+
+	// ※別ボスと、このクラスを共通化するときに 外から渡す形にリファクタリングをする
+	PartImage GetImage() const override { return PartImage::None; }
 };

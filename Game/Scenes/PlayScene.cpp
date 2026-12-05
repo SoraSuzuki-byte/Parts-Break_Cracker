@@ -43,7 +43,7 @@ void PlayScene::Initialize()
     }
 
     // ボスの生成・初期化
-    m_boss = std::make_unique<OctopusBoss>();
+    m_boss = std::make_unique<OctopusBoss>(m_gameContext);
 }
 
 

@@ -142,7 +142,7 @@ void Player::Render() const
 			1.0, 0.0, handle, TRUE);
 	}
 
-	// 状態固有の描画（攻撃の判定など）
+	// 状態固有の描画（攻撃のエフェクトなど）
 	m_state->RenderEffect(*this);
 
 	

@@ -11,10 +11,14 @@
 #include "Game/Boss/IBossPartObserver.h"
 #include "Game/Boss/BossPart.h"
 class ITentacleObserver;
+struct GameContext;
 
 class Tentacle : public IBossPartObserver
 {
 private:
+	// GameContextの参照
+	GameContext& m_gameContext;
+
 	// 部位（関部位）と部位の間の長さ
 	static constexpr float SEGMENT_LENGTH = 30.0f;
 
@@ -77,9 +81,10 @@ private:
 	// 部位が壊れたことを通知する先
 	ITentacleObserver* m_observer{ nullptr };
 
+
 public:
 	// コンストラクタ / デストラクタ
-	Tentacle(const Vector2D& root, int segmentCount);
+	Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCount);
 	~Tentacle();
 	
 	// 部位が Tentacle の this を覚えるので、コピーおよびムーブを禁止する

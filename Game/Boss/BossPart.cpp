@@ -9,6 +9,7 @@
  */
 #include "pch.h"
 #include <cmath>
+#include <algorithm>
 #include "BossPart.h"
 
 
@@ -21,22 +22,72 @@ BossPart::BossPart(const Vector2D& pos, float radius, int maxHp)
 	, m_centerPosition {pos}
 	, m_radius         {radius}
 {
+	// 全要素の初期化
+	std::fill(std::begin(m_images), std::end(m_images), -1);
 }
 
+
+
+
+
 /// <summary>
-/// 初期化処理
+/// 初期化
 /// </summary>
 void BossPart::Initialize()
 {
 	ChangeState(&m_normalState);
 }
 
+
+
+
+
 /// <summary>
-/// 描画処理
+/// 更新
+/// </summary>
+/// <param name="elapsedTime">経過時間</param>
+void BossPart::Update(float elapsedTime)
+{
+	m_breakAnimator.Update(elapsedTime);
+}
+
+
+
+
+
+/// <summary>
+/// 描画
 /// </summary>
 void BossPart::Render() const
 {
-	DrawCircle(
+	const PartImage image = m_state->GetImage();
+	if (image == PartImage::None) {
+		return;   // Brokenなら描かない
+	}
+
+	const int handle = m_images[static_cast<int>(image)];
+	if (handle == (-1))	{
+		return;   // 未設定なら何も描かない
+	}
+
+
+	// 画像の幅から、円の直径に合わせた拡大率を計算する
+	int width = 0;
+	int height = 0;
+	GetGraphSize(handle, &width, &height);
+	const double scale = (m_radius * 2.0) / width;
+
+	DrawRotaGraph(static_cast<int>(m_centerPosition.x),
+		static_cast<int>(m_centerPosition.y),
+		scale, 0.0, handle, TRUE);
+
+	// 状態固有の追加描画(既存にあれば残す)
+	// m_state->RenderEffect(*this);
+
+
+
+	// デバッグ描画
+	/*DrawCircle(
 		static_cast<int>(m_centerPosition.x),
 		static_cast<int>(m_centerPosition.y),
 		static_cast<int>(m_radius),
@@ -45,11 +96,13 @@ void BossPart::Render() const
 	);
 	
 	DrawFormatString(
-static_cast<int>(m_centerPosition.x),
+	static_cast<int>(m_centerPosition.x),
 		static_cast<int>(m_centerPosition.y),
 		GetColor(0, 0, 0),
-		L"HP: %d / %d", m_hp, m_maxHp);
+		L"HP: %d / %d", m_hp, m_maxHp);*/
 }
+
+
 
 
 
@@ -70,6 +123,7 @@ bool BossPart::IsHit(const Vector2D& center, float radius) const
 
 	return (dx * dx + dy * dy) <= (r * r);
 }
+
 
 
 
@@ -95,52 +149,6 @@ void BossPart::TakeDamage(int damage)
 
 
 
-/// <summary>
-/// HPが無いか？
-/// </summary>
-/// <returns>HPが無くて壊れているか</returns>
-bool BossPart::IsBroken() const
-{
-	return m_hp <= 0; // 真偽を 返している
-}
-
-
-
-
-/// <summary>
-/// 現在のHPを返す
-/// </summary>
-/// <returns>現在のHP</returns>
-int BossPart::GetHp() const
-{
-	return m_hp;
-}
-
-
-
-
-// <summary>
-/// 最大HPを返す
-/// </summary>
-int BossPart::GetMaxHp() const
-{
-	return m_maxHp;
-}
-
-
-
-
-/// <summary>
-/// 位置を変える
-/// </summary>
-/// <param name="pos">変えたい位置の値</param>
-void BossPart::SetPosition(const Vector2D& pos)
-{
-	m_centerPosition = pos;
-}
-
-
-
 
 /// <summary>
 /// 部位破壊通知用のオブザーバーとパーツのインデックスを設定する
@@ -156,6 +164,7 @@ void BossPart::SetObserver(IBossPartObserver* observer, int index)
 
 
 
+
 /// <summary>
 	/// パーツが破壊されたことをオブザーバーに通知する
 	/// </summary>
@@ -167,6 +176,7 @@ void BossPart::NotifyBroken()
 		m_observer->OnPartBroken(m_index);
 	}
 }
+
 
 
 
@@ -200,6 +210,21 @@ bool BossPart::TakeDamageFromAttack(int damage, int attackId)
 	m_lastAttackId = attackId;
 	TakeDamage(damage);
 	return true;
+}
+
+
+
+
+
+
+/// <summary>
+/// 壊れた部位を初期状態（通常状態・最大HP）に復活させる
+/// </summary>
+void BossPart::Revive()
+{
+	m_hp = m_maxHp;
+	m_lastAttackId = 0;
+	ChangeState(&m_normalState);
 }
 
 
@@ -252,19 +277,6 @@ bool BossPart::CalcPushOut(const Vector2D& center, float radius, Vector2D& pushO
 	}
 }
 
-
-
-
-
-/// <summary>
-/// 壊れた部位を初期状態（通常状態・最大HP）に復活させる
-/// </summary>
-void BossPart::Revive()
-{
-	m_hp = m_maxHp;
-	m_lastAttackId = 0;
-	ChangeState(&m_normalState);
-}
 
 
 

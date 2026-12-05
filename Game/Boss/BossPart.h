@@ -9,15 +9,27 @@
  */
 #pragma once
 #include <memory>
+#include <vector>
 #include "Library/GameMath.h"
 #include "IBossPartObserver.h"
-#include "Game/Boss/BossPart.h"
 #include "Game/Boss/States/PartNormalState.h"
 #include "Game/Boss/States/PartDamagedState.h"
 #include "Game/Boss/States/PartBrokenState.h"
+#include "Game/Common/Animator.h"
 
 class BossPart
 {
+private:
+	// 画像用の変数
+	int m_images[static_cast<int>(PartImage::Count)] = { -1 }; // 先頭しか初期化していないので、コンストラクタに全要素の初期化を書いた
+
+	// 破壊エフェクト用
+	Animator m_breakAnimator;
+
+	// 破壊エフェクトのコマ配列（借りているだけ）
+	const std::vector<int>* m_breakFrames = nullptr;
+
+
 private:
 	// 通常のステート
 	PartNormalState m_normalState;
@@ -53,9 +65,12 @@ private:
 	// 最後にダメージを受けた攻撃の番号（0 は「まだなし」）
 	int m_lastAttackId{};
 
+	// 描画に使用する画像ハンドル（未設定時は -1）
+	int m_graphicsHandle = -1;
+
+
 public:
 	BossPart(const Vector2D& pos, float radius, int maxHp);
-	//~BossPart();
 
 	// 自分のメンバを指すポインタを持つため、コピーとムーブを禁止する
 	BossPart(const BossPart&) = delete;
@@ -63,45 +78,93 @@ public:
 	BossPart(BossPart&&) = delete;
 	BossPart& operator=(BossPart&&) = delete;
 
-	// 初期化・描画
+	// 初期化・更新・描画
 	void Initialize();
+	void Update(float elapsedTime);
 	void Render()const;
+
+#pragma region 取得・設定
+
+	/// <summary>
+	/// 部位の状態に応じた画像ハンドルを設定する
+	/// </summary>
+	/// <param name="type">画像の種類（Normal など）</param>
+	/// <param name="handle">ResourceManager で取得した画像ハンドル（未設定時は -1）</param>
+	void SetImage(PartImage type, int handle)
+	{
+		m_images[static_cast<int>(type)] = handle;
+	}
+
+
+	/// <summary>
+	/// 破壊エフェクト用のアニメーションコマ配列を設定する
+	/// </summary>
+	/// <param name="frames">ResourceManager で取得したハンドル配列へのポインタ（借りるだけ・所有権なし）</param>
+	void SetBreakFrames(const std::vector<int>* frames)
+	{
+		m_breakFrames = frames;
+	}
+
+
+
 
 	// 当たったかどうかの判定
 	bool IsHit(const Vector2D& center, float radius) const;
 
+
 	// ダメージを受け、HPが減る
 	void TakeDamage(int damage);
 
-	// HPが無いか？
-	bool IsBroken() const;
 
-	// 現在のHPを返す
-	int GetHp() const;
+	// HPがあるかどうか
+	bool IsBroken() const { return m_hp <= 0; }
 
-	// 最大HPを取得する
-	int GetMaxHp() const;
 
-	// 部位の描画に使う
+	// 現在のHPのゲッター
+	int GetHp() const {	return m_hp; }
+
+
+	// 最大HPのゲッター
+	int GetMaxHp() const { return m_maxHp; }
+
+
+	// 半径・中心のゲッター
 	Vector2D GetCenter() const { return m_centerPosition; }
 	float GetRadius() const { return m_radius; }
 
-	// Stateの取得
+
+	// Stateのゲッター
 	PartNormalState* GetPartNormalState() { return &m_normalState; }
 	PartDamagedState* GetPartDamagedState(){ return &m_damagedState; }
 	PartBrokenState* GetPartBrokenState(){ return &m_brokenState; }
 
-	// 位置を変える
-	void SetPosition(const Vector2D& pos);
 
-	// 部位破壊通知用のオブザーバーとパーツのインデックスを設定する
+	/// <summary>
+	/// 位置のセッター
+	/// </summary>
+	/// <param name="pos"></param>
+	void SetPosition(const Vector2D& pos) { m_centerPosition = pos;	}
+
+
+	/// <summary>
+	/// 部位破壊通知用のオブザーバーとパーツのインデックスを設定する
+	/// </summary>
+	/// <param name="observer">オブザーバークラスの</param>
+	/// <param name="index">設定する部位のインデックス</param>
 	void SetObserver(IBossPartObserver* observer, int index);
 
-	// パーツが破壊されたことをオブザーバーに通知する
+
+	/// <summary>
+	/// パーツが破壊されたことをオブザーバーに通知する
+	/// </summary>
 	void NotifyBroken();
 
-	// パーツを強制的に破壊状態にする
+
+	/// <summary>
+	/// パーツを強制的に破壊状態にする
+	/// </summary>
 	void ForceBreak();
+
 
 	/// <summary>
 	/// 攻撃IDを確認し、未ヒットの攻撃であればダメージを受ける
@@ -110,6 +173,15 @@ public:
 	/// <param name="attackId">攻撃の識別番号（多段ヒット防止用）</param>
 	/// <returns>ダメージを受けた場合はtrue、すでにヒット済みの場合はfalse</returns>
 	bool TakeDamageFromAttack(int damage, int attackId);
+
+
+	/// <summary>
+	/// 壊れた部位を初期状態（通常状態・最大HP）に復活させる
+	/// </summary>
+	void Revive();
+
+#pragma endregion
+
 
 	/// <summary>
 	/// 円と重なっているか判定し、重なっていれば押し戻すベクトルを計算して処理もする
@@ -121,10 +193,8 @@ public:
 	bool CalcPushOut(const Vector2D& center, float radius, Vector2D& pushOut) const;
 
 
-	/// <summary>
-	/// 壊れた部位を初期状態（通常状態・最大HP）に復活させる
-	/// </summary>
-	void Revive();
+
+
 
 // 内部処理
 private:

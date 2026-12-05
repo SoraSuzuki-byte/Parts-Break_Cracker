@@ -31,4 +31,3 @@ unsigned int PartDamagedState::GetBodyColor() const
 {
 	return Colors::YELLOW;
 }
-

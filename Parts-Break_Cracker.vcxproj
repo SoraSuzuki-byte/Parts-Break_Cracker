@@ -169,6 +169,7 @@
     </ClCompile>
     <ClInclude Include="Game\Boss\Boss.h" />
     <ClInclude Include="Game\Boss\BossConstants.h" />
+    <ClInclude Include="Game\Boss\BossImageID.h" />
     <ClInclude Include="Game\Boss\BossPart.h" />
     <ClInclude Include="Game\Boss\IBossPartObserver.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\ITentacleObserver.h" />

@@ -15,6 +15,8 @@ namespace sora
         TridentLogo,
         StgAll,
         aaa,
+        TentacleNormal,
+        TentacleDamaged,
         // 追加するときは この場所と
         // ResourceTable.hの　GraphicsEntryに一行。 
     };

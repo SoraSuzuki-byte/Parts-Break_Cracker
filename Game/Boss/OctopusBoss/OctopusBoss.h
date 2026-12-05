@@ -15,10 +15,14 @@
 #include <memory>
 class Tentacle;
 class AttackPattern;
+struct GameContext;
 
 class OctopusBoss : public Boss, public ITentacleObserver
 {
 private:
+	// 参照
+	GameContext& m_gameContext;
+
 	// 各段階の時間（秒）
 	static constexpr float ENTER_TIME = 1.0f;		// 登場
 	static constexpr float CHANCE_TIME = 3.5f;		// チャンス
@@ -57,7 +61,7 @@ private:
 public:
 #pragma region コンストラクタ・デストラクタ・コピーとムーブの禁止
 	// コンストラクタ / デストラクタ
-	OctopusBoss();
+	OctopusBoss(GameContext& gameContext);
 	~OctopusBoss() override;
 	// 触手（Tentacle）が OctopusBoss の this を覚えるので、コピーおよびムーブを禁止する
 	OctopusBoss(const OctopusBoss&) = delete;

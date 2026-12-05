@@ -16,13 +16,14 @@
 /// <summary>
 /// コンストラクタ
 /// </summary>
-OctopusBoss::OctopusBoss()
+OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
+	, m_gameContext{ gameContext }
 	, m_pattern { std::make_unique<SwayPattern>() }
 {
 	// 触手を1本生成して登録
 	//auto tentacle = std::make_unique<Tentacle>(/* 付け根の座標など */);
-	auto tentacle = std::make_unique<Tentacle>(Vector2D(600.0f, 650.0f), 12);
+	auto tentacle = std::make_unique<Tentacle>(m_gameContext, Vector2D(600.0f, 650.0f), 12);
 
 	// 触手に「壊れたら自分(this)に連絡してね」と登録する
 	tentacle->SetObserver(this);

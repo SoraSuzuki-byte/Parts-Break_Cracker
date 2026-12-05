@@ -7,12 +7,10 @@
  *
  * @date   2026年10月21日
  */
-
 #pragma once
- // クラスの宣言 ===============================================================
+#include "Game/Boss/BossImageID.h"
 class BossPart;
 
-// クラスの定義 ===============================================================
 /**
  * @brief ボスの部位の状態（基底クラス）
  *
@@ -21,6 +19,7 @@ class BossPart;
 class BossPartState
 {
 public:
+
 	// デストラクタ
 	virtual ~BossPartState() = default; // virtualを付けると、子クラスのデストラクタから順番に呼ばれるようになるらしい...
 
@@ -41,4 +40,7 @@ public:
 
 	// 状態名を取得（デバッグ表示用）
 	virtual const wchar_t* GetName() const = 0;
+
+	// 本体に使う画像（描かない状態は None）
+	virtual PartImage GetImage() const = 0;
 };
