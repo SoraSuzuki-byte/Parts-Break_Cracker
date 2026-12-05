@@ -60,6 +60,30 @@ void BossPart::Update(float elapsedTime)
 /// </summary>
 void BossPart::Render() const
 {
+	//デバッグ描画
+	/*DrawCircle(
+		static_cast<int>(m_centerPosition.x),
+		static_cast<int>(m_centerPosition.y),
+		static_cast<int>(m_radius),
+		m_state->GetBodyColor(),
+		TRUE
+	);
+	
+	DrawFormatString(
+	static_cast<int>(m_centerPosition.x),
+		static_cast<int>(m_centerPosition.y),
+		GetColor(0, 0, 0),
+		L"HP: %d / %d", m_hp, m_maxHp);*/
+		//if (player.IsDebugDraw())
+		//{
+
+		//}
+
+
+
+
+
+
 	const PartImage image = m_state->GetImage();
 	if (image == PartImage::None) {
 		return;   // Brokenなら描かない
@@ -83,23 +107,6 @@ void BossPart::Render() const
 
 	// 状態固有の追加描画(既存にあれば残す)
 	// m_state->RenderEffect(*this);
-
-
-
-	// デバッグ描画
-	/*DrawCircle(
-		static_cast<int>(m_centerPosition.x),
-		static_cast<int>(m_centerPosition.y),
-		static_cast<int>(m_radius),
-		m_state->GetBodyColor(),
-		TRUE
-	);
-	
-	DrawFormatString(
-	static_cast<int>(m_centerPosition.x),
-		static_cast<int>(m_centerPosition.y),
-		GetColor(0, 0, 0),
-		L"HP: %d / %d", m_hp, m_maxHp);*/
 }
 
 
