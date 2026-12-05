@@ -282,7 +282,7 @@ void Player::ApplyPushOut(const Vector2D& pushOut)
 void Player::StartAttackEffect()
 {
 	m_attackEffectAnimator.Play(
-		&m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::AttackEffect),
+		&m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::SlimeAttackEffect),
 		0.05f,
 		false);   // 1回だけ再生のためfalse
 }

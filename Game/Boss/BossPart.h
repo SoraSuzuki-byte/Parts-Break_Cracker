@@ -84,6 +84,10 @@ public:
 	void Update(float elapsedTime);
 	void Render(const GameContext& gameContext)const;
 
+
+	// 破壊アニメーションを開始させる
+	void StartBreakEffect();
+
 #pragma region 取得・設定
 
 	/// <summary>

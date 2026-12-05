@@ -21,7 +21,10 @@ public:
     // 再生開始
     void Play(const std::vector<int>* frames, float frameTime, bool loop = true);
 
-    // アニメーションが終わったか
+    // 再生中か？
+    bool IsPlaying() const { return (m_frames != nullptr) && !m_finished; }
+
+    // アニメーションが終わったか？
     bool IsFinished() const { return m_finished; }
 
     // 時間を進める

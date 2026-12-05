@@ -43,7 +43,7 @@ Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCo
 
 		m_parts.back()->SetImage(PartImage::OctopusNormal, rm.GetGraphicsHandle(sora::GraphicsID::TentacleNormal));
 		m_parts.back()->SetImage(PartImage::OctopusDamaged, rm.GetGraphicsHandle(sora::GraphicsID::TentacleDamaged));
-		//m_parts.back()->SetBreakFrames(&rm.GetAnimationHandles(sora::AnimationID::PartBreakEffect));
+		m_parts.back()->SetBreakFrames(&rm.GetAnimationHandles(sora::AnimationID::TentacleBroken));
 		m_parts.back()->Initialize(); // HPは入っているので、状態（Normal）に入れる	
 	}
 }
@@ -124,24 +124,26 @@ void Tentacle::Render() const
 		m_parts[i]->Render(m_gameContext);
 	}
 
-	// 攻撃中は、壊れていない部位に赤い輪郭を付ける
-	if (m_isAttacking)
+
+	// デバッグ描画
+	if (m_gameContext.m_isDebugDraw)
 	{
-		for (const auto& part : m_parts)
+		// 攻撃中は、壊れていない部位に赤い輪郭を付ける
+		if (m_isAttacking)
 		{
-			if (part->IsBroken()) continue;
+			for (const auto& part : m_parts)
+			{
+				if (part->IsBroken()) continue;
 
-			const Vector2D c = part->GetCenter();
+				const Vector2D c = part->GetCenter();
 
-
-
-
-			DrawCircle(static_cast<int>(c.x),
-				static_cast<int>(c.y),
-				static_cast<int>(part->GetRadius()) + 2,
-				GetColor(255, 60, 60),
-				FALSE,
-				3);   // 線の太さ
+				DrawCircle(static_cast<int>(c.x),
+					static_cast<int>(c.y),
+					static_cast<int>(part->GetRadius()) + 2,
+					GetColor(255, 60, 60),
+					FALSE,
+					3);   // 線の太さ
+			}
 		}
 	}
 }

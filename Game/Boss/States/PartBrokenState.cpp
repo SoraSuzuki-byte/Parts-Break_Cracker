@@ -34,4 +34,5 @@ unsigned int PartBrokenState::GetBodyColor() const
 void PartBrokenState::Enter(BossPart& bossPart)
 {
 	bossPart.NotifyBroken(); // 壊れた瞬間に 通知先へ知らせる
+	bossPart.StartBreakEffect();
 }

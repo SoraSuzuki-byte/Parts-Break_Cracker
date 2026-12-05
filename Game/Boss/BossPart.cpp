@@ -72,39 +72,70 @@ void BossPart::Render(const GameContext& gameContext) const
 			m_state->GetBodyColor(),
 			TRUE
 		);
-	
+
 		DrawFormatString(
-		static_cast<int>(m_centerPosition.x),
+			static_cast<int>(m_centerPosition.x),
 			static_cast<int>(m_centerPosition.y),
 			GetColor(0, 0, 0),
 			L"HP: %d / %d", m_hp, m_maxHp);
 	}
 
 
-
+	// テクスチャの代入
 	const PartImage image = m_state->GetImage();
-	if (image == PartImage::None) {
-		return;   // Brokenなら描かない
+
+
+	if (image != PartImage::None)// BrokenStateなら描かない
+	{
+		const int handle = m_images[static_cast<int>(image)];
+
+		if (handle != (-1)) // 未設定なら何も描かない
+		{
+			// 画像の幅から、円の直径に合わせた拡大率を計算する
+			int width = 0;
+			int height = 0;
+			GetGraphSize(handle, &width, &height);
+			const double scale = (m_radius * 2.0) / width;
+
+			DrawRotaGraph(static_cast<int>(m_centerPosition.x),
+				static_cast<int>(m_centerPosition.y),
+				scale, 0.0, handle, TRUE);
+		}
+		// 状態固有の追加描画
+		m_state->RenderEffect(*this);
 	}
 
-	const int handle = m_images[static_cast<int>(image)];
-	if (handle == (-1))	{
-		return;   // 未設定なら何も描かない
+
+	// 破壊エフェクト(再生中だけ)
+	if (m_breakAnimator.IsPlaying())
+	{
+		const int effect = m_breakAnimator.GetCurrentHandle();
+		if (effect != (-1))
+		{
+			DrawRotaGraph(static_cast<int>(m_centerPosition.x),
+				static_cast<int>(m_centerPosition.y),
+				1.0, 0.0, effect, TRUE);
+		}
+	}
+}
+
+
+
+
+
+
+/// <summary>
+/// 破壊アニメーションを開始させる
+/// </summary>
+void BossPart::StartBreakEffect()
+{
+	// 空なら進めない
+	if (m_breakFrames == nullptr) {
+		return;
 	}
 
-
-	// 画像の幅から、円の直径に合わせた拡大率を計算する
-	int width = 0;
-	int height = 0;
-	GetGraphSize(handle, &width, &height);
-	const double scale = (m_radius * 2.0) / width;
-
-	DrawRotaGraph(static_cast<int>(m_centerPosition.x),
-		static_cast<int>(m_centerPosition.y),
-		scale, 0.0, handle, TRUE);
-
-	// 状態固有の追加描画(既存にあれば残す)
-	// m_state->RenderEffect(*this);
+	// 1回だけ再生
+	m_breakAnimator.Play(m_breakFrames, 0.05f, false);   
 }
 
 
