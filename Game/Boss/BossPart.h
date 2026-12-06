@@ -17,6 +17,7 @@
 #include "Game/Boss/States/PartBrokenState.h"
 #include "Game/Common/Animator.h"
 struct GameContext;
+class ResourceManager;
 
 class BossPart
 {
@@ -98,6 +99,15 @@ public:
 	/// </summary>
 	/// <param name="isAttacking">trueなら攻撃中になる</param>
 	void SetAttacking(bool isAttacking) { m_isAttacking = isAttacking; }
+
+
+	/// <summary>
+	/// 部位で使用する画像セット（通常・ダメージ・攻撃・破壊エフェクト）を設定する
+	/// </summary>
+	/// <param name="rm">リソースマネージャー</param>
+	/// <param name="set">設定する画像IDのセット</param>
+	void SetImages(const ResourceManager& rm, const PartImageSet& set);
+
 
 	/// <summary>
 	/// 部位の状態に応じた画像ハンドルを設定する

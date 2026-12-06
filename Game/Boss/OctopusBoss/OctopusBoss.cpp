@@ -21,9 +21,16 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	, m_gameContext{ gameContext }
 	, m_pattern { std::make_unique<SwayPattern>() }
 {
+	const PartImageSet tentacleImages// 触手部位で使う画像（通常・ダメージ・攻撃）と破壊エフェクトのセット
+	{
+		sora::GraphicsID::TentacleNormal,
+		sora::GraphicsID::TentacleDamaged,
+		sora::GraphicsID::TentacleAttack,
+		sora::AnimationID::TentacleBroken,
+	};
 	// 触手を1本生成して登録
 	//auto tentacle = std::make_unique<Tentacle>(/* 付け根の座標など */);
-	auto tentacle = std::make_unique<Tentacle>(m_gameContext, Vector2D(600.0f, 650.0f), 12);
+	auto tentacle = std::make_unique<Tentacle>(m_gameContext, Vector2D(600.0f, 650.0f), 12, tentacleImages);
 
 	// 触手に「壊れたら自分(this)に連絡してね」と登録する
 	tentacle->SetObserver(this);

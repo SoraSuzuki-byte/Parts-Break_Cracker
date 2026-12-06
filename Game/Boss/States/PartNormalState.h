@@ -29,8 +29,5 @@ public:
 	unsigned int GetBodyColor() const override;
 	const wchar_t* GetName() const override { return L"Normal"; }
 
-
-
-	// ※別ボスと、このクラスを共通化するときに 外から渡す形にリファクタリングをする
-	PartImage GetImage() const override { return PartImage::OctopusNormal; }
+	PartImage GetImage() const override { return PartImage::Normal; }
 };

@@ -16,7 +16,7 @@
 /// コンストラクタ
 /// </summary>
 /// <param name="root">付け根の位置</param> 
-Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCount)
+Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCount, const PartImageSet& images)
 	: m_gameContext{ gameContext }
 	, m_homeRoot{ root }
 	, m_root{ root }
@@ -41,10 +41,8 @@ Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCo
 		m_parts.emplace_back(std::make_unique<BossPart>(pos, radius, PART_MAX_HP));
 		m_parts.back()->SetObserver(this, i); // 「壊れた」の通知先は、この触手。と登録
 
-		m_parts.back()->SetImage(PartImage::OctopusNormal, rm.GetGraphicsHandle(sora::GraphicsID::TentacleNormal));
-		m_parts.back()->SetImage(PartImage::OctopusDamaged, rm.GetGraphicsHandle(sora::GraphicsID::TentacleDamaged));
-		m_parts.back()->SetBreakFrames(&rm.GetAnimationHandles(sora::AnimationID::TentacleBroken));
-		m_parts.back()->SetImage(PartImage::OctopusAttack, rm.GetGraphicsHandle(sora::GraphicsID::TentacleAttack));
+
+		m_parts.back()->SetImages(rm, images);// この部位で使う画像セットと破壊エフェクトをまとめて設定
 		m_parts.back()->Initialize(); // HPは入っているので、状態（Normal）に入れる	
 	}
 }

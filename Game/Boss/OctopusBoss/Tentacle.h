@@ -84,7 +84,7 @@ private:
 
 public:
 	// コンストラクタ / デストラクタ
-	Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCount);
+	Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCount, const PartImageSet& images);
 	~Tentacle();
 	
 	// 部位が Tentacle の this を覚えるので、コピーおよびムーブを禁止する

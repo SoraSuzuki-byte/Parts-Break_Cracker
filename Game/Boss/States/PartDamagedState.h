@@ -27,8 +27,5 @@ public:
 	unsigned int GetBodyColor() const override;
 	const wchar_t* GetName() const override { return L"Damaged"; }
 
-
-
-	// ※別ボスと、このクラスを共通化するときに 外から渡す形にリファクタリングをする
-	PartImage GetImage() const override { return PartImage::OctopusDamaged; }
+	PartImage GetImage() const override { return PartImage::Damaged; }
 };

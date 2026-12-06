@@ -91,7 +91,7 @@ void BossPart::Render(const GameContext& gameContext) const
 		// 攻撃中は、Normal / Damaged の代わりに Attack 画像を使う
 		PartImage image = stateImage;
 		if (m_isAttacking) {
-			image = PartImage::OctopusAttack;
+			image = PartImage::Attack;
 		}
 
 		const int handle = m_images[static_cast<int>(image)];
@@ -143,6 +143,23 @@ void BossPart::StartBreakEffect()
 
 	// 1回だけ再生
 	m_breakAnimator.Play(m_breakFrames, 0.05f, false);   
+}
+
+
+
+
+
+/// <summary>
+/// 部位で使用する画像セット（通常・ダメージ・攻撃・破壊エフェクト）を設定する
+/// </summary>
+/// <param name="rm">リソースマネージャー</param>
+/// <param name="set">設定する画像IDのセット</param>
+void BossPart::SetImages(const ResourceManager& rm, const PartImageSet& set)
+{
+	SetImage(PartImage::Normal, rm.GetGraphicsHandle(set.normal));
+	SetImage(PartImage::Damaged, rm.GetGraphicsHandle(set.damaged));
+	SetImage(PartImage::Attack, rm.GetGraphicsHandle(set.attack));
+	SetBreakFrames(&rm.GetAnimationHandles(set.breakEffect));
 }
 
 
