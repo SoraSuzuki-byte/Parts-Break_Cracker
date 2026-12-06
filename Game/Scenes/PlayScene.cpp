@@ -57,9 +57,15 @@ void PlayScene::Initialize()
 void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCondition, int keyTrigger)
 {
     // スペースキーが押されたら
-    if (keyTrigger & PAD_INPUT_10) {
-        // シーンを変更する
+    if (keyTrigger & PAD_INPUT_10) 
+    {
+        // シーン変更
         sceneManager.RequestNextSceneID(SceneID::ResultSceneID);
+    }
+	// Rキーが押されたら
+    if (keyTrigger & PAD_INPUT_R) {
+		// Bossを初期化する
+        m_boss->Initialize();
     }
 
     // Playerの攻撃が触手に当たるか

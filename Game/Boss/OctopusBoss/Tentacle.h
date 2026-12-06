@@ -4,6 +4,17 @@
 	@author 鈴木蒼良
 	@date   2026年11月4日
 */
+
+// 触手の波のパラメータ
+struct WaveParams
+{
+	float bend = 0.0f;   // 各節で一定に曲がる量
+	float amplitude = 0.0f;   // 波の振れ幅(ラジアン)
+	float speed = 0.0f;   // 波の速さ
+	float phase = 0.0f;   // 節ごとの位相のずれ
+	float time = 0.0f;   // 波の現在時刻
+};
+
 #pragma once
 #include "Library/GameMath.h"
 #include <vector>
@@ -13,11 +24,13 @@
 class ITentacleObserver;
 struct GameContext;
 
+
 class Tentacle : public IBossPartObserver
 {
 private:
 	// GameContextの参照
 	GameContext& m_gameContext;
+
 
 	// 部位（関部位）と部位の間の長さ
 	static constexpr float SEGMENT_LENGTH = 30.0f;
@@ -28,17 +41,6 @@ private:
 	// 部位1つあたりの最大HP
 	static constexpr int PART_MAX_HP = 100;
 
-	// 曲がり具合
-	static constexpr float BEND      = 0.02f;
-
-	// 振れ幅
-	static constexpr float AMPLITUDE = 0.18f;
-
-	// 速さ
-	static constexpr float SPEED     = 1.2f;
-
-	// 位相のずれ
-	static constexpr float PHASE     = 0.26f;
 
 	// 崩壊が次の部位へ進むまでの時間（秒）
 	static constexpr float COLLAPSE_INTERVAL = 0.15f;
@@ -81,6 +83,9 @@ private:
 	// 部位が壊れたことを通知する先
 	ITentacleObserver* m_observer{ nullptr };
 
+	// パターンから渡される波のパラメータ
+	WaveParams m_wave;
+
 
 public:
 	// コンストラクタ / デストラクタ
@@ -97,21 +102,27 @@ public:
 	void Update(float elapsedTime);
 	void Render() const;
 
-
-	// プレイヤーの攻撃を受ける（当たった部位の個数を返す）
+	/// <summary>
+	/// プレイヤーの攻撃を受ける（当たった部位の個数を返す）
+	/// </summary>
+	/// <param name="center">円の中心</param>
+	/// <param name="radius">円の半径</param>
+	/// <param name="damage">ダメージ量</param>
+	/// <returns></returns>
 	int TakeDamageByCircle(const Vector2D& center, float radius, int damage, int attackId);
 
-	// index 番目の部位にダメージを与える
+	/// <summary>
+	/// index番目の部位にダメージを与える
+	/// </summary>
+	/// <param name="index">部位の番号</param>
+	/// <param name="damage">ダメージ量</param>
 	void TakeDamage(int index, int damage);
 
-	// 部位が壊れた時に呼ばれる (Observer)
-	void OnPartBroken(int index) override;
-
 	/// <summary>
-	/// 攻撃中のフラグを取得
+	/// 部位が 壊れた時に呼ばれる（Observer）
 	/// </summary>
-	/// <returns>攻撃中かどうか</returns>
-	bool IsAttacking() const { return m_isAttacking; }
+	/// <param name="index">壊れた部位の番号</param>
+	void OnPartBroken(int index) override;
 
 
 	/// <summary>
@@ -123,6 +134,25 @@ public:
 	/// <param name="dealsDamage">触手がダメージを与える状態かどうか</param>
 	/// <returns>いずれかの部位と重なっているか</returns>
 	bool IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut, bool& dealsDamage) const;
+
+
+
+
+#pragma region 設定・取得
+
+
+	/// <summary>
+	/// 波のパラメータを設定する
+	/// </summary>
+	/// <param name="wave">波のパラメータ</param>
+	void SetWave(const WaveParams& wave) { m_wave = wave; }
+
+	/// <summary>
+	/// 攻撃中のフラグを取得
+	/// </summary>
+	/// <returns>攻撃中かどうか</returns>
+	bool IsAttacking() const { return m_isAttacking; }
+
 
 	/// <summary>
 	/// 通知先（ボス）を登録する
@@ -182,6 +212,9 @@ public:
 	/// アクティブかどうか
 	/// </summary>
 	bool IsActive() const { return m_isActive; }
+
+#pragma endregion
+
 
 private:
 	// 崩壊（壊れた部位より 先端側を、1部位ずつ壊していく）を、進める

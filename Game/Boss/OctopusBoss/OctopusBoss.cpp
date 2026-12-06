@@ -30,13 +30,10 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	};
 	// 触手を1本生成して登録
 	//auto tentacle = std::make_unique<Tentacle>(/* 付け根の座標など */);
-	auto tentacle = std::make_unique<Tentacle>(m_gameContext, Vector2D(600.0f, 650.0f), 12, tentacleImages);
+	auto tentacle = std::make_unique<Tentacle>(m_gameContext, Vector2D(1280.0f, 650.0f), 12, tentacleImages);
 
 	// 触手に「壊れたら自分(this)に連絡してね」と登録する
 	tentacle->SetObserver(this);
-
-	// 最初は登場（Enter）のスタート位置（画面外）に置いておく
-	tentacle->SetRootOffset(Vector2D{ OFFSCREEN_DISTANCE, 0.0f });
 
 	// 付け根の向きを設定
 	tentacle->SetRootAngle(DX_PI_F);
@@ -51,6 +48,19 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 // unique_ptr<Tentacle> を正しく破棄するため .cpp 側に書く
 OctopusBoss::~OctopusBoss() = default;
+
+
+
+
+
+/// <summary>
+/// 初期化
+/// </summary>
+void OctopusBoss::Initialize()
+{
+
+}
+
 
 
 
@@ -269,25 +279,5 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 				}
 			}
 		}
-	}
-
-	// 現在の段階に合わせて、付け根のずらし量（オフセット）を決める
-	Vector2D offset{ 0.0f, 0.0f };
-	if (m_stage == Stage::Enter)
-	{
-		// 1.0 → 0.0 へ減っていく（右の画面外から定位置へ入ってくる）
-		const float t = m_stageTimer / ENTER_TIME;
-		offset.x = OFFSCREEN_DISTANCE * t;
-	}
-	else if (m_stage == Stage::Retreat)
-	{
-		// 0.0 → 1.0 へ増えていく（定位置から右の画面外へ出ていく）
-		const float t = 1.0f - (m_stageTimer / RETREAT_TIME);
-		offset.x = OFFSCREEN_DISTANCE * t;
-	}
-
-	for (auto& tentacle : m_tentacles)
-	{
-		tentacle->SetRootOffset(offset);
 	}
 }

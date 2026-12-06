@@ -61,4 +61,19 @@ void SwayPattern::End(std::vector<std::unique_ptr<Tentacle>>& tentacles)
 void SwayPattern::Update(float elapsedTime, std::vector<std::unique_ptr<Tentacle>>& tentacles, const Vector2D& playerPos)
 {
 	m_timer -= elapsedTime;
+	m_elapsed += elapsedTime;
+
+	for (size_t i = 0; i < tentacles.size(); ++i)
+	{
+		if (tentacles[i] == nullptr) continue;
+
+		WaveParams wave;
+		wave.bend = BEND;
+		wave.amplitude = AMPLITUDE;
+		wave.speed = SPEED;
+		wave.phase = PHASE;
+		// 触手ごとに時間をずらすと、4本が揃わず自然に見える
+		wave.time = m_elapsed + static_cast<float>(i) * 0.5f;
+		tentacles[i]->SetWave(wave);
+	}
 }

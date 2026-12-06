@@ -93,7 +93,7 @@ void Tentacle::Update(float elapsedTime)
 		m_parts[i]->Update(elapsedTime);
 
 		// 角度を曲げる(部位ごとに波をずらすので、波が付け根から先端へ伝わる)
-		currentAngle += BEND + AMPLITUDE * std::sin(m_time * SPEED - i * PHASE);
+		currentAngle += m_wave.bend + m_wave.amplitude * std::sin(m_wave.time * m_wave.speed - i * m_wave.phase);
 
 		// 現在の部位から見た『次の部位が伸びている方向（進行方向）』に、1部位ぶん進む
 		currentPos.x += std::cos(currentAngle) * SEGMENT_LENGTH * m_lengthScale;
@@ -116,7 +116,6 @@ void Tentacle::Update(float elapsedTime)
 void Tentacle::Render() const
 {
 	if (!m_isActive) return;
-
 
 
 	// 先端から描くと、根元の円が手前に重なる

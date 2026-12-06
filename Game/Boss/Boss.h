@@ -18,6 +18,9 @@ public:
 	// 仮想デストラクタ
 	virtual ~Boss() = default;
 
+	// 初期化
+	virtual void Initialize() = 0;
+
 	// 更新処理
 	virtual void Update(float elapsedTime) = 0;
 

@@ -71,6 +71,7 @@ public:
 #pragma endregion
 
 	// Boss からのオーバーライド
+	void Initialize() override;
 	void Update(float elapsedTime) override;
 	void Render() const override;
 	bool IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut, bool& dealsDamage) const override;
