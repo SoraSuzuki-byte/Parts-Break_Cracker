@@ -69,6 +69,9 @@ private:
 	// 描画に使用する画像ハンドル（未設定時は -1）
 	int m_graphicsHandle = -1;
 
+	// 攻撃中か？
+	bool m_isAttacking = false;
+
 
 public:
 	BossPart(const Vector2D& pos, float radius, int maxHp);
@@ -89,6 +92,12 @@ public:
 	void StartBreakEffect();
 
 #pragma region 取得・設定
+
+	/// <summary>
+	/// 攻撃中フラグを設定
+	/// </summary>
+	/// <param name="isAttacking">trueなら攻撃中になる</param>
+	void SetAttacking(bool isAttacking) { m_isAttacking = isAttacking; }
 
 	/// <summary>
 	/// 部位の状態に応じた画像ハンドルを設定する

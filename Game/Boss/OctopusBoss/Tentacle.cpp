@@ -44,6 +44,7 @@ Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCo
 		m_parts.back()->SetImage(PartImage::OctopusNormal, rm.GetGraphicsHandle(sora::GraphicsID::TentacleNormal));
 		m_parts.back()->SetImage(PartImage::OctopusDamaged, rm.GetGraphicsHandle(sora::GraphicsID::TentacleDamaged));
 		m_parts.back()->SetBreakFrames(&rm.GetAnimationHandles(sora::AnimationID::TentacleBroken));
+		m_parts.back()->SetImage(PartImage::OctopusAttack, rm.GetGraphicsHandle(sora::GraphicsID::TentacleAttack));
 		m_parts.back()->Initialize(); // HPは入っているので、状態（Normal）に入れる	
 	}
 }
@@ -88,6 +89,8 @@ void Tentacle::Update(float elapsedTime)
 		// いまの位置を、この部位に入れる
 		m_parts[i]->SetPosition(currentPos);// 最初にこの行を実行することで、0番目の部位（i = 0）の座標が確実に付け根の位置（m_root）に固定されます。
 
+		// 攻撃中フラグを渡して更新する
+		m_parts[i]->SetAttacking(m_isAttacking);
 		// 破壊エフェクトなどのアニメを進める
 		m_parts[i]->Update(elapsedTime);
 

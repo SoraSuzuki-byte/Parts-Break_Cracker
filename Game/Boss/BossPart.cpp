@@ -82,11 +82,18 @@ void BossPart::Render(const GameContext& gameContext) const
 
 
 	// テクスチャの代入
-	const PartImage image = m_state->GetImage();
+	const PartImage stateImage = m_state->GetImage();
 
-
-	if (image != PartImage::None)// BrokenStateなら描かない
+	// BrokenStateなら描かない
+	if (stateImage != PartImage::None)
 	{
+
+		// 攻撃中は、Normal / Damaged の代わりに Attack 画像を使う
+		PartImage image = stateImage;
+		if (m_isAttacking) {
+			image = PartImage::OctopusAttack;
+		}
+
 		const int handle = m_images[static_cast<int>(image)];
 
 		if (handle != (-1)) // 未設定なら何も描かない

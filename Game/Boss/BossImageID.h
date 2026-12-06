@@ -16,5 +16,8 @@ enum class PartImage
 	None,
 	OctopusNormal,
 	OctopusDamaged,
-	Count
+	OctopusAttack,
+
+
+	Count,
 };

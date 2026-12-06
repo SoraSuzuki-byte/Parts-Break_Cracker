@@ -25,7 +25,7 @@ namespace PlayerConstants
 
 	constexpr float ATTACK_RADIUS = 40.0f; ///< 攻撃の円の半径
 	constexpr float ATTACK_REACH  = 80.0f; ///< 体の中心から、攻撃の円の中心までの距離
-	constexpr int   ATTACK_DAMAGE = 25;    ///< 攻撃のダメージ量
+	constexpr int   ATTACK_DAMAGE = 50;    ///< 攻撃のダメージ量
 
 	constexpr float ATTACK_TIME = 0.3f;    ///< 攻撃の持続時間（秒）
 	constexpr float ATTACK_COOLDOWN = 0.3f;///< 攻撃のクールダウン（秒）
