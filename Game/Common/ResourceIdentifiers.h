@@ -17,6 +17,7 @@ namespace sora
         TentacleNormal,
         TentacleDamaged,
         TentacleAttack,
+        OctopusFace,
         // 追加するときは この場所と
         // ResourceTable.hの　GraphicsEntryに一行。 
     };

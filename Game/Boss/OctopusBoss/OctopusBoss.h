@@ -14,6 +14,7 @@
 #include <vector>
 #include <memory>
 class Tentacle;
+class OctopusFace;
 class AttackPattern;
 struct GameContext;
 
@@ -43,14 +44,37 @@ private:
 	};
 	// 現在の行動段階
 	Stage m_stage{ Stage::Enter };
-
 	// 現在の段階の残り時間（秒）
 	float m_stageTimer{ ENTER_TIME };
+
+    // ボス全体の基準位置（顔の中心）
+	Vector2D m_position;     
+	// 各触手の付け根の相対位置（m_tentacles と同じ順）
+	std::vector<Vector2D> m_rootLocal;    
+
+
+	static constexpr float FACE_HOME_X = 1280.0f;
+	static constexpr float FACE_HOME_Y = 590.0f;
+	static constexpr float MOVE_SPEED = 120.0f;   // px/秒
+	static constexpr float STOP_DISTANCE = 250.0f;   // この距離よりは近づかない
+	static constexpr float MIN_X = 640.0f, MAX_X = 1280.0f;   // 仮
+	static constexpr float MIN_Y = 450.0f, MAX_Y = 650.0f;    // 仮
+
+	// 片側の触手の本数
+	static constexpr int TENTACLE_COUNT = 4;
 
 	// 最大HP
 	static constexpr int MAX_HP = 250;
 	// 1部位壊れるごとに減るHP量
 	static constexpr int DAMAGE_PER_SEGMENT = 5;
+	// 顔へのダメージ
+	static constexpr int FACE_DAMAGE = 10;
+
+
+
+
+	// 顔のインスタンス
+	std::unique_ptr<OctopusFace> m_face;
 
 	// 持っている触手のリスト
 	std::vector<std::unique_ptr<Tentacle>> m_tentacles;
@@ -70,7 +94,9 @@ public:
 	OctopusBoss& operator=(OctopusBoss&&) = delete;
 #pragma endregion
 
-	// Boss からのオーバーライド
+
+#pragma region Boss からのオーバーライド
+
 	void Initialize() override;
 	void Update(float elapsedTime) override;
 	void Render() const override;
@@ -81,6 +107,23 @@ public:
 	// ITentacleObserver からのオーバーライド（
 	// 部位が1つ壊れたときに呼ばれる）
 	void OnSegmentBroken() override;
+
+#pragma endregion
+
+
+
+	/// <summary>
+	/// 攻撃状態中のボス移動を更新する
+	/// </summary>
+	/// <param name="elapsedTime">経過時間</param>
+	void UpdateMovement(float elapsedTime);
+
+
+	/// <summary>
+	/// ボス基準位置を顔および全触手の付け根基準位置に反映する
+	/// </summary>
+	void ApplyPosition();
+
 
 #pragma region 内部実装
 private:

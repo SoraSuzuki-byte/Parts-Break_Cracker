@@ -25,6 +25,8 @@ namespace sora
 		{ GraphicsID::TentacleNormal, SORA_TEXTURE_DIR L"TentacleNormal.png" },
 		{ GraphicsID::TentacleDamaged, SORA_TEXTURE_DIR L"TentacleDamaged.png" },
 		{ GraphicsID::TentacleAttack, SORA_TEXTURE_DIR L"TentacleAttack.png" },
+		{ GraphicsID::OctopusFace, SORA_TEXTURE_DIR L"OctopusFace.png" },
+
 
 		// 追加するときは ここと
 		// ResourceIdentifiers.hのGraphicsIDのenumに、1行

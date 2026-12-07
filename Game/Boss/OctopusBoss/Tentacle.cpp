@@ -284,7 +284,8 @@ bool Tentacle::IsCollidingWithCircle(const Vector2D& center, float radius, Vecto
 /// <param name="offset">基準位置からの移動量</param>
 void Tentacle::SetRootOffset(const Vector2D& offset)
 {
-	m_root = m_homeRoot + offset;
+	m_rootOffset = offset;
+	m_root = m_homeRoot + m_rootOffset;
 }
 
 
@@ -318,7 +319,7 @@ void Tentacle::Restore()
 void Tentacle::SetHomeRoot(const Vector2D& homeRoot)
 {
 	m_homeRoot = homeRoot;
-	m_root = homeRoot;
+	m_root = m_homeRoot + m_rootOffset;   // オフセットを保ったまま基準だけ動かす
 }
 
 

@@ -367,9 +367,6 @@ bool Player::IsAttacking() const
 /// <returns>攻撃判定を処理していいかどうか</returns>
 bool Player::CanDealAttackDamage() const
 {
-	// 画像に置き換える時、「最後のコマの間だけ true」にかえて＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
-
-
 	// 攻撃中 かつ、この攻撃がまだ当たっていない
 	return IsAttacking();
 }

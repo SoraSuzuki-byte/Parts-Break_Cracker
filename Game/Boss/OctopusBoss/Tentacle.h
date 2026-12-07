@@ -86,6 +86,8 @@ private:
 	// パターンから渡される波のパラメータ
 	WaveParams m_wave;
 
+	// パターンによるずらし量
+	Vector2D m_rootOffset{ 0.0f, 0.0f };   
 
 public:
 	// コンストラクタ / デストラクタ
