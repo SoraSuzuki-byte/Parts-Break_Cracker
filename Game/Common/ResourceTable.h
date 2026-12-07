@@ -21,8 +21,7 @@ namespace sora
 	inline constexpr GraphicsEntry GRAPHICS_TABLE[] =
 	{
 		{ GraphicsID::TridentLogo, SORA_TEXTURE_DIR L"TridentLogo.png" },
-		{ GraphicsID::StgAll,      SORA_TEXTURE_DIR L"ShootingGame.png" },
-		{ GraphicsID::aaa,		   SORA_TEXTURE_DIR L"aaa.png" },
+		{ GraphicsID::BgStage01,      SORA_TEXTURE_DIR L"bg_stage01.jpg" },
 		{ GraphicsID::TentacleNormal, SORA_TEXTURE_DIR L"TentacleNormal.png" },
 		{ GraphicsID::TentacleDamaged, SORA_TEXTURE_DIR L"TentacleDamaged.png" },
 		{ GraphicsID::TentacleAttack, SORA_TEXTURE_DIR L"TentacleAttack.png" },

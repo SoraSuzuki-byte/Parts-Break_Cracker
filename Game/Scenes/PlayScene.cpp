@@ -119,6 +119,9 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 /// </summary>
 void PlayScene::Render()
 {
+    const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage01);
+	DrawGraph(0, 0, graphicsHandle, TRUE);
+
     m_boss->Render();
     m_player->Render();
     m_boss->RenderHpBar();
