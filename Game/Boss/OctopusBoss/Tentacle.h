@@ -142,10 +142,23 @@ public:
 
 
 	/// <summary>
+	/// 現在の経過時間を維持したまま、波の形状パラメータを設定する
+	/// </summary>
+	/// <param name="wave">波のパラメータ</param>
+	void SetWaveShape(const WaveParams& wave)
+	{
+		m_wave.bend = wave.bend;
+		m_wave.amplitude = wave.amplitude;
+		m_wave.speed = wave.speed;
+		m_wave.phase = wave.phase;
+	}
+
+
+	/// <summary>
 	/// 波のパラメータを設定する
 	/// </summary>
 	/// <param name="wave">波のパラメータ</param>
-	void SetWave(const WaveParams& wave) { m_wave = wave; }
+	//void SetWave(const WaveParams& wave) { m_wave = wave; }
 
 	/// <summary>
 	/// 攻撃中のフラグを取得

@@ -71,6 +71,9 @@ void Tentacle::Update(float elapsedTime)
 {
 	if (!m_isActive) return;
 
+	// 揺れの時間を蓄積
+	m_wave.time += elapsedTime;   
+
 	// 経過時間を蓄積
 	m_time += elapsedTime;
 

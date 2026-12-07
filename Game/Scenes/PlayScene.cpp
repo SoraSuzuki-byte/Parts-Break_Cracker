@@ -62,7 +62,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
         // シーン変更
         sceneManager.RequestNextSceneID(SceneID::ResultSceneID);
     }
-	// Rキーが押されたら
+	// Wキーが押されたら
     if (keyTrigger & PAD_INPUT_R) {
 		// Bossを初期化する
         m_boss->Initialize();

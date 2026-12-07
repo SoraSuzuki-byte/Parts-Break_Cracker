@@ -14,27 +14,23 @@ class Tentacle;
 class SwayPattern : public AttackPattern
 {
 private:
-	// 攻撃する時間
-	static constexpr float ATTACK_TIME = 2.0f;
+	// 攻撃をする時間の長さ
+	static constexpr float ATTACK_TIME = 5.0f;
+	// 攻撃をしないチャンスタイムの長さ
+	static constexpr float CHANCE_TIME = 5.0f;		
 
 	// 曲がり具合
 	static constexpr float BEND = 0.02f;
-
 	// 振れ幅
 	static constexpr float AMPLITUDE = 0.18f;
-
 	// 速さ
 	static constexpr float SPEED = 1.2f;
-
 	// 位相のずれ
 	static constexpr float PHASE = 0.26f;
 
 
 	// 残り時間のタイマー
 	float m_timer{ ATTACK_TIME };
-
-	// パターン開始からの経過時間
-	float m_elapsed{};
 
 public:
 	/// <summary>
@@ -71,4 +67,12 @@ public:
 	/// </summary>
 	/// <returns>終了していたらtrue</returns>
 	bool IsFinished() const override { return m_timer <= 0.0f; }
+
+
+
+	/// <summary>
+	/// チャンスタイムの取得
+	/// </summary>
+	/// <returns>チャンスタイムを返す</returns>
+	float GetChanceTime() const { return CHANCE_TIME; }
 };

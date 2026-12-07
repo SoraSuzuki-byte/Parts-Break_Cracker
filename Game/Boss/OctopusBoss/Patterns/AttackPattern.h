@@ -42,4 +42,6 @@ public:
 
 	// この攻撃パターンで必要な触手の本数を取得する（プール確保用）
 	virtual int GetRequiredTentacleCount() const { return 0; }
+
+	virtual float GetChanceTime() const { return 2.0f; } // デフォルトのチャンス時間
 };

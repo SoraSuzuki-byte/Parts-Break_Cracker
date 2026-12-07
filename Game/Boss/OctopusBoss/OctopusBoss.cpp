@@ -21,25 +21,38 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	, m_gameContext{ gameContext }
 	, m_pattern { std::make_unique<SwayPattern>() }
 {
-	const PartImageSet tentacleImages// 触手部位で使う画像（通常・ダメージ・攻撃）と破壊エフェクトのセット
+	const PartImageSet tentacleImages// 触手部位で使う画像
 	{
 		sora::GraphicsID::TentacleNormal,
 		sora::GraphicsID::TentacleDamaged,
 		sora::GraphicsID::TentacleAttack,
 		sora::AnimationID::TentacleBroken,
 	};
-	// 触手を1本生成して登録
-	//auto tentacle = std::make_unique<Tentacle>(/* 付け根の座標など */);
-	auto tentacle = std::make_unique<Tentacle>(m_gameContext, Vector2D(1280.0f, 650.0f), 12, tentacleImages);
 
-	// 触手に「壊れたら自分(this)に連絡してね」と登録する
-	tentacle->SetObserver(this);
+	// 触手の本数と配置（付け根のYを等間隔にずらして重ならないようにする）
+	constexpr int   TENTACLE_COUNT = 4;
+	constexpr float ROOT_X = 1280.0f;
+	constexpr float ROOT_BOTTOM_Y = 650.0f;   // 一番下の触手のY（元の座標）
+	constexpr float ROOT_INTERVAL_Y = 40.0f;   // 触手どうしの縦の間隔
 
-	// 付け根の向きを設定
-	tentacle->SetRootAngle(DX_PI_F);
+	// メモリ上のキャパシティを予約
+	m_tentacles.reserve(TENTACLE_COUNT);
 
-	// すべての設定が終わった最後の1行で std::move を呼ぶのが鉄則
-	m_tentacles.push_back(std::move(tentacle));
+	for (int i = 0; i < TENTACLE_COUNT; ++i)
+	{
+		const Vector2D rootPos{ ROOT_X, ROOT_BOTTOM_Y - ROOT_INTERVAL_Y * i };
+
+		auto tentacle = std::make_unique<Tentacle>(m_gameContext, rootPos, 12, tentacleImages);
+
+		// 触手に「壊れたら自分(this)に連絡してね」と登録する
+		tentacle->SetObserver(this);
+
+		// 付け根の向きを設定
+		tentacle->SetRootAngle(DX_PI_F);
+
+		// すべての設定が終わった最後の1行で std::move を呼ぶのが鉄則
+		m_tentacles.push_back(std::move(tentacle));
+	}
 }
 
 
@@ -58,7 +71,13 @@ OctopusBoss::~OctopusBoss() = default;
 /// </summary>
 void OctopusBoss::Initialize()
 {
-
+	// 壊れた節などを元の状態に戻す
+	for (auto& tentacle : m_tentacles)
+	{
+		if (tentacle != nullptr) {
+			tentacle->Restore();
+		}
+	}
 }
 
 
@@ -223,7 +242,7 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 			{
 				m_pattern->End(m_tentacles);
 				m_stage = Stage::Chance;
-				m_stageTimer = CHANCE_TIME;
+				m_stageTimer = m_pattern->GetChanceTime(); // パターンごとのチャンス時間を反映
 			}
 		}
 		else
