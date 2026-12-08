@@ -180,9 +180,22 @@ void PlayScene::DebugDraw()
 /// </summary>
 void PlayScene::DrawPlayerHp()
 {
-    int hp = m_player->GetHp();
+    // 半分にした値を使う
+    int halfHp = m_player->GetHp() / 2;
 
-    for (int i = 0; i <= hp; i++)
+    // 半分削れていたら、そのアイコンにする
+    if (m_player->GetHp() % 2 == 1) // 奇数だったら
+    {
+        DrawGraph(
+            PlayerConstants::HP_POS_X,
+            PlayerConstants::HP_POS_Y + (halfHp * PlayerConstants::HP_ICON_DISTANCE),
+            m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpHalf),
+            true
+        );
+
+    }
+
+    for (int i = 0; i < halfHp; i++)
     {
         DrawGraph(
             PlayerConstants::HP_POS_X,

@@ -31,6 +31,7 @@ namespace sora
 		{ GraphicsID::OctopusFace, SORA_TEXTURE_DIR L"OctopusFace.png" },
 
 		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"icon_hp_max.png" },
+		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"icon_hp_half.png" },
 
 
 
