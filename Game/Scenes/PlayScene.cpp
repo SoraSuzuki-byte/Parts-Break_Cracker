@@ -23,6 +23,7 @@
 /// <param name="gameContext">ゲームコンテキスト</param>
 PlayScene::PlayScene(GameContext& gameContext)
     : m_gameContext{ gameContext }
+    , m_playerHpUI{ gameContext.m_resourceManager }
 {
     m_player = std::make_unique<Player>(gameContext);
 }
@@ -42,7 +43,7 @@ void PlayScene::Initialize()
     if (m_player)
     {
         m_player->Initialize();
-        m_prevHp = PlayerConstants::MAX_HP;
+        m_playerHpUI.Reset(PlayerConstants::MAX_HP);
     }
 
     // ボスの生成・初期化
@@ -75,9 +76,8 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
     }
 
 
-	// Wキーが押されたら
+	// Wキーが押されたら初期化
     if (keyTrigger & PAD_INPUT_R) {
-		// Bossを初期化する
         m_boss->Initialize();
     }
 
@@ -123,8 +123,8 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
     m_boss->Update(elapsedTime);
 
 
-    // HP減少エフェクトの更新
-    UpdatePlayerHpEffect(elapsedTime);
+    // HPアイコンの更新
+    m_playerHpUI.Update(m_player->GetHp(), elapsedTime);
 }
 
 
@@ -146,7 +146,7 @@ void PlayScene::Render()
 
 
     // HPアイコンを描画
-    DrawPlayerHp();
+    m_playerHpUI.Render();
 }
 
 
@@ -175,71 +175,4 @@ void PlayScene::DebugDraw()
     // デバッグ時に表示したいことを、ここに書く
 #endif
 
-}
-
-
-
-
-
-
-/// <summary>
-/// PlayerのHPアイコンを描画
-/// </summary>
-void PlayScene::DrawPlayerHp()
-{
-
-    // 半分にした値を使う
-    int halfHp = m_player->GetHp() / 2;
-
-    // 半分削れていたら、そのアイコンにする
-    if (m_player->GetHp() % 2 == 1) // 奇数だったら
-    {
-        DrawGraph(
-            PlayerConstants::HP_POS_X,
-            PlayerConstants::HP_POS_Y + (halfHp * PlayerConstants::HP_ICON_DISTANCE),
-            m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpHalf),
-            true
-        );
-    }
-
-    for (int i = 0; i < halfHp; i++)
-    {
-        DrawGraph(
-            PlayerConstants::HP_POS_X,
-            PlayerConstants::HP_POS_Y + (i * PlayerConstants::HP_ICON_DISTANCE),
-            m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpMax),
-            true
-        );
-    }
-
-    // ダメージを受けた時のHPアイコンのエフェクト
-    m_hpIconEffect.Render();
-}
-
-
-
-
-
-
-
-/// <summary>
-/// 破壊エフェクトを流す
-/// </summary>
-/// <param name="elapsedTime">経過時間</param>
-void PlayScene::UpdatePlayerHpEffect(float elapsedTime)
-{
-    const int hp = m_player->GetHp();
-
-    if (hp < m_prevHp)
-    {
-        // 変化した一番下のアイコン(アイコンは50x50なので中心は +25)
-        const int index = (m_prevHp - 1) / 2;
-        const int centerX = PlayerConstants::HP_POS_X + 25;
-        const int centerY = PlayerConstants::HP_POS_Y + (index * PlayerConstants::HP_ICON_DISTANCE) + 25;
-
-        m_hpIconEffect.Start(m_gameContext.m_resourceManager, centerX, centerY);
-    }
-    m_prevHp = hp;
-
-    m_hpIconEffect.Update(elapsedTime);
 }

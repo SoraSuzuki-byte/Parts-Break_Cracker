@@ -8,6 +8,7 @@
 #include "Game/Screen.h"
 #include "Game/Scenes/IScene.h"
 #include "Game/Common/Animator.h"
+#include "Game/UI/PlayerHpUI.h"
 #include "Game/UI/HpIconEffect.h"
 #include <memory>
 
@@ -23,16 +24,13 @@ private:
     // ゲームコンテキスト
     GameContext& m_gameContext; // 初期化リストと順番を合わせるため 先に書く
 
+    // PlayerのHPアイコン
+    PlayerHpUI m_playerHpUI;
+
     //// シーンで保持するオブジェクト
     std::unique_ptr<Player> m_player;
     std::unique_ptr<Boss>   m_boss; // ボスを基底クラスで保持
     //CollisionManager m_collisionManager{};
-
-    // HPアイコンのエフェクト
-    HpIconEffect m_hpIconEffect;
-
-    // 前フレームのPlayerのHP
-    int m_prevHp = 0;
 
 public:
     // コンストラクタ / デストラクタ
@@ -47,17 +45,4 @@ public:
     virtual void DebugDraw() override;
     
 private:
-
-    /// <summary>
-    /// PlayerのHPアイコンを描画
-    /// </summary>
-    void DrawPlayerHp();
-
-
-
-    /// <summary>
-    /// 破壊エフェクトを流す
-    /// </summary>
-    /// <param name="elapsedTime">経過時間</param>
-    void UpdatePlayerHpEffect(float elapsedTime);
 };

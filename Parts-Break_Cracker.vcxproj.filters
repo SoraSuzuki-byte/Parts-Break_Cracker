@@ -184,6 +184,9 @@
     <ClCompile Include="Game\UI\HpIconEffect.cpp">
       <Filter>Game\UI</Filter>
     </ClCompile>
+    <ClCompile Include="Game\UI\PlayerHpUI.cpp">
+      <Filter>Game\UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -316,6 +319,9 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="Game\UI\HpIconEffect.h">
+      <Filter>Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\UI\PlayerHpUI.h">
       <Filter>Game\UI</Filter>
     </ClInclude>
   </ItemGroup>
