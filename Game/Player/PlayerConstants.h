@@ -11,9 +11,6 @@
 
 namespace PlayerConstants
 {
-	constexpr float GROUND_Y = 700.0f;            ///< 地面のY座標（足元の位置）
-
-
 	// HPアイコンの位置
 	constexpr float HP_POS_X = 20.0f;
 	constexpr float HP_POS_Y = 200.0f;

@@ -37,8 +37,10 @@ namespace sora
         SlimeRun,
         SlimeJump,
 		SlimeFall,
+
         SlimeAttackEffect,
         TentacleBroken,
+        HpIconBreakEffect,
         // 追加するときは この場所と
         // ResourceTable.hの ANIMATION_TABLE に一行。
     };

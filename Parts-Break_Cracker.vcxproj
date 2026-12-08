@@ -163,6 +163,7 @@
     <ClCompile Include="Game\Scenes\ResultScene.cpp" />
     <ClCompile Include="Game\Scenes\SceneManager.cpp" />
     <ClCompile Include="Game\Scenes\TitleScene.cpp" />
+    <ClCompile Include="Game\UI\HpIconEffect.cpp" />
     <ClCompile Include="Library\MyLib\MyLibDrawGraph.cpp" />
     <ClCompile Include="Library\MyLib\MyLibDrawString.cpp" />
     <ClCompile Include="pch.cpp">
@@ -190,6 +191,7 @@
     <ClInclude Include="Game\Common\ResourceIdentifiers.h" />
     <ClInclude Include="Game\Common\ResourceManager.h" />
     <ClInclude Include="Game\Common\ResourceTable.h" />
+    <ClInclude Include="Game\GameConstants.h" />
     <ClInclude Include="Game\Player\Player.h" />
     <ClInclude Include="Game\Player\PlayerConstants.h" />
     <ClInclude Include="Game\Player\States\AirState.h" />
@@ -205,6 +207,7 @@
     <ClInclude Include="Game\Scenes\SceneID.h" />
     <ClInclude Include="Game\Scenes\SceneManager.h" />
     <ClInclude Include="Game\Scenes\TitleScene.h" />
+    <ClInclude Include="Game\UI\HpIconEffect.h" />
     <ClInclude Include="Library\GameMath.h" />
     <ClInclude Include="Library\MyLib\MyLibCircleCollision.h" />
     <ClInclude Include="Library\MyLib\MyLibDrawGraph.h" />

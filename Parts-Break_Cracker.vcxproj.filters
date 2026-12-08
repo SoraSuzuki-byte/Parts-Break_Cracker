@@ -54,6 +54,9 @@
     <Filter Include="Game\Boss\OctopusBoss\Patterns">
       <UniqueIdentifier>{5965a22f-8f51-4954-b58c-a4983d14a72c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\UI">
+      <UniqueIdentifier>{1a9da0b4-f24a-48c0-8d24-f3e581b88a8c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <!-- ファイル -->
   <ItemGroup>
@@ -177,6 +180,9 @@
     <ClCompile Include="Game\Common\Animator.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusFace.cpp">
       <Filter>Game\Boss\OctopusBoss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\UI\HpIconEffect.cpp">
+      <Filter>Game\UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -305,6 +311,12 @@
     </ClInclude>
     <ClInclude Include="Game\Common\BattleResult.h">
       <Filter>Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\GameConstants.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\UI\HpIconEffect.h">
+      <Filter>Game\UI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

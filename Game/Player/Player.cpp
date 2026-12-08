@@ -15,6 +15,7 @@
 #include "Game/Common/GameContext.h"
 #include "Game/Screen.h"
 #include "PlayerConstants.h"
+#include "Game/GameConstants.h"
 
 
 
@@ -49,7 +50,7 @@ Player::~Player()
 void Player::Initialize()
 {
 	m_x = 100.0f + PlayerConstants::HALF_WIDTH;
-	m_y = PlayerConstants::GROUND_Y;
+	m_y = GameConstants::GROUND_Y;
 	m_hp = PlayerConstants::MAX_HP;
 
 	// 最初は IdleState
@@ -114,10 +115,10 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 	UpdatePosition(elapsedTime);
 
 	// 着地補正の処理
-	if ((GetY() >= PlayerConstants::GROUND_Y)
+	if ((GetY() >= GameConstants::GROUND_Y)
 		&& (IsFalling()))
 	{
-		m_y = PlayerConstants::GROUND_Y;
+		m_y = GameConstants::GROUND_Y;
 		SetVelocityY(0.0f);
 	}
 
@@ -222,8 +223,8 @@ void Player::ClampToScreen()
 	m_x = std::clamp(m_x, minX, maxX);
 
 	// 地面の制限
-	if (m_y > PlayerConstants::GROUND_Y) {
-		m_y = PlayerConstants::GROUND_Y;
+	if (m_y > GameConstants::GROUND_Y) {
+		m_y = GameConstants::GROUND_Y;
 	}
 }
 
@@ -507,6 +508,6 @@ void Player::ApplyGravity(float elapsedTime)
 /// <returns>着地しているか</returns>
 bool Player::IsGrounded() const
 {
-	 return (GetY() >= PlayerConstants::GROUND_Y
+	 return (GetY() >= GameConstants::GROUND_Y
 			|| m_isOnPlatform);
 }

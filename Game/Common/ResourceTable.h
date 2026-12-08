@@ -30,8 +30,8 @@ namespace sora
 		{ GraphicsID::TentacleAttack, SORA_TEXTURE_DIR L"TentacleAttack.png" },
 		{ GraphicsID::OctopusFace, SORA_TEXTURE_DIR L"OctopusFace.png" },
 
-		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"icon_hp_max.png" },
-		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"icon_hp_half.png" },
+		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"hpIcon_max.png" },
+		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"hpIcon_half.png" },
 
 
 
@@ -60,10 +60,11 @@ namespace sora
 		{ AnimationID::SlimeRun, SORA_TEXTURE_DIR L"SlimeRun.png", 7, 7, 1, 128, 34 },
 		{ AnimationID::SlimeJump, SORA_TEXTURE_DIR L"SlimeJump.png", 13, 13, 1, 128, 62 },
 		{ AnimationID::SlimeFall, SORA_TEXTURE_DIR L"SlimeFall.png", 1, 1, 1, 128, 62 },
+
 		{ AnimationID::SlimeAttackEffect, SORA_TEXTURE_DIR L"SlimeAttackEffect.png", 5, 5, 1, 96, 80 },
 		{ AnimationID::TentacleBroken, SORA_TEXTURE_DIR L"TentacleBroken.png", 6, 6, 1, 160, 160 },
+		{ AnimationID::HpIconBreakEffect, SORA_TEXTURE_DIR L"hpIcon_break_effect.png", 4, 4, 1, 200, 200 },
 	};
-
 
 }
 	// ヘッダーに定義を書くので inline（複数の .cpp から読まれても多重定義にならない）

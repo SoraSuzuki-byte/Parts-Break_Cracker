@@ -15,6 +15,7 @@
 #include "Game/Player/Player.h"
 #include "Game/Boss/OctopusBoss/OctopusBoss.h"
 #include <cassert>
+#include <algorithm>
 
 /// <summary>
 /// コンストラクタ
@@ -36,10 +37,12 @@ PlayScene::~PlayScene() = default;
 /// </summary>
 void PlayScene::Initialize()
 {
+
     // プレイヤーの初期化
     if (m_player)
     {
         m_player->Initialize();
+        m_prevHp = PlayerConstants::MAX_HP;
     }
 
     // ボスの生成・初期化
@@ -118,6 +121,10 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 
     // Boss更新
     m_boss->Update(elapsedTime);
+
+
+    // HP減少エフェクトの更新
+    UpdatePlayerHpEffect(elapsedTime);
 }
 
 
@@ -138,7 +145,7 @@ void PlayScene::Render()
     m_boss->RenderHpBar();
 
 
-    // HPアイコンを
+    // HPアイコンを描画
     DrawPlayerHp();
 }
 
@@ -162,7 +169,7 @@ void PlayScene::Finalize()
 /// </summary>
 void PlayScene::DebugDraw()
 {
-    mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y, L"Play Scene", mylib::StringAlign::Center, 50);
+    //mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y, L"Play Scene", mylib::StringAlign::Center, 50);
 
 #if defined(_DEBUG)
     // デバッグ時に表示したいことを、ここに書く
@@ -180,6 +187,7 @@ void PlayScene::DebugDraw()
 /// </summary>
 void PlayScene::DrawPlayerHp()
 {
+
     // 半分にした値を使う
     int halfHp = m_player->GetHp() / 2;
 
@@ -192,7 +200,6 @@ void PlayScene::DrawPlayerHp()
             m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpHalf),
             true
         );
-
     }
 
     for (int i = 0; i < halfHp; i++)
@@ -204,4 +211,35 @@ void PlayScene::DrawPlayerHp()
             true
         );
     }
+
+    // ダメージを受けた時のHPアイコンのエフェクト
+    m_hpIconEffect.Render();
+}
+
+
+
+
+
+
+
+/// <summary>
+/// 破壊エフェクトを流す
+/// </summary>
+/// <param name="elapsedTime">経過時間</param>
+void PlayScene::UpdatePlayerHpEffect(float elapsedTime)
+{
+    const int hp = m_player->GetHp();
+
+    if (hp < m_prevHp)
+    {
+        // 変化した一番下のアイコン(アイコンは50x50なので中心は +25)
+        const int index = (m_prevHp - 1) / 2;
+        const int centerX = PlayerConstants::HP_POS_X + 25;
+        const int centerY = PlayerConstants::HP_POS_Y + (index * PlayerConstants::HP_ICON_DISTANCE) + 25;
+
+        m_hpIconEffect.Start(m_gameContext.m_resourceManager, centerX, centerY);
+    }
+    m_prevHp = hp;
+
+    m_hpIconEffect.Update(elapsedTime);
 }
