@@ -13,6 +13,17 @@ namespace PlayerConstants
 {
 	constexpr float GROUND_Y = 700.0f;            ///< 地面のY座標（足元の位置）
 
+
+	// HPアイコンの位置
+	constexpr float HP_POS_X = 20.0f;
+	constexpr float HP_POS_Y = 200.0f;
+
+	// HPアイコンの間隔
+	constexpr float HP_ICON_DISTANCE = 50.0f;
+
+
+
+
 	// 見た目
 	constexpr float SPRITE_HEIGHT = 34.0f;      ///< 画像1フレームの高さ
 	constexpr float WIDTH = 47.0f;              ///< 本体の幅
@@ -33,7 +44,9 @@ namespace PlayerConstants
 	constexpr float ATTACK_TIME = 0.3f;    ///< 攻撃の持続時間（秒）
 	constexpr float ATTACK_COOLDOWN = 0.3f;///< 攻撃のクールダウン（秒）
 
+
 	// 被ダメージ関連
 	constexpr int   MAX_HP = 10;
 	constexpr float INVINCIBLE_TIME = 1.0f;   ///< ダメージ後の無敵時間（秒）
+
 }

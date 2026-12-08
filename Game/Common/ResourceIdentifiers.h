@@ -16,10 +16,13 @@ namespace sora
         BgWin,
         BgLose,
         BgStage01,
+
         TentacleNormal,
         TentacleDamaged,
         TentacleAttack,
         OctopusFace,
+
+        IconHpMax,
         // 追加するときは この場所と
         // ResourceTable.hの　GraphicsEntryに一行。 
     };

@@ -40,4 +40,9 @@ public:
     virtual void DebugDraw() override;
     
 private:
+
+    /// <summary>
+    /// PlayerのHPアイコンを描画
+    /// </summary>
+    void DrawPlayerHp();
 };

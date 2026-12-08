@@ -124,6 +124,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 
 
 
+
 /// <summary>
 /// 描画
 /// </summary>
@@ -135,6 +136,10 @@ void PlayScene::Render()
     m_boss->Render();
     m_player->Render();
     m_boss->RenderHpBar();
+
+
+    // HPアイコンを
+    DrawPlayerHp();
 }
 
 
@@ -163,4 +168,27 @@ void PlayScene::DebugDraw()
     // デバッグ時に表示したいことを、ここに書く
 #endif
 
+}
+
+
+
+
+
+
+/// <summary>
+/// PlayerのHPアイコンを描画
+/// </summary>
+void PlayScene::DrawPlayerHp()
+{
+    int hp = m_player->GetHp();
+
+    for (int i = 0; i <= hp; i++)
+    {
+        DrawGraph(
+            PlayerConstants::HP_POS_X,
+            PlayerConstants::HP_POS_Y + (i * PlayerConstants::HP_ICON_DISTANCE),
+            m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpMax),
+            true
+        );
+    }
 }
