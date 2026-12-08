@@ -42,7 +42,6 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	};
 
 	// 触手の本数と配置（付け根のYを等間隔にずらして重ならないようにする）
-	constexpr int   TENTACLE_COUNT = 4;
 	constexpr float ROOT_X = 1280.0f;
 	constexpr float ROOT_BOTTOM_Y = 650.0f;   // 一番下の触手のY（元の座標）
 	constexpr float ROOT_INTERVAL_Y = 40.0f;   // 触手どうしの縦の間隔
@@ -152,15 +151,15 @@ void OctopusBoss::Update(float elapsedTime)
 /// </summary>
 void OctopusBoss::Render() const
 {
-	// 顔の描画
-	m_face->Render();
-
-
 	// 触手の描画
 	for (const auto& tentacle : m_tentacles)
 	{
 		tentacle->Render();
 	}
+
+	// 顔の描画
+	m_face->Render();
+
 
 	if (m_stage == Stage::Chance)
 	{

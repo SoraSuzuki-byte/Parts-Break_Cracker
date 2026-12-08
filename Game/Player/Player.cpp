@@ -138,7 +138,7 @@ void Player::Render() const
 	if (handle != (-1))
 	{
 		DrawRotaGraph(static_cast<int>(m_x),
-			static_cast<int>(m_y - PlayerConstants::HEIGHT / 2),
+			static_cast<int>(m_y - PlayerConstants::SPRITE_HEIGHT / 2),
 			1.0, 0.0, handle, TRUE);
 	}
 

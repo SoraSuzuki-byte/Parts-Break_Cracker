@@ -55,12 +55,15 @@ private:
 
 	static constexpr float FACE_HOME_X = 1280.0f;
 	static constexpr float FACE_HOME_Y = 590.0f;
-	static constexpr float MOVE_SPEED = 120.0f;   // px/秒
-	static constexpr float STOP_DISTANCE = 250.0f;   // この距離よりは近づかない
-	static constexpr float MIN_X = 640.0f, MAX_X = 1280.0f;   // 仮
-	static constexpr float MIN_Y = 450.0f, MAX_Y = 650.0f;    // 仮
+	static constexpr float MOVE_SPEED = 220.0f;   // px/秒
+	static constexpr float STOP_DISTANCE = 1.0f;   // この距離よりは近づかない
+	// ボス基準位置のX座標の可動範囲（左端の踏み込み限界〜右端の基準限界）
+	static constexpr float MIN_X = 400.0f, MAX_X = 1280.0f;
+	// ボス基準位置のY座標の可動範囲（上端限界〜下端限界）
+	static constexpr float MIN_Y = 300.0f, MAX_Y = 650.0f;
 
-	// 片側の触手の本数
+
+	// 片側の、触手の本数
 	static constexpr int TENTACLE_COUNT = 4;
 
 	// 最大HP

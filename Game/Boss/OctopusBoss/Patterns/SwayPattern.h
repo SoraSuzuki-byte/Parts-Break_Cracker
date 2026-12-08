@@ -15,9 +15,9 @@ class SwayPattern : public AttackPattern
 {
 private:
 	// 攻撃をする時間の長さ
-	static constexpr float ATTACK_TIME = 5.0f;
+	static constexpr float ATTACK_TIME = 4.0f;
 	// 攻撃をしないチャンスタイムの長さ
-	static constexpr float CHANCE_TIME = 5.0f;		
+	static constexpr float CHANCE_TIME = 4.0f;		
 
 	// 曲がり具合
 	static constexpr float BEND = 0.02f;
