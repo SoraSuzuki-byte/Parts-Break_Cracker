@@ -12,7 +12,9 @@ namespace sora
 {
     enum class GraphicsID : uint16_t
     {
-        TridentLogo,
+        BgTitle,
+        BgWin,
+        BgLose,
         BgStage01,
         TentacleNormal,
         TentacleDamaged,

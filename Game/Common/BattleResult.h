@@ -1,6 +1,6 @@
 ﻿/*
     @file   BattleResult.h
-    @brief  賞牌の結果を保持する列挙体
+    @brief  勝敗結果を保持する列挙体
     @author 鈴木蒼良
     @date   2026年12月8日
 */

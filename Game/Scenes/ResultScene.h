@@ -22,6 +22,12 @@ private:
     // 戦闘結果
     BattleResult m_result = BattleResult::None;
 
+    // 背景のハンドルを保持する変数
+    int m_winBgGraphicsHandle{};
+    int m_loseBgGraphicsHandle{};
+
+
+
 public:
     // コンストラクタ / デストラクタ
     explicit ResultScene(GameContext& gameContext);

@@ -26,6 +26,10 @@ ResultScene::ResultScene(GameContext& gameContext)
 /// </summary>
 void ResultScene::Initialize()
 {
+    // 背景のハンドルを設定
+    m_winBgGraphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgWin);
+    m_loseBgGraphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgLose);
+
 }
 
 /// <summary>
@@ -48,6 +52,10 @@ void ResultScene::Update(SceneManager& sceneManager, float elapsedTime, int keyC
     m_result = sceneManager.GetBattleResult();
 }
 
+
+
+
+
 /// <summary>
 /// 描画
 /// </summary>
@@ -57,11 +65,14 @@ void ResultScene::Render()
     {
         case BattleResult::PlayerWin:
         {
+            DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, m_winBgGraphicsHandle, TRUE);
+
             mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y - 100, L"WIN", mylib::StringAlign::Center, 50);
             break;
         }
         case BattleResult::PlayerLose:
         {
+            DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, m_loseBgGraphicsHandle, TRUE);
             mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y - 100, L"LOSE", mylib::StringAlign::Center, 50);
             break;
         }

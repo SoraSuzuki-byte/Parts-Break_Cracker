@@ -50,7 +50,7 @@ void TitleScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCo
 /// </summary>
 void TitleScene::Render()
 {
-    const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::TridentLogo);
+    const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgTitle);
     DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle, TRUE);
 }
 
