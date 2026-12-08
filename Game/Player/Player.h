@@ -202,6 +202,12 @@ public:
 	bool IsFacingRight() const { return m_facingRight; }
 	void SetFacingRight(bool facingRight) { m_facingRight = facingRight; }
 
+
+	// HPのゲッター
+	int GetHp() const { return m_hp; }
+
+
+
 	// 着地しているかどうか
 	bool IsGrounded() const;
 

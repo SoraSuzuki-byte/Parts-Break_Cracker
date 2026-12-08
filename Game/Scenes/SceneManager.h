@@ -9,7 +9,7 @@
 // ヘッダファイルの読み込み ===================================================
 #include "SceneID.h"
 #include "IScene.h"
-
+#include "Game/Common/BattleResult.h"
 // 前方宣言 =================================================================
 struct GameContext;
 
@@ -31,6 +31,10 @@ private:
 
     // 現在のシーン
     std::unique_ptr<IScene> m_currentScene{ nullptr };
+
+
+    // 戦闘結果
+    BattleResult m_battleResult = BattleResult::None;
 
     // ゲームコンテキスト
     GameContext& m_gameContext;
@@ -63,6 +67,10 @@ public:
 
     // デバッグ表示
     void DebugDraw();
+
+	// 戦闘結果の取得・設定
+    void SetBattleResult(BattleResult result) { m_battleResult = result; }
+    BattleResult GetBattleResult() const { return m_battleResult; }
 
 
 // 内部実装

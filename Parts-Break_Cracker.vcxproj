@@ -184,6 +184,7 @@
     <ClInclude Include="Game\Boss\States\PartDamagedState.h" />
     <ClInclude Include="Game\Boss\States\PartNormalState.h" />
     <ClInclude Include="Game\Common\Animator.h" />
+    <ClInclude Include="Game\Common\BattleResult.h" />
     <ClInclude Include="Game\Common\GameContext.h" />
     <ClInclude Include="Game\Common\InputManager.h" />
     <ClInclude Include="Game\Common\ResourceIdentifiers.h" />

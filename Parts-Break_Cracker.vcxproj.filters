@@ -303,5 +303,8 @@
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusFace.h">
       <Filter>Game\Boss\OctopusBoss</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Common\BattleResult.h">
+      <Filter>Game\Common</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

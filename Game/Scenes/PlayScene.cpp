@@ -56,12 +56,22 @@ void PlayScene::Initialize()
 /// <param name="sceneManager">シーンマネージャー</param>
 void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCondition, int keyTrigger)
 {
-    // スペースキーが押されたら
-    if (keyTrigger & PAD_INPUT_10) 
-    {
-        // シーン変更
+    if (m_boss->GetHp() <= 0) {
+        // 勝ちを設定
+        sceneManager.SetBattleResult(BattleResult::PlayerWin);
+        // リザルトシーンへ
         sceneManager.RequestNextSceneID(SceneID::ResultSceneID);
+        return;
     }
+    if (m_player->GetHp() <= 0) {
+        // 負けを設定
+        sceneManager.SetBattleResult(BattleResult::PlayerLose);
+        // リザルトシーンへ
+        sceneManager.RequestNextSceneID(SceneID::ResultSceneID);
+        return;
+    }
+
+
 	// Wキーが押されたら
     if (keyTrigger & PAD_INPUT_R) {
 		// Bossを初期化する

@@ -6,7 +6,7 @@
 */
 #pragma once
 #include "Game/Scenes/IScene.h"
-
+#include "Game/Common/BattleResult.h"
 // 前方宣言
 class SceneManager;
 struct GameContext;
@@ -18,6 +18,9 @@ class ResultScene final
 private:
     // ゲームコンテキスト
     GameContext& m_gameContext;
+
+    // 戦闘結果
+    BattleResult m_result = BattleResult::None;
 
 public:
     // コンストラクタ / デストラクタ

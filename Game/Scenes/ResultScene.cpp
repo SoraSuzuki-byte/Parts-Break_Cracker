@@ -43,6 +43,9 @@ void ResultScene::Update(SceneManager& sceneManager, float elapsedTime, int keyC
         // シーンを変更する
         sceneManager.RequestNextSceneID(SceneID::TitleSceneID);
     }
+
+    // 戦闘結果を取得して保持する
+    m_result = sceneManager.GetBattleResult();
 }
 
 /// <summary>
@@ -50,6 +53,21 @@ void ResultScene::Update(SceneManager& sceneManager, float elapsedTime, int keyC
 /// </summary>
 void ResultScene::Render()
 {
+    switch (m_result)
+    {
+        case BattleResult::PlayerWin:
+        {
+            mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y - 100, L"WIN", mylib::StringAlign::Center, 50);
+            break;
+        }
+        case BattleResult::PlayerLose:
+        {
+            mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y - 100, L"LOSE", mylib::StringAlign::Center, 50);
+            break;
+        }
+        default:
+            break;
+    }
 }
 
 /// <summary>

@@ -48,24 +48,10 @@ struct GameContext
 
 
 
-// GameContextで管理するものの例↓
-
-////いろいろなデータの保存
-//int KillEnemyCount;
-//int HitAttackCount;
-//int HitAttackBodyCount;
-//int HitDamageCount;
-//int SumExpCount;
-//int PushZSkill;
-//int PushXSkill;
-//int PushUp;
-////初めてプレイ
-//bool FirstPlay = false;
-////サウンドの変数置き場
-////0=タイトルBGM 1=プレイBGM 2=ボスBGM
-//int BGM[3];
-////0=select移動 1=決定 2=ショット打ち(ノーマル) 3=ショット打ち(パワー) 4=当てた 5=食らった 6=スキル 7=経験値 8=レベルアップ
-//int SE[9];
-////この世界の難易度レベル
-//int worldLevel;
-
+/*
+	NOTE:
+	GameContextは、ゲーム全体で共有する基盤系の参照を束ねる構造体です。
+	ここに「戦闘結果」のような状態を置くと、責務がぼやけます。
+GameContextは参照を束ねるだけの構造体（コピー・ムーブ禁止）という設計意図が明確なので、そこに状態を混ぜると責務がぼやけます。
+何でも置ける場所になると、後から他のシーンも勝手に読み書きし始め、依存関係が追いにくくなります。
+*/
