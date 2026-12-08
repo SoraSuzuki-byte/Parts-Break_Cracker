@@ -43,7 +43,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 	// 触手の本数と配置（付け根のYを等間隔にずらして重ならないようにする）
 	constexpr float ROOT_X = 1280.0f;
-	constexpr float ROOT_BOTTOM_Y = 650.0f;   // 一番下の触手のY（元の座標）
+	constexpr float ROOT_BOTTOM_Y = 700.0f;   // 一番下の触手のY（元の座標）
 	constexpr float ROOT_INTERVAL_Y = 40.0f;   // 触手どうしの縦の間隔
 
 	// メモリ上のキャパシティを予約
@@ -62,7 +62,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 			const Vector2D local{ 0.0f, (ROOT_BOTTOM_Y - FACE_HOME_Y) - ROOT_INTERVAL_Y * i };
 
 			// 初期配置の付け根座標（基準位置 + 相対位置）で触手を生成
-			auto tentacle = std::make_unique<Tentacle>(m_gameContext, m_position + local, 12, tentacleImages);
+			auto tentacle = std::make_unique<Tentacle>(m_gameContext, m_position + local, TENTACLE_SEGMENT_COUNT, tentacleImages);
 
 			// 触手に「壊れたら自分(this)に連絡してね」と登録する
 			tentacle->SetObserver(this);

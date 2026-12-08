@@ -65,9 +65,11 @@ private:
 
 	// 片側の、触手の本数
 	static constexpr int TENTACLE_COUNT = 4;
+	// 触手1つあたりの部位の数
+	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
 
 	// 最大HP
-	static constexpr int MAX_HP = 250;
+	static constexpr int MAX_HP = 500;
 	// 1部位壊れるごとに減るHP量
 	static constexpr int DAMAGE_PER_SEGMENT = 5;
 	// 顔へのダメージ
