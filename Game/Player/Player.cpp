@@ -135,13 +135,30 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 /// </summary>
 void Player::Render() const
 {
+	// 無敵中の点滅
+	bool visible = true;
+	if (m_invincibleTimer > 0)
+	{
+		const int phase = static_cast<int>(m_invincibleTimer / PlayerConstants::BLINK_INTERVAL);
+		visible = (phase % 2 == 0);
+	}
+	// Playerの描画
 	const int handle = m_animator.GetCurrentHandle();
 	if (handle != (-1))
 	{
+		if (!visible) {
+			const int ALPHA = 100;
+			SetDrawBlendMode(DX_BLENDMODE_ALPHA, ALPHA);   // 薄く表示
+		}
+
 		DrawRotaGraph(static_cast<int>(m_x),
 			static_cast<int>(m_y - PlayerConstants::SPRITE_HEIGHT / 2),
 			1.0, 0.0, handle, TRUE);
+
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);      // 必ず元に戻す
 	}
+
+
 
 	// 状態固有の描画（攻撃のエフェクトなど）
 	m_state->RenderEffect(*this);

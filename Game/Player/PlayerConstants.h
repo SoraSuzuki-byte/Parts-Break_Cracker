@@ -20,6 +20,11 @@ namespace PlayerConstants
 
 
 
+	// 被ダメージ関連
+	constexpr int   MAX_HP = 10;
+	constexpr float INVINCIBLE_TIME = 2.0f;   ///< ダメージ後の無敵時間（秒）
+
+	constexpr float BLINK_INTERVAL = 0.1f;   ///< 無敵時間の点滅の間隔
 
 	// 見た目
 	constexpr float SPRITE_HEIGHT = 34.0f;      ///< 画像1フレームの高さ
@@ -42,8 +47,5 @@ namespace PlayerConstants
 	constexpr float ATTACK_COOLDOWN = 0.3f;///< 攻撃のクールダウン（秒）
 
 
-	// 被ダメージ関連
-	constexpr int   MAX_HP = 10;
-	constexpr float INVINCIBLE_TIME = 1.0f;   ///< ダメージ後の無敵時間（秒）
 
 }
