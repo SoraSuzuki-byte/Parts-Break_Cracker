@@ -63,6 +63,10 @@ private:
 	static constexpr float MIN_Y = 300.0f, MAX_Y = 650.0f;
 
 
+
+	// 最初からある足が、攻撃状態になる時間帯
+	static constexpr float ATTACK_TIME = 4.0f;
+
 	// 片側の、触手の本数
 	static constexpr int TENTACLE_COUNT = 4;
 	// 触手1つあたりの部位の数
@@ -86,6 +90,8 @@ private:
 
 	// 攻撃パターンを保持するインスタンス
 	std::unique_ptr<AttackPattern> m_pattern;
+	// 地面から生やす触手（パターン用。非アクティブで事前生成する）
+	std::vector<std::unique_ptr<Tentacle>> m_groundTentacles;
 
 public:
 #pragma region コンストラクタ・デストラクタ・コピーとムーブの禁止
@@ -134,6 +140,13 @@ public:
 private:
 	// 行動段階（登場→攻撃→チャンス→退場）のタイマー更新と切り替え
 	void UpdateStage(float elapsedTime);
+
+
+	/// <summary>
+	/// すべての通常触手の攻撃状態を一括で切り替える
+	/// </summary>
+	/// <param name="isAttacking">攻撃状態にする場合は true、解除する場合は false</param>
+	void SetAllAttacking(bool isAttacking);
 
 #pragma endregion
 };

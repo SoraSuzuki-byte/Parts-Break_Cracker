@@ -177,7 +177,6 @@
     <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.cpp">
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Common\Animator.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusFace.cpp">
       <Filter>Game\Boss\OctopusBoss</Filter>
     </ClCompile>
@@ -186,6 +185,9 @@
     </ClCompile>
     <ClCompile Include="Game\UI\PlayerHpUI.cpp">
       <Filter>Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Common\Animator.cpp">
+      <Filter>Game\Common</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -308,7 +310,6 @@
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\BossImageID.h" />
-    <ClInclude Include="Game\Common\Animator.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusFace.h">
       <Filter>Game\Boss\OctopusBoss</Filter>
     </ClInclude>
@@ -323,6 +324,9 @@
     </ClInclude>
     <ClInclude Include="Game\UI\PlayerHpUI.h">
       <Filter>Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Common\Animator.h">
+      <Filter>Game\Common</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

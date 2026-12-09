@@ -12,7 +12,7 @@
 #include "OctopusBoss.h"
 #include "Tentacle.h"
 #include "OctopusFace.h"
-#include "Patterns/SwayPattern.h"
+#include "Patterns/AttackPattern.h"
 
 /// <summary>
 /// コンストラクタ
@@ -20,7 +20,6 @@
 OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
-	, m_pattern { std::make_unique<SwayPattern>() }
 	, m_position{ FACE_HOME_X, FACE_HOME_Y }
 {
 	// 顔のインスタンスを作る
@@ -49,6 +48,12 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	// メモリ上のキャパシティを予約
 	m_tentacles.reserve(TENTACLE_COUNT);
 
+	// 通常の触手（顔に付いた8本）が常時ゆらゆら揺れるためのパラメータ
+	WaveParams wave;
+	wave.bend = 0.02f;
+	wave.amplitude = 0.18f;
+	wave.speed = 1.2f;
+	wave.phase = 0.26f;
 
 	// 左右（2方向）× 各4本分の触手を生成する（side == 0: 左側、side == 1: 右側）
 	for (int side = 0; side < 2; ++side)
@@ -69,6 +74,9 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 			// 付け根の向きを設定
 			tentacle->SetRootAngle(angle);
+
+			// 通常の触手はパターンに頼らず、常に揺れる設定を適用する
+			tentacle->SetWaveShape(wave);
 
 			// ApplyPosition() 時に同じインデックスで参照できるよう、相対位置と触手本体を同じ順で保持
 			m_rootLocal.push_back(local);
@@ -98,6 +106,9 @@ OctopusBoss::~OctopusBoss() = default;
 /// </summary>
 void OctopusBoss::Initialize()
 {
+	m_position = Vector2D{ FACE_HOME_X, FACE_HOME_Y };
+	ApplyPosition();
+
 	// 壊れた節などを元の状態に戻す
 	for (auto& tentacle : m_tentacles)
 	{
@@ -105,9 +116,13 @@ void OctopusBoss::Initialize()
 			tentacle->Restore();
 		}
 	}
-
-	m_position = Vector2D{ FACE_HOME_X, FACE_HOME_Y };
-	ApplyPosition();
+	
+for (auto& tentacle : m_groundTentacles)
+	{
+		if (tentacle != nullptr) { 
+			tentacle->SetActive(false); 
+		}
+	}
 }
 
 
@@ -139,6 +154,12 @@ void OctopusBoss::Update(float elapsedTime)
 	{
 		tentacle->Update(elapsedTime);
 	}
+
+	// 地面から出る触手の 更新
+	for (auto& tentacle : m_groundTentacles) 
+	{ 
+		tentacle->Update(elapsedTime); 
+	}
 }
 
 
@@ -161,10 +182,17 @@ void OctopusBoss::Render() const
 	m_face->Render();
 
 
-	if (m_stage == Stage::Chance)
+	// 地面から出る触手の 描画
+	for (auto& tentacle : m_groundTentacles)
 	{
-		DrawString(580, 100, L"CHANCE!", GetColor(255, 255, 0));
+		tentacle->Render();
 	}
+
+
+	//if (m_stage == Stage::Chance)
+	//{
+	//	DrawString(580, 100, L"CHANCE!", GetColor(255, 255, 0));
+	//}
 }
 
 
@@ -264,6 +292,10 @@ int OctopusBoss::TakeDamageByCircle(const Vector2D& center, float radius, int da
 	{
 		totalHitCount += tentacle->TakeDamageByCircle(center, radius, damage, attackId);
 	}
+	for (auto& tentacle : m_groundTentacles)
+	{
+		totalHitCount += tentacle->TakeDamageByCircle(center, radius, damage, attackId);
+	}
 
 	// 顔への攻撃（当たったらボスHPを減らし、ヒット数にも加える）
 	if (m_face->TakeDamageByCircle(center, radius, attackId))
@@ -351,73 +383,77 @@ void OctopusBoss::ApplyPosition()
 /// <param name="elapsedTime">経過時間</param>
 void OctopusBoss::UpdateStage(float elapsedTime)
 {
-	// 攻撃状態なら
-	if (m_stage == Stage::Attack) {		
-		if (m_pattern != nullptr)// 空じゃなかったら
-		{
-			// パターンの更新
-			m_pattern->Update(elapsedTime, m_tentacles, GetTargetPosition());
+	m_stageTimer -= elapsedTime;
 
-			// パターンが終わったら
-			if (m_pattern->IsFinished())
-			{
-				m_pattern->End(m_tentacles);
-				m_stage = Stage::Chance;
-				m_stageTimer = m_pattern->GetChanceTime(); // パターンごとのチャンス時間を反映
-			}
-		}
-		else
+	switch (m_stage)
+	{
+		case Stage::Enter:
 		{
-			// パターンが空のときの保険としてStageチャンスへ進める
+			if (m_stageTimer > 0.0f) break;
+
+			m_stage = Stage::Attack;
+			m_stageTimer = ATTACK_TIME;
+			SetAllAttacking(true);
+
+			if (m_pattern != nullptr)
+			{
+				m_pattern->Start(m_groundTentacles, GetTargetPosition());
+			}
+			break;
+		}
+		case Stage::Attack:
+		{
+			if (m_pattern != nullptr)
+			{
+				m_pattern->Update(elapsedTime, m_groundTentacles, GetTargetPosition());
+			}
+
+			// 時間が来て、かつパターンがあれば終了しているとき
+			const bool patternDone = (m_pattern == nullptr) || m_pattern->IsFinished();
+			if (m_stageTimer > 0.0f || !patternDone) break;
+
+			if (m_pattern != nullptr) { m_pattern->End(m_groundTentacles); }
+			SetAllAttacking(false);
+
 			m_stage = Stage::Chance;
 			m_stageTimer = CHANCE_TIME;
+			break;
+		}
+		case Stage::Chance:
+		{
+			if (m_stageTimer > 0.0f) break;
+
+			m_stage = Stage::Retreat;
+			m_stageTimer = RETREAT_TIME;
+			break;
+		}
+		case Stage::Retreat:
+		{
+			if (m_stageTimer > 0.0f) break;
+
+			m_stage = Stage::Enter;
+			m_stageTimer = ENTER_TIME;
+			break;
 		}
 	}
-	else
+}
+
+
+
+
+
+/// <summary>
+/// すべての通常触手の攻撃状態を一括で切り替える
+/// </summary>
+/// <param name="isAttacking">攻撃状態にする場合は true、解除する場合は false</param>
+void OctopusBoss::SetAllAttacking(bool isAttacking)
+{
+	// 顔に付いた通常触手（m_tentacles）にのみ攻撃状態を反映する
+	for (auto& tentacle : m_tentacles)
 	{
-
-		// 攻撃状態じゃないなら、タイマーを減らす
-		m_stageTimer -= elapsedTime;
-
-		// タイマーが0になったら切り替え（攻撃ステージはこのタイマーは使わない）
-		if (m_stageTimer <= 0.0f)
+		if (tentacle != nullptr)
 		{
-			switch (m_stage)
-			{
-				case Stage::Enter:
-				{
-					m_stage = Stage::Attack;
-					if (m_pattern != nullptr) // 空じゃなかったら
-					{
-						m_pattern->Start(m_tentacles, GetTargetPosition());
-					}
-					break;
-				}
-				case Stage::Chance:
-				{
-					m_stage = Stage::Retreat;
-					m_stageTimer = RETREAT_TIME;
-					break;
-				}
-				case Stage::Retreat:
-				{
-					// 画面の外にいるうちに、壊れた節を元に戻す
-					for (auto& tentacle : m_tentacles)
-					{
-						if (tentacle != nullptr) // 空じゃなかったら
-						{
-							tentacle->Restore();
-						}
-					}
-					m_stage = Stage::Enter;
-					m_stageTimer = ENTER_TIME;
-					break;
-				}
-				default:
-				{
-					break;
-				}
-			}
+			tentacle->SetAttacking(isAttacking);
 		}
 	}
 }
