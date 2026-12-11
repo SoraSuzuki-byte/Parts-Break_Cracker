@@ -38,7 +38,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 	// 向いている側にだけ出す触手の本数と、縦の間隔
 	constexpr int TENTACLE_COUNT = 3;
-	constexpr float ROOT_INTERVAL_Y = 40.0f;
+	constexpr float ROOT_INTERVAL_Y = 20.0f;
 
 	// メモリ上を事前確保
 	m_tentacles.reserve(TENTACLE_COUNT);
@@ -53,7 +53,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 	for (int i = 0; i < TENTACLE_COUNT; ++i)
 	{
-		// 顔の中心Yを基準に上下対称に並べる（3本なら +40, 0, -40）
+		// 顔の中心Yを基準に並べる
 		const Vector2D local{ 0.0f, ROOT_INTERVAL_Y * ((TENTACLE_COUNT - 1) / 2.0f - i) };
 
 		// 初期配置の付け根座標（基準位置 + 相対位置）で触手を生成
@@ -69,6 +69,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 		// 通常の触手はパターンに頼らず、常に揺れる設定を適用する
 		tentacle->SetWaveShape(wave);
+		tentacle->SetWaveTime(WAVE_TIME_OFFSET_STEP * i);
 
 		// ApplyPosition() 時に同じインデックスで参照できるよう、相対位置と触手本体を同じ順で保持
 		m_rootLocal.push_back(local);
@@ -97,6 +98,8 @@ OctopusBoss::~OctopusBoss() = default;// unique_ptr<Tentacle> を正しく破棄
 void OctopusBoss::Initialize()
 {
 	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
+	m_stage = Stage::Enter;
+	m_stageTimer = ENTER_TIME;
 	m_isFacingRight = false;
 	m_turnTimer = 0.0f;
 	ApplyFacing();
@@ -155,7 +158,6 @@ void OctopusBoss::Update(float elapsedTime)
 		tentacle->Update(elapsedTime); 
 	}
 }
-
 
 
 
@@ -543,7 +545,7 @@ void OctopusBoss::MoveAwayFromPlayer(float elapsedTime)
 	// 真上・真下付近では、向きが定まらず震えるので動かさない
 	if (std::abs(dx) < TURN_DEAD_ZONE) return;
 
-	// プレイヤーが右にいれば左へ(-1)、左にいれば右へ(+1)
+	// プレイヤーと逆方向（左: -1.0f / 右: +1.0f）の単位方向を求める
 	const float direction = (dx > 0.0f) ? -1.0f : 1.0f;
 
 	m_position.x += direction * RETREAT_SPEED * elapsedTime;

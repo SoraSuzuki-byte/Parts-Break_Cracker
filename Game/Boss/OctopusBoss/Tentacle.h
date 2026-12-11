@@ -145,13 +145,18 @@ public:
 
 #pragma region 設定・取得
 
+	/// <summary>
+	/// 波の現在時刻を設定する（触手ごとの揺れタイミングをずらす用）
+	/// </summary>
+	/// <param name="time">波の開始時刻</param>
+	void SetWaveTime(float time) { m_wave.time = time; }
+
 
 	/// <summary>
 	/// 触手の波の符号（揺れやうねりの向き）を設定する
 	/// </summary>
 	/// <param name="sign">波の符号（例: +1.0f または -1.0f）</param>
 	void SetWaveSign(float sign) { m_waveSign = sign; }
-
 
 
 	/// <summary>
@@ -167,11 +172,6 @@ public:
 	}
 
 
-	/// <summary>
-	/// 波のパラメータを設定する
-	/// </summary>
-	/// <param name="wave">波のパラメータ</param>
-	//void SetWave(const WaveParams& wave) { m_wave = wave; }
 
 	/// <summary>
 	/// 攻撃中のフラグを取得

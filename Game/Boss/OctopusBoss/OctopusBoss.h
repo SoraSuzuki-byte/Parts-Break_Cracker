@@ -69,12 +69,13 @@ private:
 	static constexpr float STOP_DISTANCE = 1.0f;   // この距離よりは近づかない
 	// ボス基準位置のX座標の可動範囲（左端の踏み込み限界〜右端の基準限界）
 	static constexpr float MIN_X = 400.0f, 
-						   MAX_X = 880.0f;
+						   MAX_X = 1200.0f;
 	// ボス基準位置のY座標の可動範囲（上端限界〜下端限界）
 	static constexpr float MIN_Y = 300.0f, 
 		                   MAX_Y = 650.0f;
 
-
+	// 触手ごとにずらす波の動きの 秒数
+	static constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;   
 
 	// 通常触手が、攻撃状態になっている時間
 	static constexpr float ATTACK_TIME = 4.0f;
