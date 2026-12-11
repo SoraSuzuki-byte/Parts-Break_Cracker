@@ -28,7 +28,7 @@ OctopusFace::OctopusFace(GameContext& gameContext, const Vector2D& homeCenter)
 /// <summary>
 /// 更新
 /// </summary>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusFace::Update(float elapsedTime)
 {
 	m_time += elapsedTime;
@@ -68,7 +68,9 @@ void OctopusFace::Render() const
 		GetGraphSize(handle, &width, &height);
 		const double scale = IMAGE_SIZE / width;
 
-		DrawRotaGraph(static_cast<int>(c.x), static_cast<int>(c.y), scale, 0.0, handle, TRUE);
+		DrawRotaGraph(static_cast<int>(c.x), static_cast<int>(c.y), scale, 0.0, handle, TRUE,
+			m_isFacingRight ? TRUE : FALSE);// 条件式 ? 真のときの値 : 偽のときの値
+
 	}
 
 	if (m_gameContext.m_isDebugDraw)

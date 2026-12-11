@@ -76,7 +76,7 @@ namespace GameLib
         // 現在時間の計測
         LONGLONG currentTime = GetNowHiPerformanceCount();
 
-        // フレームの経過時間の算出
+        // フレームの前フレームからの経過時間の算出
         LONGLONG deltaTime = currentTime - m_lastTime;
 
 
@@ -87,7 +87,7 @@ namespace GameLib
         }
 
 
-        // フレームの経過時間の更新
+        // フレームの前フレームからの経過時間の更新
         if (m_isFixedFPS)
         {
             // 固定FPSの場合
@@ -136,7 +136,7 @@ namespace GameLib
 
 
     //-----------------------------------------------------------------
-    // 直前のフレームからの経過時間の取得
+    // 直前のフレームからの前フレームからの経過時間の取得
     //-----------------------------------------------------------------
     float FrameTimer::GetElapsedTime() const
     {

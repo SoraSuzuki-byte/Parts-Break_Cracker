@@ -20,14 +20,10 @@
 OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
-	, m_position{ FACE_HOME_X, FACE_HOME_Y }
+	, m_position{ INITIAL_FACE_X, INITIAL_FACE_Y }
 {
 	// 顔のインスタンスを作る
-	m_face = std::make_unique<OctopusFace>(m_gameContext, Vector2D{ 1280.0f, 590.0f });
-
-	// 左右（2方向）× 各4本分のメモリを事前確保し、m_tentacles と m_rootLocal の要素順を対応させる
-	m_tentacles.reserve(TENTACLE_COUNT * 2);
-	m_rootLocal.reserve(TENTACLE_COUNT * 2);
+	m_face = std::make_unique<OctopusFace>(m_gameContext, m_position);
 
 
 #pragma region 触手
@@ -40,51 +36,48 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 		sora::AnimationID::TentacleBroken,
 	};
 
-	// 触手の本数と配置（付け根のYを等間隔にずらして重ならないようにする）
-	constexpr float ROOT_X = 1280.0f;
-	constexpr float ROOT_BOTTOM_Y = 700.0f;   // 一番下の触手のY（元の座標）
-	constexpr float ROOT_INTERVAL_Y = 40.0f;   // 触手どうしの縦の間隔
+	// 向いている側にだけ出す触手の本数と、縦の間隔
+	constexpr int TENTACLE_COUNT = 3;
+	constexpr float ROOT_INTERVAL_Y = 40.0f;
 
-	// メモリ上のキャパシティを予約
+	// メモリ上を事前確保
 	m_tentacles.reserve(TENTACLE_COUNT);
+	m_rootLocal.reserve(TENTACLE_COUNT);
 
-	// 通常の触手（顔に付いた8本）が常時ゆらゆら揺れるためのパラメータ
+	// 通常の触手が常時ゆらゆら揺れるためのパラメータ
 	WaveParams wave;
-	wave.bend = 0.02f;
+	wave.bend      = 0.02f;
 	wave.amplitude = 0.18f;
-	wave.speed = 1.2f;
-	wave.phase = 0.26f;
+	wave.speed     = 1.2f;
+	wave.phase     = 0.26f;
 
-	// 左右（2方向）× 各4本分の触手を生成する（side == 0: 左側、side == 1: 右側）
-	for (int side = 0; side < 2; ++side)
+	for (int i = 0; i < TENTACLE_COUNT; ++i)
 	{
-		// 左側は左向き（π rad）、右側は右向き（0 rad）に設定
-		const float angle = (side == 0) ? DX_PI_F : 0.0f;
+		// 顔の中心Yを基準に上下対称に並べる（3本なら +40, 0, -40）
+		const Vector2D local{ 0.0f, ROOT_INTERVAL_Y * ((TENTACLE_COUNT - 1) / 2.0f - i) };
 
-		for (int i = 0; i < TENTACLE_COUNT; ++i)
-		{
-			// 顔の中心（m_position）を基準とした付け根の相対位置を下から順に算出
-			const Vector2D local{ 0.0f, (ROOT_BOTTOM_Y - FACE_HOME_Y) - ROOT_INTERVAL_Y * i };
+		// 初期配置の付け根座標（基準位置 + 相対位置）で触手を生成
+		auto tentacle = std::make_unique<Tentacle>(
+			m_gameContext,
+			m_position + local,
+			TENTACLE_SEGMENT_COUNT,
+			tentacleImages
+		);
 
-			// 初期配置の付け根座標（基準位置 + 相対位置）で触手を生成
-			auto tentacle = std::make_unique<Tentacle>(m_gameContext, m_position + local, TENTACLE_SEGMENT_COUNT, tentacleImages);
+		// 触手に「壊れたら自分(this)に連絡してね」と登録する
+		tentacle->SetObserver(this);
 
-			// 触手に「壊れたら自分(this)に連絡してね」と登録する
-			tentacle->SetObserver(this);
+		// 通常の触手はパターンに頼らず、常に揺れる設定を適用する
+		tentacle->SetWaveShape(wave);
 
-			// 付け根の向きを設定
-			tentacle->SetRootAngle(angle);
-
-			// 通常の触手はパターンに頼らず、常に揺れる設定を適用する
-			tentacle->SetWaveShape(wave);
-
-			// ApplyPosition() 時に同じインデックスで参照できるよう、相対位置と触手本体を同じ順で保持
-			m_rootLocal.push_back(local);
-
-			// すべての設定が終わった最後の1行で std::move を呼ぶのが鉄則
-			m_tentacles.push_back(std::move(tentacle));
-		}
+		// ApplyPosition() 時に同じインデックスで参照できるよう、相対位置と触手本体を同じ順で保持
+		m_rootLocal.push_back(local);
+		m_tentacles.push_back(std::move(tentacle));
 	}
+
+	// 初期の向き（左向き）と揺れの符号を顔・触手に反映
+	ApplyFacing();
+
 
 #pragma endregion
 
@@ -94,11 +87,8 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 
 
-// unique_ptr<Tentacle> を正しく破棄するため .cpp 側に書く
-OctopusBoss::~OctopusBoss() = default;
-
-
-
+///デストラクタ
+OctopusBoss::~OctopusBoss() = default;// unique_ptr<Tentacle> を正しく破棄するため .cpp 側に書く
 
 
 /// <summary>
@@ -106,7 +96,10 @@ OctopusBoss::~OctopusBoss() = default;
 /// </summary>
 void OctopusBoss::Initialize()
 {
-	m_position = Vector2D{ FACE_HOME_X, FACE_HOME_Y };
+	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
+	m_isFacingRight = false;
+	m_turnTimer = 0.0f;
+	ApplyFacing();
 	ApplyPosition();
 
 	// 壊れた節などを元の状態に戻す
@@ -133,14 +126,15 @@ for (auto& tentacle : m_groundTentacles)
 /// <summary>
 /// 更新
 /// </summary>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::Update(float elapsedTime)
 {
 	// 行動段階を更新
 	UpdateStage(elapsedTime);
-
 	// 攻撃中のボス移動を更新
 	UpdateMovement(elapsedTime);
+	// プレイヤーが反対にいるかを確認し、時間が経てば向きを切り替える
+	UpdateFacing(elapsedTime);
 	
 	// ボス基準位置を、顔と全触手の付け根の基準位置に反映する
 	ApplyPosition();
@@ -323,64 +317,20 @@ void OctopusBoss::OnSegmentBroken()
 
 
 
-/// <summary>
-/// 攻撃状態中のボス移動を更新する
-/// </summary>
-/// <param name="elapsedTime">経過時間</param>
-void OctopusBoss::UpdateMovement(float elapsedTime)
-{
-	// 攻撃状態のときだけ移動する
-	if (!IsAttacking()) {
-		return;
-	}
-
-	const Vector2D targetPos = GetTargetPosition();
-	const float dx = targetPos.x - m_position.x;
-	const float dy = targetPos.y - m_position.y;
-	const float dist = std::sqrt(dx * dx + dy * dy);// ボスから、プレイヤーまでの距離
-
-	// 距離が近すぎる場合は移動しない
-	if (dist <= STOP_DISTANCE) return;
-
-	// 今のフレームの最大移動量と、停止距離手前までの残り距離のうち 小さい方を採用する	
-	const float step = std::min((MOVE_SPEED * elapsedTime), (dist - STOP_DISTANCE));
-
-	// ターゲット方向へ移動する
-	m_position.x += (dx / dist) * step;
-	m_position.y += (dy / dist) * step;
-
-	// ボス基準位置を、想定範囲外に出ないように制限する
-	m_position.x = std::clamp(m_position.x, MIN_X, MAX_X);
-	m_position.y = std::clamp(m_position.y, MIN_Y, MAX_Y);
-}
 
 
 
 
 
-/// <summary>
-/// ボス基準位置を顔および全触手の付け根基準位置に反映する
-/// </summary>
-void OctopusBoss::ApplyPosition()
-{
-	// 顔の位置を、ボス全体の基準座標に合わせる
-	m_face->SetHomeCenter(m_position);
-
-	// 各触手の付け根基準位置に、あらかじめ保持しておいた相対位置を加算して反映
-	for (size_t i = 0; i < m_tentacles.size(); ++i)
-	{
-		m_tentacles[i]->SetHomeRoot(m_position + m_rootLocal[i]);
-	}
-}
 
 
 
-
+#pragma region 内部実装
 
 /// <summary>
 /// 行動段階（登場→攻撃→チャンス→退場）のタイマー更新と切り替え
 /// </summary>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::UpdateStage(float elapsedTime)
 {
 	m_stageTimer -= elapsedTime;
@@ -457,3 +407,154 @@ void OctopusBoss::SetAllAttacking(bool isAttacking)
 		}
 	}
 }
+
+
+
+
+
+/// <summary>
+/// 今の向きに合わせて、通常触手の根元の角度と波の向きと 顔の反転状態を 反映させる
+/// </summary>
+void OctopusBoss::ApplyFacing()
+{
+	// 角度
+	const float angle = m_isFacingRight ? 0.0f : DX_PI_F; // 条件式 ? 真のときの値 : 偽のときの値
+
+	// 波の向き
+	const float sign = m_isFacingRight ? -1.0f : 1.0f;    // 条件式 ? 真のときの値 : 偽のときの値
+
+	// セット
+	for (auto& tentacle : m_tentacles)
+	{
+		tentacle->SetRootAngle(angle);
+		tentacle->SetWaveSign(sign);
+	}
+	m_face->SetFacingRight(m_isFacingRight);
+}
+
+
+
+
+
+/// <summary>
+/// ボス基準位置を顔および全触手の付け根基準位置に反映する
+/// </summary>
+void OctopusBoss::ApplyPosition()
+{
+	// 顔の位置を、ボス全体の基準座標に合わせる
+	m_face->SetHomeCenter(m_position);
+
+	// 各触手の付け根基準位置に、あらかじめ保持しておいた相対位置を加算して反映
+	for (size_t i = 0; i < m_tentacles.size(); ++i)
+	{
+		m_tentacles[i]->SetHomeRoot(m_position + m_rootLocal[i]);
+	}
+}
+
+
+
+
+
+/// <summary>
+/// プレイヤーが反対にいるかを確認し、時間が経てば向きを切り替える
+/// </summary>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
+void OctopusBoss::UpdateFacing(float elapsedTime)
+{
+	const float dx = GetTargetPosition().x - m_position.x;
+
+	// 真上・真下付近では判定しない
+	if (std::abs(dx) < TURN_DEAD_ZONE)
+	{
+		m_turnTimer = 0.0f;
+		return;
+	}
+
+	const bool playerIsRight = (dx > 0.0f);
+
+	// 向いている側にいるなら、待ち時間はリセット
+	if (playerIsRight == m_isFacingRight)
+	{
+		m_turnTimer = 0.0f;
+		return;
+	}
+
+	// 逆側にいる間だけ待ち時間を進める
+	m_turnTimer += elapsedTime;
+	if (m_turnTimer >= TURN_DELAY)
+	{
+		m_isFacingRight = playerIsRight;
+		m_turnTimer = 0.0f;
+		ApplyFacing();
+	}
+}
+
+
+
+
+
+/// <summary>
+/// 攻撃状態中のボス移動を更新する
+/// </summary>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
+void OctopusBoss::UpdateMovement(float elapsedTime)
+{
+	// 攻撃状態じゃなければ
+	if (!IsAttacking()) {
+		// Playerから離れる
+		MoveAwayFromPlayer(elapsedTime);
+
+		// 早期リターン
+		return;
+	}
+
+	const Vector2D targetPos = GetTargetPosition();
+	const float dx = targetPos.x - m_position.x;
+	const float dy = targetPos.y - m_position.y;
+	const float dist = std::sqrt(dx * dx + dy * dy);// ボスから、プレイヤーまでの距離
+
+	// 距離が近すぎる場合は移動しない
+	if (dist <= STOP_DISTANCE) return;
+
+	// 今のフレームの最大移動量と、停止距離手前までの残り距離のうち 小さい方を採用する	
+	const float step = std::min((MOVE_SPEED * elapsedTime), (dist - STOP_DISTANCE));
+
+	// ターゲット方向へ移動する
+	m_position.x += (dx / dist) * step;
+	m_position.y += (dy / dist) * step;
+
+	// ボス基準位置を、想定範囲外に出ないように制限する
+	m_position.x = std::clamp(m_position.x, MIN_X, MAX_X);
+	m_position.y = std::clamp(m_position.y, MIN_Y, MAX_Y);
+}
+
+
+
+
+
+/// <summary>
+/// 攻撃状態じゃない時の移動
+/// </summary>
+void OctopusBoss::MoveAwayFromPlayer(float elapsedTime)
+{
+	// X方向の位置の差
+	const float dx = GetTargetPosition().x - m_position.x;
+
+	// 真上・真下付近では、向きが定まらず震えるので動かさない
+	if (std::abs(dx) < TURN_DEAD_ZONE) return;
+
+	// プレイヤーが右にいれば左へ(-1)、左にいれば右へ(+1)
+	const float direction = (dx > 0.0f) ? -1.0f : 1.0f;
+
+	m_position.x += direction * RETREAT_SPEED * elapsedTime;
+	m_position.x = std::clamp(m_position.x, MIN_X, MAX_X);
+}
+
+
+
+
+
+
+
+
+#pragma endregion

@@ -66,7 +66,7 @@ void Player::Initialize()
 /**
  * @brief 更新処理
  *
- * @param[in] elapsedTime 前フレームからの経過時間（秒）
+ * @param[in] elapsedTime 前フレームからの前フレームからの経過時間（秒）
  * @param[in] keyCondition 現在のキー情報（押している間）
  * @param[in] keyTrigger   押された瞬間のキー情報
  *
@@ -493,7 +493,7 @@ float Player::GetBodyRadius() const
 /// <summary>
 /// 位置の更新
 /// </summary>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 void Player::UpdatePosition(float elapsedTime)
 {
 	// X座標の更新

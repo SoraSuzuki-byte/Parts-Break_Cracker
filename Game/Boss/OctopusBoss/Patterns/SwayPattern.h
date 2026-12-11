@@ -52,7 +52,7 @@
 //	/// <summary>
 //	/// 更新
 //	/// </summary>
-//	/// <param name="elapsedTime">経過時間</param>
+//	/// <param name="elapsedTime">前フレームからの経過時間</param>
 //	/// <param name="tentacles">操作対象の触手たち</param>
 //	/// <param name="playerPos">Playerの位置</param>
 //	void Update(

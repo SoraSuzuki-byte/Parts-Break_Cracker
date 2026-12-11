@@ -33,7 +33,7 @@ namespace GameLib
 		private:
 			// 設定用
 			bool     m_isFixedFPS;           ///< フレームレートを固定するかどうか(true:固定, false:可変)
-			LONGLONG m_targetElapsedTime;    ///< 目標経過時間[ns]
+			LONGLONG m_targetElapsedTime;    ///< 目標前フレームからの経過時間[ns]
 
 			// 計測用
 			LONGLONG m_lastTime;    ///< 前回の計測時間[ns]
@@ -43,7 +43,7 @@ namespace GameLib
 
 			// フレームレート用
 			LONGLONG m_startTime;      ///< フレームレート計測開始時間[ns]
-			LONGLONG m_elapsedTime;    ///< フレームの経過時間[ns]
+			LONGLONG m_elapsedTime;    ///< フレームの前フレームからの経過時間[ns]
 			int      m_frameCount;     ///< フレーム数[f]
 			int      m_frameRate;      ///< フレームレート[f/s]
 
@@ -118,11 +118,11 @@ namespace GameLib
 		/// @{
 		public:
 			/**
-			 * @brief 直前のフレームからの経過時間の取得
+			 * @brief 直前のフレームからの前フレームからの経過時間の取得
 			 *
 			 * @param なし
 			 *
-			 * @return 直前のフレームからの経過時間[s]
+			 * @return 直前のフレームからの前フレームからの経過時間[s]
 			 */
 			float GetElapsedTime() const;
 

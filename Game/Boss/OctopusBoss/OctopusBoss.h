@@ -47,28 +47,40 @@ private:
 	// 現在の段階の残り時間（秒）
 	float m_stageTimer{ ENTER_TIME };
 
+
+
+
+
     // ボス全体の基準位置（顔の中心）
 	Vector2D m_position;     
 	// 各触手の付け根の相対位置（m_tentacles と同じ順）
 	std::vector<Vector2D> m_rootLocal;    
 
+	bool  m_isFacingRight{ false };       // 今向いている向き
+	float m_turnTimer{ 0.0f };            // 逆側にプレイヤーがいる時間
+	static constexpr float TURN_DELAY = 2.0f;       // 振り向くまでの待ち時間
+	static constexpr float TURN_DEAD_ZONE = 20.0f;  // この幅以内なら左右を判定しない
 
-	static constexpr float FACE_HOME_X = 1280.0f;
-	static constexpr float FACE_HOME_Y = 590.0f;
-	static constexpr float MOVE_SPEED = 220.0f;   // px/秒
+
+	static constexpr float INITIAL_FACE_X = 1280.0f; // 初期位置X
+	static constexpr float INITIAL_FACE_Y = 590.0f;  // 初期位置Y 
+	static constexpr float MOVE_SPEED = 220.0f;      // 攻撃時の移動速度
+	static constexpr float RETREAT_SPEED = 40.0f;    // 攻撃していないときに 離れる速さ
 	static constexpr float STOP_DISTANCE = 1.0f;   // この距離よりは近づかない
 	// ボス基準位置のX座標の可動範囲（左端の踏み込み限界〜右端の基準限界）
-	static constexpr float MIN_X = 400.0f, MAX_X = 1280.0f;
+	static constexpr float MIN_X = 400.0f, 
+						   MAX_X = 880.0f;
 	// ボス基準位置のY座標の可動範囲（上端限界〜下端限界）
-	static constexpr float MIN_Y = 300.0f, MAX_Y = 650.0f;
+	static constexpr float MIN_Y = 300.0f, 
+		                   MAX_Y = 650.0f;
 
 
 
-	// 最初からある足が、攻撃状態になる時間帯
+	// 通常触手が、攻撃状態になっている時間
 	static constexpr float ATTACK_TIME = 4.0f;
 
 	// 片側の、触手の本数
-	static constexpr int TENTACLE_COUNT = 4;
+	static constexpr int TENTACLE_COUNT = 3;
 	// 触手1つあたりの部位の数
 	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
 
@@ -123,22 +135,14 @@ public:
 
 
 
-	/// <summary>
-	/// 攻撃状態中のボス移動を更新する
-	/// </summary>
-	/// <param name="elapsedTime">経過時間</param>
-	void UpdateMovement(float elapsedTime);
-
-
-	/// <summary>
-	/// ボス基準位置を顔および全触手の付け根基準位置に反映する
-	/// </summary>
-	void ApplyPosition();
 
 
 #pragma region 内部実装
 private:
-	// 行動段階（登場→攻撃→チャンス→退場）のタイマー更新と切り替え
+	/// <summary>
+	/// 行動段階（登場→攻撃→チャンス→退場）のタイマー更新と切り替え
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
 	void UpdateStage(float elapsedTime);
 
 
@@ -147,6 +151,42 @@ private:
 	/// </summary>
 	/// <param name="isAttacking">攻撃状態にする場合は true、解除する場合は false</param>
 	void SetAllAttacking(bool isAttacking);
+
+
+	/// <summary>
+	/// 現在の向きを顔と触手に反映する
+	/// </summary>
+	void ApplyFacing();
+
+
+	/// <summary>
+	/// ボス基準位置を顔および全触手の付け根基準位置に反映する
+	/// </summary>
+	void ApplyPosition();
+
+
+	/// <summary>
+	/// プレイヤーのいる側へ向くまでの待ち時間管理と向き更新
+	/// </summary>
+	/// <param name="elapsedTime"></param>
+	void UpdateFacing(float elapsedTime);
+
+
+	/// <summary>
+	/// 攻撃状態中の移動
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	void UpdateMovement(float elapsedTime);
+
+
+	/// <summary>
+	/// 攻撃状態じゃない時の移動
+	/// </summary>
+	void MoveAwayFromPlayer(float elapsedTime);
+
+
+
+
 
 #pragma endregion
 };

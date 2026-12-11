@@ -12,7 +12,7 @@ class Animator
 private:
     const std::vector<int>* m_frames = nullptr; // ハンドル配列（借りているだけ）
     float m_frameTime = 0.1f;                   // 1コマを表示する秒数
-    float m_timer = 0.0f;                   // 今のコマの経過時間
+    float m_timer = 0.0f;                   // 今のコマの前フレームからの経過時間
     int   m_index = 0;                      // 今のコマ番号
     bool m_loop = true;        // ループさせるか
     bool m_finished = false;   // アニメーションが終わったか

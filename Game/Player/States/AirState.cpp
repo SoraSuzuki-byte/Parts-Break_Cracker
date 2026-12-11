@@ -27,7 +27,7 @@
 /// 更新
 /// </summary>
 /// <param name="player">Playerの参照</param>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 /// <returns>切り替わるState</returns>
 PlayerState* AirState::Update(Player& player, float elapsedTime)
 {

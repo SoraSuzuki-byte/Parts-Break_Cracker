@@ -40,7 +40,7 @@ void AttackState::Enter(Player& player)
 /// このStateの更新
 /// </summary>
 /// <param name="player">Playerの参照</param>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 /// <returns>次に切り替わるState</returns>
 PlayerState* AttackState::Update(Player& player, float elapsedTime)
 {

@@ -46,7 +46,7 @@ void BossPart::Initialize()
 /// <summary>
 /// 更新
 /// </summary>
-/// <param name="elapsedTime">経過時間</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
 void BossPart::Update(float elapsedTime)
 {
 	m_breakAnimator.Update(elapsedTime);

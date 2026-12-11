@@ -17,17 +17,28 @@ struct GameContext;
 class OctopusFace
 {
 private:
+	GameContext& m_gameContext;
+
 	static constexpr float IMAGE_SIZE = 300.0f;  // 画像の表示サイズ
 	static constexpr float COLLISION_RADIUS = 140.0f;  // 当たり判定の半径
 	static constexpr float SWAY_AMPLITUDE = 12.0f;   // 上下の揺れ幅(px)
 	static constexpr float SWAY_SPEED = 2.0f;    // 揺れの速さ(rad/秒)
 
-	GameContext& m_gameContext;
-	Vector2D m_homeCenter;  // 揺れの基準位置
+
+	// 揺れの基準位置
+	Vector2D m_homeCenter;  
+
+	// 現在のY方向の揺れオフセット
 	float    m_swayOffsetY{};
+
+	// 揺れアニメーションの経過時間
 	float    m_time{};
+
+	//最後に受けた攻撃ID（ 重複ヒット防止用）
 	int      m_lastAttackId{};
 
+	// 右向きか？
+	bool m_isFacingRight{ false };
 
 
 public:
@@ -52,4 +63,11 @@ public:
 	/// </summary>
 	/// <param name="center">設定する位置</param>
 	void SetHomeCenter(const Vector2D& center) { m_homeCenter = center; }
+
+
+	/// <summary>
+	/// 顔を右向きにセット
+	/// </summary>
+	/// <param name="isRight"></param>
+	void SetFacingRight(bool isRight) { m_isFacingRight = isRight; }
 };

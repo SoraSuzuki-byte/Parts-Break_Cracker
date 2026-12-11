@@ -66,7 +66,7 @@ Tentacle::~Tentacle()
 /// <summary>
 /// 更新
 /// </summary>
-/// <param name="elapsedTime">前フレームからの経過時間（秒）</param>
+/// <param name="elapsedTime">前フレームからの前フレームからの経過時間（秒）</param>
 void Tentacle::Update(float elapsedTime)
 {
 	if (!m_isActive) return;
@@ -74,7 +74,7 @@ void Tentacle::Update(float elapsedTime)
 	// 揺れの時間を蓄積
 	m_wave.time += elapsedTime;   
 
-	// 経過時間を蓄積
+	// 前フレームからの経過時間を蓄積
 	m_time += elapsedTime;
 
 	// 座標の初期値は付け根
@@ -96,7 +96,7 @@ void Tentacle::Update(float elapsedTime)
 		m_parts[i]->Update(elapsedTime);
 
 		// 角度を曲げる(部位ごとに波をずらすので、波が付け根から先端へ伝わる)
-		currentAngle += m_wave.bend + m_wave.amplitude * std::sin(m_wave.time * m_wave.speed - i * m_wave.phase);
+		currentAngle += m_waveSign * (m_wave.bend + m_wave.amplitude * std::sin(m_wave.time * m_wave.speed - i * m_wave.phase));
 
 		// 現在の部位から見た『次の部位が伸びている方向（進行方向）』に、1部位ぶん進む
 		currentPos.x += std::cos(currentAngle) * SEGMENT_LENGTH * m_lengthScale;
@@ -380,7 +380,7 @@ void Tentacle::SetActive(bool isActive)
 /// <summary>
 /// 崩壊を進める
 /// </summary>
-/// <param name="elapsedTime">前フレームからの経過時間（秒）</param>
+/// <param name="elapsedTime">前フレームからの前フレームからの経過時間（秒）</param>
 void Tentacle::UpdateCollapse(float elapsedTime)
 {
 	// 崩壊していないなら何もしない

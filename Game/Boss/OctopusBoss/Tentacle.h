@@ -68,7 +68,7 @@ private:
 	// 部位（位置・半径・HP・状態を持つ）
 	std::vector<std::unique_ptr<BossPart>> m_parts{};
 	
-	// 経過時間
+	// 前フレームからの経過時間
 	float m_time{};
 
 	// 次に壊す部位の番号（-1 なら崩壊していない）
@@ -88,6 +88,9 @@ private:
 
 	// パターンによるずらし量
 	Vector2D m_rootOffset{ 0.0f, 0.0f };   
+
+	// 1.0:左向き、-1.0:右向き（揺れを鏡写しにする）
+	float m_waveSign{ 1.0f };   
 
 public:
 	// コンストラクタ / デストラクタ
@@ -144,7 +147,15 @@ public:
 
 
 	/// <summary>
-	/// 現在の経過時間を維持したまま、波の形状パラメータを設定する
+	/// 触手の波の符号（揺れやうねりの向き）を設定する
+	/// </summary>
+	/// <param name="sign">波の符号（例: +1.0f または -1.0f）</param>
+	void SetWaveSign(float sign) { m_waveSign = sign; }
+
+
+
+	/// <summary>
+	/// 現在の前フレームからの経過時間を維持したまま、波の形状パラメータを設定する
 	/// </summary>
 	/// <param name="wave">波のパラメータ</param>
 	void SetWaveShape(const WaveParams& wave)
