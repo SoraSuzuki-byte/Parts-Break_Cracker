@@ -24,28 +24,39 @@ private:
 	// 参照
 	GameContext& m_gameContext;
 
-	// 各段階の時間（秒）
-	static constexpr float ENTER_TIME = 1.0f;		// 登場
-	static constexpr float CHANCE_TIME = 3.5f;		// チャンス
-	static constexpr float RETREAT_TIME = 1.0f;		// 退場
 
-	// 画面外までの移動距離（ピクセル）
-	static constexpr float OFFSCREEN_DISTANCE = 700.0f; // 触手全体を画面の右端に完全に隠すために必要な横移動の量
+	// 片側の、触手の本数
+	static constexpr int TENTACLE_COUNT = 3;
+	// 触手1つあたりの部位の数
+	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
 
-	/// <summary>
-	/// ボスの行動段階（1サイクルの流れ）
-	/// </summary>
-	enum class Stage
+	// 最大HP
+	static constexpr int MAX_HP = 500;
+	// 1部位壊れるごとに減るHP量
+	static constexpr int DAMAGE_PER_SEGMENT = 5;
+	// 顔へのダメージ
+	static constexpr int FACE_DAMAGE = 10;
+
+
+
+
+	// フェーズの時間（秒）
+	static constexpr float ATTACK_TIME = 4.0f;          // 攻撃フェーズ
+	static constexpr float INTERVAL_TIME = 5.0f;        // インターバル
+	static constexpr float INITIAL_INTERVAL_TIME = 1.0f;// 始めのインターバル
+
+	// このHP以下になると、攻撃フェーズに追加アクションを行う（最大HPの3分の2）
+	static constexpr int EXTRA_ACTION_HP = MAX_HP * 2 / 3;
+	// 行動フェーズ
+	enum class Phase
 	{
-		Enter,      // 登場（画面外から定位置へ移動）
-		Attack,     // 攻撃（触れるとダメージを与える）
-		Chance,     // チャンス（攻撃が通り、部位を壊せる）
-		Retreat     // 退場（画面外へ引っ込み、部位を復活させる）
+		Attack,
+		Interval,
 	};
 	// 現在の行動段階
-	Stage m_phase{ Stage::Enter };
+	Phase m_phase{ Phase::Interval };
 	// 現在の段階の残り時間（秒）
-	float m_stageTimer{ ENTER_TIME };
+	float m_phaseTimer{ INITIAL_INTERVAL_TIME };
 
 
 
@@ -77,20 +88,6 @@ private:
 	// 触手ごとにずらす波の動きの 秒数
 	static constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;
 
-	// 通常触手が、攻撃状態になっている時間
-	static constexpr float ATTACK_TIME = 4.0f;
-
-	// 片側の、触手の本数
-	static constexpr int TENTACLE_COUNT = 3;
-	// 触手1つあたりの部位の数
-	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
-
-	// 最大HP
-	static constexpr int MAX_HP = 500;
-	// 1部位壊れるごとに減るHP量
-	static constexpr int DAMAGE_PER_SEGMENT = 5;
-	// 顔へのダメージ
-	static constexpr int FACE_DAMAGE = 10;
 
 
 
@@ -101,10 +98,15 @@ private:
 	// 持っている触手のリスト
 	std::vector<std::unique_ptr<Tentacle>> m_tentacles;
 
-	// 攻撃パターンを保持するインスタンス
-	std::unique_ptr<AttackPattern> m_pattern;
 	// 地面から生やす触手（パターン用。非アクティブで事前生成する）
 	std::vector<std::unique_ptr<Tentacle>> m_groundTentacles;
+
+	// 追加アクションの候補（ビーム、地面触手など）
+	std::vector<std::unique_ptr<AttackPattern>> m_extraPatterns;
+	// 今回の攻撃フェーズで実行中のアクション（なければ nullptr）。所有はしない
+	AttackPattern* m_currentPattern{ nullptr };
+	// 次に使う候補の番号（順番に使う）
+	size_t m_nextPatternIndex{ 0 };
 
 public:
 #pragma region コンストラクタ・デストラクタ・コピーとムーブの禁止
@@ -141,10 +143,22 @@ public:
 #pragma region 内部実装
 private:
 	/// <summary>
-	/// 行動段階（登場→攻撃→チャンス→退場）のタイマー更新と切り替え
+	/// 行動フェーズのタイマー更新と切り替え
 	/// </summary>
 	/// <param name="elapsedTime">前フレームからの経過時間</param>
-	void UpdateStage(float elapsedTime);
+	void UpdatePhase(float elapsedTime);
+
+
+	/// <summary>
+	/// 攻撃フェーズを始める
+	/// </summary>
+	void BeginAttack();
+
+
+	/// <summary>
+	/// 攻撃フェーズを終えて、Interval に入る
+	/// </summary>
+	void EndAttack();
 
 
 	/// <summary>

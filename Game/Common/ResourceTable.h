@@ -29,6 +29,7 @@ namespace sora
 		{ GraphicsID::TentacleDamaged, SORA_TEXTURE_DIR L"TentacleDamaged.png" },
 		{ GraphicsID::TentacleAttack, SORA_TEXTURE_DIR L"TentacleAttack.png" },
 		{ GraphicsID::OctopusFace, SORA_TEXTURE_DIR L"OctopusFace.png" },
+		{ GraphicsID::OctopusFaceAttack, SORA_TEXTURE_DIR L"OctopusFace_Attack.png" },
 
 		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"hpIcon_max.png" },
 		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"hpIcon_half.png" },

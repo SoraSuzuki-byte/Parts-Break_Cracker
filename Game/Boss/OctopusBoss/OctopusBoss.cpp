@@ -36,8 +36,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 		sora::AnimationID::TentacleBroken,
 	};
 
-	// 向いている側にだけ出す触手の本数と、縦の間隔
-	constexpr int TENTACLE_COUNT = 3;
+	// 触手の、縦の間隔
 	constexpr float ROOT_INTERVAL_Y = 20.0f;
 
 	// メモリ上を事前確保
@@ -98,10 +97,11 @@ OctopusBoss::~OctopusBoss() = default;// unique_ptr<Tentacle> を正しく破棄
 void OctopusBoss::Initialize()
 {
 	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
-	m_phase = Stage::Enter;
-	m_stageTimer = ENTER_TIME;
+	m_phase = Phase::Interval;
+	m_phaseTimer = INTERVAL_TIME;
 	m_isFacingRight = false;
 	m_turnTimer = 0.0f;
+	m_face->SetAttacking(false);
 	ApplyFacing();
 	ApplyPosition();
 
@@ -133,7 +133,7 @@ void OctopusBoss::Initialize()
 void OctopusBoss::Update(float elapsedTime)
 {
 	// 行動段階を更新
-	UpdateStage(elapsedTime);
+	UpdatePhase(elapsedTime);
 	// 攻撃中のボス移動を更新
 	UpdateMovement(elapsedTime);
 	// プレイヤーが反対にいるかを確認し、時間が経てば向きを切り替える
@@ -185,7 +185,7 @@ void OctopusBoss::Render() const
 	}
 
 
-	//if (m_stage == Stage::Chance)
+	//if (m_Phase == Phase::Chance)
 	//{
 	//	DrawString(580, 100, L"CHANCE!", GetColor(255, 255, 0));
 	//}
@@ -240,11 +240,17 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 		}
 	}
 
-	// 顔との判定（ダメージは与えないので dealsDamage は触らない）
+	// 顔との判定（攻撃フェーズ中だけ、触れるとダメージを受ける）
 	Vector2D facePush{ 0.0f, 0.0f };
 	if (m_face->IsCollidingWithCircle(center, radius, facePush))
 	{
 		isHit = true;
+
+		if (m_face->IsAttacking())
+		{
+			dealsDamage = true;
+		}
+
 		const float lenSq = facePush.x * facePush.x + facePush.y * facePush.y;
 		if (lenSq > maxLenSq)
 		{
@@ -257,19 +263,11 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 		pushOut = maxPushOut;
 	}
 	return isHit;
+
 }
 
 
 
-
-/// <summary>
-/// いま、触れたらダメージを与える状態か
-/// </summary>
-/// <returns>触れたらダメージを与える状態か</returns>
-bool OctopusBoss::IsAttacking() const
-{
-	return m_phase == Stage::Attack;
-}
 
 
 
@@ -330,65 +328,76 @@ void OctopusBoss::OnSegmentBroken()
 #pragma region 内部実装
 
 /// <summary>
-/// 行動段階（登場→攻撃→チャンス→退場）のタイマー更新と切り替え
+/// 行動フェーズのタイマー更新と切り替え
 /// </summary>
 /// <param name="elapsedTime">前フレームからの経過時間</param>
-void OctopusBoss::UpdateStage(float elapsedTime)
+void OctopusBoss::UpdatePhase(float elapsedTime)
 {
-	m_stageTimer -= elapsedTime;
+	m_phaseTimer -= elapsedTime;
 
-	switch (m_phase)
-	{
-		case Stage::Enter:
-		{
-			if (m_stageTimer > 0.0f) break;
+	// TODO: 追加アクションの更新（AttackContext 実装後）
 
-			m_phase = Stage::Attack;
-			m_stageTimer = ATTACK_TIME;
-			SetAllAttacking(true);
+	// 時間が来るまでは何もしない
+	if (m_phaseTimer > 0.0f) return;
 
-			if (m_pattern != nullptr)
-			{
-				m_pattern->Start(m_groundTentacles, GetTargetPosition());
-			}
-			break;
-		}
-		case Stage::Attack:
-		{
-			if (m_pattern != nullptr)
-			{
-				m_pattern->Update(elapsedTime, m_groundTentacles, GetTargetPosition());
-			}
-
-			// 時間が来て、かつパターンがあれば終了しているとき
-			const bool patternDone = (m_pattern == nullptr) || m_pattern->IsFinished();
-			if (m_stageTimer > 0.0f || !patternDone) break;
-
-			if (m_pattern != nullptr) { m_pattern->End(m_groundTentacles); }
-			SetAllAttacking(false);
-
-			m_phase = Stage::Chance;
-			m_stageTimer = CHANCE_TIME;
-			break;
-		}
-		case Stage::Chance:
-		{
-			if (m_stageTimer > 0.0f) break;
-
-			m_phase = Stage::Retreat;
-			m_stageTimer = RETREAT_TIME;
-			break;
-		}
-		case Stage::Retreat:
-		{
-			if (m_stageTimer > 0.0f) break;
-
-			m_phase = Stage::Enter;
-			m_stageTimer = ENTER_TIME;
-			break;
-		}
+	// 時間が来たら、もう一方のフェーズに切り替える
+	if (m_phase == Phase::Attack) { 
+		EndAttack(); 
+	}
+	else {
+		BeginAttack(); 
 	}
 }
+
+
+
+
+
+/// <summary>
+/// 攻撃フェーズを始める
+/// </summary>
+void OctopusBoss::BeginAttack()
+{
+	m_phase = Phase::Attack;
+	m_phaseTimer = ATTACK_TIME;
+
+	SetAllAttacking(true);
+	m_face->SetAttacking(true);   // 顔も攻撃状態（画像とダメージ判定が変わる）
+
+	// TODO: 追加アクションの開始（AttackContext 実装後）
+}
+
+
+
+
+
+/// <summary>
+/// 攻撃フェーズを終えて、Interval に入る
+/// </summary>
+void OctopusBoss::EndAttack()
+{
+	// TODO: 追加アクションの終了（AttackContext 実装後）
+
+	SetAllAttacking(false);
+	m_face->SetAttacking(false);
+
+	m_phase = Phase::Interval;
+	m_phaseTimer = INTERVAL_TIME;
+}
+
+
+
+
+
+/// <summary>
+/// 攻撃中か？
+/// </summary>
+/// <returns>攻撃中か</returns>
+bool OctopusBoss::IsAttacking() const
+{
+	return m_phase == Phase::Attack;
+}
+
 
 
 

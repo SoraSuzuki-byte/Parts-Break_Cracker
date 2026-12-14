@@ -21,6 +21,7 @@ namespace sora
         TentacleDamaged,
         TentacleAttack,
         OctopusFace,
+        OctopusFaceAttack,
 
         IconHpMax,
         IconHpHalf,

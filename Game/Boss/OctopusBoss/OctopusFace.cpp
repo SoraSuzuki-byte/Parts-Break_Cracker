@@ -61,7 +61,11 @@ void OctopusFace::Render() const
 {
 	const Vector2D c = GetCenter();
 
-	const int handle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OctopusFace);
+	const sora::GraphicsID imageId = m_isAttacking
+		? sora::GraphicsID::OctopusFaceAttack
+		: sora::GraphicsID::OctopusFace;
+	const int handle = m_gameContext.m_resourceManager.GetGraphicsHandle(imageId);	
+
 	if (handle != (-1))
 	{
 		int width = 0;

@@ -40,6 +40,9 @@ private:
 	// 右向きか？
 	bool m_isFacingRight{ false };
 
+	// 攻撃中か？
+	bool m_isAttacking{ false };
+
 
 public:
 	OctopusFace(GameContext& gameContext, const Vector2D& homeCenter);
@@ -70,4 +73,17 @@ public:
 	/// </summary>
 	/// <param name="isRight"></param>
 	void SetFacingRight(bool isRight) { m_isFacingRight = isRight; }
+
+
+	/// <summary>
+	/// 攻撃状態を設定する（画像とダメージ判定が変わる）
+	/// </summary>
+	/// <param name="isAttacking">攻撃中なら true</param>
+	void SetAttacking(bool isAttacking) { m_isAttacking = isAttacking; }
+
+
+	/// <summary>
+	/// 攻撃状態かどうか
+	/// </summary>
+	bool IsAttacking() const { return m_isAttacking; }
 };
