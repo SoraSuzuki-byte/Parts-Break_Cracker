@@ -43,7 +43,7 @@ private:
 		Retreat     // 退場（画面外へ引っ込み、部位を復活させる）
 	};
 	// 現在の行動段階
-	Stage m_stage{ Stage::Enter };
+	Stage m_phase{ Stage::Enter };
 	// 現在の段階の残り時間（秒）
 	float m_stageTimer{ ENTER_TIME };
 
@@ -51,10 +51,10 @@ private:
 
 
 
-    // ボス全体の基準位置（顔の中心）
-	Vector2D m_position;     
+	// ボス全体の基準位置（顔の中心）
+	Vector2D m_position;
 	// 各触手の付け根の相対位置（m_tentacles と同じ順）
-	std::vector<Vector2D> m_rootLocal;    
+	std::vector<Vector2D> m_rootLocal;
 
 	bool  m_isFacingRight{ false };       // 今向いている向き
 	float m_turnTimer{ 0.0f };            // 逆側にプレイヤーがいる時間
@@ -68,14 +68,14 @@ private:
 	static constexpr float RETREAT_SPEED = 40.0f;    // 攻撃していないときに 離れる速さ
 	static constexpr float STOP_DISTANCE = 1.0f;   // この距離よりは近づかない
 	// ボス基準位置のX座標の可動範囲（左端の踏み込み限界〜右端の基準限界）
-	static constexpr float MIN_X = 400.0f, 
-						   MAX_X = 1200.0f;
+	static constexpr float MIN_X = 400.0f,
+		MAX_X = 1200.0f;
 	// ボス基準位置のY座標の可動範囲（上端限界〜下端限界）
-	static constexpr float MIN_Y = 300.0f, 
-		                   MAX_Y = 650.0f;
+	static constexpr float MIN_Y = 300.0f,
+		MAX_Y = 650.0f;
 
 	// 触手ごとにずらす波の動きの 秒数
-	static constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;   
+	static constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;
 
 	// 通常触手が、攻撃状態になっている時間
 	static constexpr float ATTACK_TIME = 4.0f;

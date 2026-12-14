@@ -74,9 +74,6 @@ void Tentacle::Update(float elapsedTime)
 	// 揺れの時間を蓄積
 	m_wave.time += elapsedTime;   
 
-	// 前フレームからの経過時間を蓄積
-	m_time += elapsedTime;
-
 	// 座標の初期値は付け根
 	Vector2D currentPos = m_root;
 

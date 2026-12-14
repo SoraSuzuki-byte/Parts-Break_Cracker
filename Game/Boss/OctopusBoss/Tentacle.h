@@ -68,9 +68,6 @@ private:
 	// 部位（位置・半径・HP・状態を持つ）
 	std::vector<std::unique_ptr<BossPart>> m_parts{};
 	
-	// 前フレームからの経過時間
-	float m_time{};
-
 	// 次に壊す部位の番号（-1 なら崩壊していない）
 	int m_collapseIndex{ -1 };
 

@@ -4,11 +4,12 @@
 	@author 鈴木蒼良
 	@date   2026年12月7日
 */
+#include <cmath>
+
 #include "pch.h"
 #include "OctopusFace.h"
 #include "Game/Common/GameContext.h" 
 
-#include <cmath>
 
 /// <summary>
 /// コンストラクタ

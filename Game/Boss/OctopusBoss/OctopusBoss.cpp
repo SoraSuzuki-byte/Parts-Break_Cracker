@@ -14,9 +14,9 @@
 #include "OctopusFace.h"
 #include "Patterns/AttackPattern.h"
 
-/// <summary>
-/// コンストラクタ
-/// </summary>
+ /// <summary>
+ /// コンストラクタ
+ /// </summary>
 OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
@@ -46,10 +46,10 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 	// 通常の触手が常時ゆらゆら揺れるためのパラメータ
 	WaveParams wave;
-	wave.bend      = 0.02f;
+	wave.bend = 0.02f;
 	wave.amplitude = 0.18f;
-	wave.speed     = 1.2f;
-	wave.phase     = 0.26f;
+	wave.speed = 1.2f;
+	wave.phase = 0.26f;
 
 	for (int i = 0; i < TENTACLE_COUNT; ++i)
 	{
@@ -98,7 +98,7 @@ OctopusBoss::~OctopusBoss() = default;// unique_ptr<Tentacle> を正しく破棄
 void OctopusBoss::Initialize()
 {
 	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
-	m_stage = Stage::Enter;
+	m_phase = Stage::Enter;
 	m_stageTimer = ENTER_TIME;
 	m_isFacingRight = false;
 	m_turnTimer = 0.0f;
@@ -112,11 +112,11 @@ void OctopusBoss::Initialize()
 			tentacle->Restore();
 		}
 	}
-	
-for (auto& tentacle : m_groundTentacles)
+
+	for (auto& tentacle : m_groundTentacles)
 	{
-		if (tentacle != nullptr) { 
-			tentacle->SetActive(false); 
+		if (tentacle != nullptr) {
+			tentacle->SetActive(false);
 		}
 	}
 }
@@ -138,7 +138,7 @@ void OctopusBoss::Update(float elapsedTime)
 	UpdateMovement(elapsedTime);
 	// プレイヤーが反対にいるかを確認し、時間が経てば向きを切り替える
 	UpdateFacing(elapsedTime);
-	
+
 	// ボス基準位置を、顔と全触手の付け根の基準位置に反映する
 	ApplyPosition();
 
@@ -153,9 +153,9 @@ void OctopusBoss::Update(float elapsedTime)
 	}
 
 	// 地面から出る触手の 更新
-	for (auto& tentacle : m_groundTentacles) 
-	{ 
-		tentacle->Update(elapsedTime); 
+	for (auto& tentacle : m_groundTentacles)
+	{
+		tentacle->Update(elapsedTime);
 	}
 }
 
@@ -268,7 +268,7 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 /// <returns>触れたらダメージを与える状態か</returns>
 bool OctopusBoss::IsAttacking() const
 {
-	return m_stage == Stage::Attack;
+	return m_phase == Stage::Attack;
 }
 
 
@@ -337,13 +337,13 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 {
 	m_stageTimer -= elapsedTime;
 
-	switch (m_stage)
+	switch (m_phase)
 	{
 		case Stage::Enter:
 		{
 			if (m_stageTimer > 0.0f) break;
 
-			m_stage = Stage::Attack;
+			m_phase = Stage::Attack;
 			m_stageTimer = ATTACK_TIME;
 			SetAllAttacking(true);
 
@@ -367,7 +367,7 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 			if (m_pattern != nullptr) { m_pattern->End(m_groundTentacles); }
 			SetAllAttacking(false);
 
-			m_stage = Stage::Chance;
+			m_phase = Stage::Chance;
 			m_stageTimer = CHANCE_TIME;
 			break;
 		}
@@ -375,7 +375,7 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 		{
 			if (m_stageTimer > 0.0f) break;
 
-			m_stage = Stage::Retreat;
+			m_phase = Stage::Retreat;
 			m_stageTimer = RETREAT_TIME;
 			break;
 		}
@@ -383,7 +383,7 @@ void OctopusBoss::UpdateStage(float elapsedTime)
 		{
 			if (m_stageTimer > 0.0f) break;
 
-			m_stage = Stage::Enter;
+			m_phase = Stage::Enter;
 			m_stageTimer = ENTER_TIME;
 			break;
 		}

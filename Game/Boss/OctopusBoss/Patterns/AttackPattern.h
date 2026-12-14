@@ -9,6 +9,7 @@
 #include <vector>
 #include <memory>
 class Tentacle;
+struct BossContext;
 
 class AttackPattern
 {
@@ -36,6 +37,13 @@ public:
 
 	// 描画（パターン独自の）
 	virtual void Render() const {}
+
+
+	// 今の状況で使えるか（距離条件・クールダウンなど。既定は常に使える）
+	virtual bool CanUse(const BossContext& /*context*/) const { return true; }
+
+	// 選ばれやすさ（大きいほど選ばれやすい）
+	virtual float GetWeight(const BossContext& /*context*/) const { return 1.0f; }
 
 	// 終了しているかどうか
 	virtual bool IsFinished() const = 0;
