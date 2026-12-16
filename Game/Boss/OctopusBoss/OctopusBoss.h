@@ -41,7 +41,7 @@ private:
 
 
 	// フェーズの時間（秒）
-	static constexpr float ATTACK_TIME = 4.0f;          // 攻撃フェーズ
+	static constexpr float ATTACK_TIME = 3.0f;          // 攻撃フェーズ
 	static constexpr float INTERVAL_TIME = 5.0f;        // インターバル
 	static constexpr float INITIAL_INTERVAL_TIME = 1.0f;// 始めのインターバル
 

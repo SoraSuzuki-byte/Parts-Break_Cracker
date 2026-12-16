@@ -20,7 +20,7 @@
 class Game
 {
 public:
-	static constexpr const wchar_t* TITLE = L"Copy_SouceCode";
+	static constexpr const wchar_t* TITLE = L"PART_SHARD";
 
 private:
 	// 入力関連

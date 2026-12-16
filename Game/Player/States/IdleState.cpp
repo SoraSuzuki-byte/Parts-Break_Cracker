@@ -34,8 +34,8 @@ PlayerState* IdleState::Update(Player& player, float elapsedTime)
 	(void)elapsedTime;
 
 
-	// ジャンプ（Zキー）
-	if (player.IsPressed(PAD_INPUT_1))
+	// ジャンプ（上キー）
+	if (player.IsPressed(PAD_INPUT_UP))
 	{
 		return player.GetJumpState();
 	}
@@ -46,8 +46,8 @@ PlayerState* IdleState::Update(Player& player, float elapsedTime)
 		return player.GetRunState();
 	}
 
-	// 攻撃（Xキー && 攻撃のクールダウンタイムが終わっていれば）
-	if (player.IsPressed(PAD_INPUT_2) 
+	// 攻撃（スペースキー && 攻撃のクールダウンタイムが終わっていれば）
+	if (player.IsPressed(PAD_INPUT_10)
 		&&player.CanAttack())
 	{
 		return player.GetAttackState();

@@ -44,7 +44,7 @@ namespace PlayerConstants
 	constexpr int   ATTACK_DAMAGE = 50;    ///< 攻撃のダメージ量
 
 	constexpr float ATTACK_TIME = 0.3f;    ///< 攻撃の持続時間（秒）
-	constexpr float ATTACK_COOLDOWN = 0.3f;///< 攻撃のクールダウン（秒）
+	constexpr float ATTACK_COOLDOWN = 0.01f;///< 攻撃のクールダウン（秒）
 
 
 

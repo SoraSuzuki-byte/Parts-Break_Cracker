@@ -61,7 +61,7 @@ PlayerState* AirState::Update(Player& player, float elapsedTime)
 
 
 	// 攻撃（Xキー && 攻撃のクールダウンタイムが終わっていれば）
-	if (player.IsPressed(PAD_INPUT_2)
+	if (player.IsPressed(PAD_INPUT_10)
 		&& player.CanAttack())
 	{
 		return player.GetAttackState();

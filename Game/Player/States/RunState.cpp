@@ -33,7 +33,7 @@ PlayerState* RunState::Update(Player& player, float elapsedTime)
 {
 
 	// ジャンプ（Zキー）
-	if (player.IsPressed(PAD_INPUT_1))
+	if (player.IsPressed(PAD_INPUT_UP))
 	{
 		return player.GetJumpState();
 	}
@@ -49,8 +49,8 @@ PlayerState* RunState::Update(Player& player, float elapsedTime)
 	player.SetFacingRight(direction > 0);
 	player.SetVelocityX(direction * PlayerConstants::MOVE_SPEED);
 
-	// 攻撃（Xキー && 攻撃のクールダウンタイムが終わっていれば）
-	if (player.IsPressed(PAD_INPUT_2)
+	// 攻撃（スペースキー && 攻撃のクールダウンタイムが終わっていれば）
+	if (player.IsPressed(PAD_INPUT_10)
 		&& player.CanAttack())
 	{
 		return player.GetAttackState();
