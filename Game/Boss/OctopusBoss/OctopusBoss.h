@@ -25,13 +25,36 @@ private:
 	GameContext& m_gameContext;
 
 
+	// ボス全体の基準位置（顔の中心）
+	Vector2D m_position;
+	// 各触手の付け根の相対位置（m_tentacles と同じ順）
+	std::vector<Vector2D> m_rootLocal;
+	bool  m_isFacingRight{ false };       // 今向いている向き
+	float m_turnTimer{ 0.0f };            // 逆側にプレイヤーがいる時間
+	static constexpr float TURN_DELAY = 2.0f;        // 振り向くまでの待ち時間
+	static constexpr float TURN_DEAD_ZONE = 20.0f;   // この幅以内なら左右を判定しない
+	static constexpr float INITIAL_FACE_X = 1280.0f; // 初期位置X
+	static constexpr float INITIAL_FACE_Y = 590.0f;  // 初期位置Y 
+	static constexpr float MOVE_SPEED = 220.0f;      // 攻撃時の移動速度
+	static constexpr float RETREAT_SPEED = 40.0f;    // 攻撃していないときに 離れる速さ
+	static constexpr float STOP_DISTANCE = 1.0f;     // この距離よりは近づかない
+	// ボス基準位置のX座標の可動範囲（左端の踏み込み限界〜右端の基準限界）
+	static constexpr float MIN_X = 400.0f, MAX_X = 1200.0f;
+	// ボス基準位置のY座標の可動範囲（上端限界〜下端限界）
+	static constexpr float MIN_Y = 300.0f, MAX_Y = 650.0f;
+	// 触手ごとにずらす波の動きの 秒数
+	static constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;
+
+
 	// 通常触手の本数
 	static constexpr int TENTACLE_COUNT = 3;
 	// 通常触手1つあたりの部位の数
 	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
 
-	// たたきつけ触手1つあたりの部位の数
+	// 叩きつけ触手1つあたりの部位の数
 	static constexpr int SLAM_SEGMENT_COUNT = 20;
+	// 叩きつけ触手の根元
+	static constexpr Vector2D SLAM_ROOT_POS = {0,720};// 仮出力のための位置
 
 	// 突き触手1つあたりの部位の数
 	static constexpr int THRUST_SEGMENT_COUNT = 20;
@@ -40,8 +63,6 @@ private:
 	static constexpr int MAX_HP = 500;
 	// 1部位壊れるごとに減るHP量
 	static constexpr int DAMAGE_PER_SEGMENT = 5;
-	// 顔へのダメージ
-	static constexpr int FACE_DAMAGE = 10;
 
 
 
@@ -68,31 +89,6 @@ private:
 
 
 
-	// ボス全体の基準位置（顔の中心）
-	Vector2D m_position;
-	// 各触手の付け根の相対位置（m_tentacles と同じ順）
-	std::vector<Vector2D> m_rootLocal;
-
-	bool  m_isFacingRight{ false };       // 今向いている向き
-	float m_turnTimer{ 0.0f };            // 逆側にプレイヤーがいる時間
-	static constexpr float TURN_DELAY = 2.0f;       // 振り向くまでの待ち時間
-	static constexpr float TURN_DEAD_ZONE = 20.0f;  // この幅以内なら左右を判定しない
-
-
-	static constexpr float INITIAL_FACE_X = 1280.0f; // 初期位置X
-	static constexpr float INITIAL_FACE_Y = 590.0f;  // 初期位置Y 
-	static constexpr float MOVE_SPEED = 220.0f;      // 攻撃時の移動速度
-	static constexpr float RETREAT_SPEED = 40.0f;    // 攻撃していないときに 離れる速さ
-	static constexpr float STOP_DISTANCE = 1.0f;   // この距離よりは近づかない
-	// ボス基準位置のX座標の可動範囲（左端の踏み込み限界〜右端の基準限界）
-	static constexpr float MIN_X = 400.0f,
-		MAX_X = 1200.0f;
-	// ボス基準位置のY座標の可動範囲（上端限界〜下端限界）
-	static constexpr float MIN_Y = 300.0f,
-		MAX_Y = 650.0f;
-
-	// 触手ごとにずらす波の動きの 秒数
-	static constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;
 
 
 
@@ -101,8 +97,11 @@ private:
 	// 顔のインスタンス
 	std::unique_ptr<OctopusFace> m_face;
 
-	// 持っている触手のリスト
+	// 通常触手のリスト
 	std::vector<std::unique_ptr<Tentacle>> m_tentacles;
+
+	// 叩きつけ触手
+	std::unique_ptr<Tentacle> m_slamTentacle;
 
 	// 追加アクションの候補（ビーム、地面触手など）
 	std::vector<std::unique_ptr<AttackPattern>> m_extraPatterns;

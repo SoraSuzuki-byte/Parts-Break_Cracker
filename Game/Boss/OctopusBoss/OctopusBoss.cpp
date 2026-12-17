@@ -36,7 +36,18 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 		sora::AnimationID::TentacleBroken,
 	};
 
-	// 触手の、縦の間隔
+
+	// 叩きつけ触手の生成・初期配置
+	m_slamTentacle = std::make_unique<Tentacle>(
+		m_gameContext,
+		SLAM_ROOT_POS,
+		SLAM_SEGMENT_COUNT,
+		tentacleImages
+	);
+	m_slamTentacle->SetObserver(this);
+
+
+	// 通常触手の、縦の間隔
 	constexpr float ROOT_INTERVAL_Y = 20.0f;
 
 	// メモリ上を事前確保
@@ -126,6 +137,15 @@ void OctopusBoss::Initialize()
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::Update(float elapsedTime)
 {
+	// 第一フェーズ中は叩きつけ触手を更新
+	if (!IsPhase2())
+	{
+		if (m_slamTentacle != nullptr)
+		{
+			m_slamTentacle->Update(elapsedTime);
+		}
+	}
+
 	// HPが3分の2以下なら(フェーズ2)
 	if (IsPhase2())
 	{
@@ -160,6 +180,15 @@ void OctopusBoss::Update(float elapsedTime)
 /// </summary>
 void OctopusBoss::Render() const
 {
+	// 第一フェーズ中は叩きつけ触手を描画
+	if (!IsPhase2())
+	{
+		if (m_slamTentacle != nullptr)
+		{
+			m_slamTentacle->Render();
+		}
+	}
+
 	if (IsPhase2())
 	{
 		// 顔の描画
