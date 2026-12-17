@@ -125,25 +125,3 @@ bool OctopusFace::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 
 
 
-/// <summary>
-/// 円形の攻撃範囲との当たり判定を行い、初回ヒット時のみダメージ判定を通す
-/// </summary>
-/// <param name="center">攻撃判定の円の中心座標</param>
-/// <param name="radius">攻撃判定の円の半径</param>
-/// <param name="attackId">同一攻撃の多段ヒットを防止するための識別ID</param>
-/// <returns>初めてヒットした場合は true、範囲外または同一攻撃でヒット済みの場合は false  </returns>
-bool OctopusFace::TakeDamageByCircle(const Vector2D& center, float radius, int attackId)
-{
-	const Vector2D c = GetCenter();
-	const float dx = c.x - center.x;
-	const float dy = c.y - center.y;
-	const float r = COLLISION_RADIUS + radius;
-
-	if (dx * dx + dy * dy > r * r) return false;
-
-	// 同じ攻撃ですでに当たっていたら無視
-	if (attackId == m_lastAttackId) return false;
-
-	m_lastAttackId = attackId;
-	return true;
-}

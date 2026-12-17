@@ -54,8 +54,6 @@ public:
 	// プレイヤーとの押し出し判定
 	bool IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut) const;
 
-	// プレイヤーの攻撃判定（初めて当たったときだけ true）
-	bool TakeDamageByCircle(const Vector2D& center, float radius, int attackId);
 
 	Vector2D GetCenter() const;
 	float    GetRadius() const { return COLLISION_RADIUS; }

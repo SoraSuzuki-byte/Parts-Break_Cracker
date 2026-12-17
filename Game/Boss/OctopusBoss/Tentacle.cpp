@@ -385,10 +385,9 @@ void Tentacle::UpdateCollapse(float elapsedTime)
 
 	// 次の部位を壊すまで待つ
 	m_collapseTimer -= elapsedTime;
-	if (m_collapseTimer > 0.0f) return;// 0より大きければ以下をスキップ
+	if (m_collapseTimer > 0.0f) return;// 0より大きければスキップ
 
-	// 1部位 壊して、次の部位へ進む
-	// （壊れた部位の通知で OnPartBroken が呼ばれるが、先端側であるため、m_collapseIndex は変わらない）
+	// 1部位 壊して、次の部位へ進む（壊れた部位の通知で OnPartBroken が呼ばれるが、先端側であるため、m_collapseIndex は変わらない）
 	m_parts[m_collapseIndex]->ForceBreak();
 	m_collapseIndex++;
 	m_collapseTimer = COLLAPSE_INTERVAL;

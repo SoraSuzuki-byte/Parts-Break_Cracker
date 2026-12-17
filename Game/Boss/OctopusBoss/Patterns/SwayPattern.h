@@ -26,7 +26,7 @@
 //	// 速さ
 //	static constexpr float SPEED = 1.2f;
 //	// 位相のずれ
-//	static constexpr float PHASE = 0.26f;
+//	static constexpr float AttackPhase = 0.26f;
 //
 //
 //	// 残り時間のタイマー

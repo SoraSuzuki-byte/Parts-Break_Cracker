@@ -25,10 +25,16 @@ private:
 	GameContext& m_gameContext;
 
 
-	// 片側の、触手の本数
+	// 通常触手の本数
 	static constexpr int TENTACLE_COUNT = 3;
-	// 触手1つあたりの部位の数
+	// 通常触手1つあたりの部位の数
 	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
+
+	// たたきつけ触手1つあたりの部位の数
+	static constexpr int SLAM_SEGMENT_COUNT = 20;
+
+	// 突き触手1つあたりの部位の数
+	static constexpr int THRUST_SEGMENT_COUNT = 20;
 
 	// 最大HP
 	static constexpr int MAX_HP = 500;
@@ -40,23 +46,23 @@ private:
 
 
 
-	// フェーズの時間（秒）
+	// 攻撃の時間（秒）
 	static constexpr float ATTACK_TIME = 3.0f;          // 攻撃フェーズ
 	static constexpr float INTERVAL_TIME = 5.0f;        // インターバル
-	static constexpr float INITIAL_INTERVAL_TIME = 1.0f;// 始めのインターバル
+	static constexpr float INITIAL_ATTACK_TIMEINTERVAL = 1.0f;// 始めのインターバル
 
 	// このHP以下になると、攻撃フェーズに追加アクションを行う（最大HPの3分の2）
 	static constexpr int EXTRA_ACTION_HP = MAX_HP * 2 / 3;
-	// 行動フェーズ
-	enum class Phase
+	// 攻撃フェーズ
+	enum class AttackPhase
 	{
-		Attack,
-		Interval,
+		Attack,   // 技の実行中
+		Interval, // 待機中
 	};
 	// 現在の行動段階
-	Phase m_phase{ Phase::Interval };
+	AttackPhase m_attackPhase{ AttackPhase::Interval };
 	// 現在の段階の残り時間（秒）
-	float m_phaseTimer{ INITIAL_INTERVAL_TIME };
+	float m_attackPhaseTimer{ INITIAL_ATTACK_TIMEINTERVAL };
 
 
 
@@ -97,9 +103,6 @@ private:
 
 	// 持っている触手のリスト
 	std::vector<std::unique_ptr<Tentacle>> m_tentacles;
-
-	// 地面から生やす触手（パターン用。非アクティブで事前生成する）
-	std::vector<std::unique_ptr<Tentacle>> m_groundTentacles;
 
 	// 追加アクションの候補（ビーム、地面触手など）
 	std::vector<std::unique_ptr<AttackPattern>> m_extraPatterns;
@@ -142,11 +145,22 @@ public:
 
 #pragma region 内部実装
 private:
+
+	/// <summary>
+	/// フェーズ２か？
+	/// </summary>
+	/// <returns>フェーズ２か</returns>
+	bool IsPhase2() const
+	{
+		return GetHp() <= EXTRA_ACTION_HP;
+	}
+
+
 	/// <summary>
 	/// 行動フェーズのタイマー更新と切り替え
 	/// </summary>
 	/// <param name="elapsedTime">前フレームからの経過時間</param>
-	void UpdatePhase(float elapsedTime);
+	void UpdateAttackPhase(float elapsedTime);
 
 
 	/// <summary>

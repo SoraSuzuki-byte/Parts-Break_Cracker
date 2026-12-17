@@ -139,8 +139,8 @@ void Player::Render() const
 	bool visible = true;
 	if (m_invincibleTimer > 0)
 	{
-		const int phase = static_cast<int>(m_invincibleTimer / PlayerConstants::BLINK_INTERVAL);
-		visible = (phase % 2 == 0);
+		const int AttackPhase = static_cast<int>(m_invincibleTimer / PlayerConstants::BLINK_INTERVAL);
+		visible = (AttackPhase % 2 == 0);
 	}
 	// Playerの描画
 	const int handle = m_animator.GetCurrentHandle();

@@ -22,7 +22,7 @@
 //	wave.bend = BEND;
 //	wave.amplitude = AMPLITUDE;
 //	wave.speed = SPEED;
-//	wave.phase = PHASE;
+//	wave.AttackPhase = AttackPhase;
 //
 //	// 攻撃を有効化
 //	for (auto& tentacle : tentacles)
