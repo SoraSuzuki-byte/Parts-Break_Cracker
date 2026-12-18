@@ -18,6 +18,9 @@ namespace
 	constexpr float ROOT_Y = 720.0f;
 
 	constexpr float SWING_TIME = 1.8f;   // 振り下ろしの時間(秒)
+
+	constexpr float CHANCE_TIME  = 5.0f;  // 後隙のチャンス時間(秒)
+	constexpr float RETREAT_TIME = 1.5f;  // 縮む時間(秒)
 }
 
 /// <summary>
@@ -40,8 +43,12 @@ void SlamPattern::Begin(AttackContext& context)
 		context.slamTentacle.SetHomeRoot(Vector2D{ ROOT_RIGHT_X, ROOT_Y });
 	}
 
-	// 経過時間のリセット
-	m_elapsed = 0.0f;
+
+	m_step = Step::Swing;
+	m_stepTimer = 0.0f;
+
+	// 触手の伸び具合を設定
+	context.slamTentacle.SetLengthScale(1.0f);
 
 	// 根の向きを、上向きに設定
 	context.slamTentacle.SetRootAngle(m_startAngle);
@@ -58,15 +65,57 @@ void SlamPattern::Begin(AttackContext& context)
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void SlamPattern::Update(AttackContext& context, float elapsedTime)
 {
-	// 経過時間を加算
-	m_elapsed += elapsedTime;
+	// Stepタイマーに経過時間を加算
+	m_stepTimer += elapsedTime;
 
-	// 振りおろしの時間で、進んだ何割（1を超えない）
-	const float t = std::min(m_elapsed / SWING_TIME, 1.0f);
+	switch (m_step)
+	{
+		// 振り下ろしStep
+		case Step::Swing:
+		{
+			// 振りおろしの時間で、進んだ何割（1を超えない）
+			const float t = std::min(m_stepTimer / SWING_TIME, 1.0f);
 
-	// 現在の角度にする
-	const float angle = m_startAngle + (m_endAngle - m_startAngle) * t;
-	context.slamTentacle.SetRootAngle(angle);
+			// 現在の角度にする
+			const float angle = m_startAngle + (m_endAngle - m_startAngle) * t;
+			context.slamTentacle.SetRootAngle(angle);
+
+			// Step切り替え
+			if (t >= 1.0f) {
+				ChangeStep(Step::Chance);
+			}
+			break;
+		}
+
+		// チャンスStep
+		case Step::Chance:
+		{
+			// Stepの切り替え
+			if (m_stepTimer >= CHANCE_TIME) {
+				ChangeStep(Step::Retreat);
+			}
+			break;
+		}
+
+		// 引き下がるStep
+		case Step::Retreat:
+		{
+			// 引き下がりの時間で、進んだ何割（1を超えない）
+			const float t = std::min(m_stepTimer / RETREAT_TIME, 1.0f);
+
+			// 伸び具合を設定
+			context.slamTentacle.SetLengthScale(1.0f - t);
+
+			// Stepの切り替え
+			if (t >= 1.0f) {
+				ChangeStep(Step::Done);
+			}
+			break;
+		}
+
+		case Step::Done:
+			break;
+	}
 }
 
 
@@ -79,8 +128,7 @@ void SlamPattern::Update(AttackContext& context, float elapsedTime)
 /// <returns>攻撃が完了していれば true、継続中なら false</returns>
 bool SlamPattern::IsFinished() const
 {
-	// 経過時間が、スイング_タイム以上ならtrue
-	return m_elapsed >= SWING_TIME;
+	return m_step == Step::Done;
 }
 
 
@@ -93,4 +141,18 @@ bool SlamPattern::IsFinished() const
 /// <param name="context">攻撃パターンのコンテキスト</param>
 void SlamPattern::End(AttackContext& context)
 {
+}
+
+
+
+
+
+/// <summary>
+/// ステップの切り替え
+/// </summary>
+/// <param name="next">切り替える次のステップ</param>
+void SlamPattern::ChangeStep(Step next)
+{
+	m_step = next;
+	m_stepTimer = 0.0f; // タイマーをリセット
 }

@@ -13,9 +13,13 @@ class Tentacle;
 class SlamPattern : public AttackPattern
 {
 private:
-	float m_elapsed{ 0.0f };     // 経過時間
-	float m_startAngle{ 0.0f };  // 振り下ろし前の角度(上向き)
-	float m_endAngle{ 0.0f };    // 振り下ろし後の角度
+	// 行動のStep
+	enum class Step { Swing, Chance, Retreat, Done };
+	Step  m_step{ Step::Swing };
+	float m_stepTimer{};  // 今のStepの経過時間
+
+	float m_startAngle{};  // 振り下ろし前の角度(上向き)
+	float m_endAngle{};    // 振り下ろし後の角度
 
 public:
 	/// <summary>
@@ -45,4 +49,11 @@ public:
 	/// </summary>
 	/// <param name="context">攻撃パターンのコンテキスト</param>
 	void End(AttackContext& context) override;
+
+
+	/// <summary>
+	/// ステップの切り替え
+	/// </summary>
+	/// <param name="next">切り替える次のステップ</param>
+	void ChangeStep(Step next);
 };
