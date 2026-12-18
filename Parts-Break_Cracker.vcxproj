@@ -145,7 +145,7 @@
     <ClCompile Include="Game\Boss\BossPart.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusBoss.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusFace.cpp" />
-    <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.cpp" />
+    <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SlamPattern.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\Tentacle.cpp" />
     <ClCompile Include="Game\Boss\States\PartBrokenState.cpp" />
     <ClCompile Include="Game\Boss\States\PartDamagedState.cpp" />
@@ -179,8 +179,9 @@
     <ClInclude Include="Game\Boss\OctopusBoss\ITentacleObserver.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusBoss.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusFace.h" />
+    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\AttackContext.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\Patterns\AttackPattern.h" />
-    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.h" />
+    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\SlamPattern.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\Tentacle.h" />
     <ClInclude Include="Game\Boss\States\BossPartState.h" />
     <ClInclude Include="Game\Boss\States\PartBrokenState.h" />

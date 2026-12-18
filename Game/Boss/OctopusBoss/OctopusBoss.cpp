@@ -13,7 +13,8 @@
 #include "Tentacle.h"
 #include "OctopusFace.h"
 #include "Patterns/AttackPattern.h"
-
+#include "Patterns/SlamPattern.h"
+#include "Patterns/AttackContext.h"
  /// <summary>
  /// コンストラクタ
  /// </summary>

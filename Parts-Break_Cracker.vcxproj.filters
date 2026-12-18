@@ -174,9 +174,6 @@
     <ClCompile Include="Game\Boss\OctopusBoss\Tentacle.cpp">
       <Filter>Game\Boss\OctopusBoss</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.cpp">
-      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
-    </ClCompile>
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusFace.cpp">
       <Filter>Game\Boss\OctopusBoss</Filter>
     </ClCompile>
@@ -188,6 +185,9 @@
     </ClCompile>
     <ClCompile Include="Game\Common\Animator.cpp">
       <Filter>Game\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SlamPattern.cpp">
+      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -306,9 +306,6 @@
     <ClInclude Include="Game\Boss\OctopusBoss\Patterns\AttackPattern.h">
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\SwayPattern.h">
-      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
-    </ClInclude>
     <ClInclude Include="Game\Boss\BossImageID.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusFace.h">
       <Filter>Game\Boss\OctopusBoss</Filter>
@@ -327,6 +324,12 @@
     </ClInclude>
     <ClInclude Include="Game\Common\Animator.h">
       <Filter>Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\SlamPattern.h">
+      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\AttackContext.h">
+      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

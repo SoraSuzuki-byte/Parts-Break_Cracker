@@ -65,14 +65,14 @@ void ResultScene::Render()
     {
         case BattleResult::PlayerWin:
         {
-            DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, m_winBgGraphicsHandle, TRUE);
+            //DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, m_winBgGraphicsHandle, TRUE);
 
             mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y - 100, L"WIN", mylib::StringAlign::Center, 50);
             break;
         }
         case BattleResult::PlayerLose:
         {
-            DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, m_loseBgGraphicsHandle, TRUE);
+            //DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, m_loseBgGraphicsHandle, TRUE);
             mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y - 100, L"LOSE", mylib::StringAlign::Center, 50);
             break;
         }

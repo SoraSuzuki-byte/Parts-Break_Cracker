@@ -49,7 +49,7 @@ Player::~Player()
 /// </summary>
 void Player::Initialize()
 {
-	m_x = 100.0f + PlayerConstants::HALF_WIDTH;
+	m_x = 1000.0f + PlayerConstants::HALF_WIDTH;
 	m_y = GameConstants::GROUND_Y;
 	m_hp = PlayerConstants::MAX_HP;
 

@@ -110,6 +110,9 @@ private:
 	// 次に使う候補の番号（順番に使う）
 	size_t m_nextPatternIndex{ 0 };
 
+
+
+
 public:
 #pragma region コンストラクタ・デストラクタ・コピーとムーブの禁止
 	// コンストラクタ / デストラクタ
