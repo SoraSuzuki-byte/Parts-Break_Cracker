@@ -53,7 +53,7 @@ private:
 	static constexpr int TENTACLE_SEGMENT_COUNT = 18;
 
 	// 叩きつけ触手1つあたりの部位の数
-	static constexpr int SLAM_SEGMENT_COUNT = 20;
+	static constexpr int SLAM_SEGMENT_COUNT = 25;
 	// 叩きつけ触手の根元
 	static constexpr Vector2D SLAM_ROOT_POS = {0,720};// 仮出力のための位置
 

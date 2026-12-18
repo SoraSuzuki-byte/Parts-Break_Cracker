@@ -17,7 +17,7 @@ namespace
 	constexpr float ROOT_RIGHT_X = 1380.0f; // 右の画面外
 	constexpr float ROOT_Y = 720.0f;
 
-	constexpr float SWING_TIME = 0.4f;   // 振り下ろしの時間(秒)
+	constexpr float SWING_TIME = 1.8f;   // 振り下ろしの時間(秒)
 }
 
 /// <summary>
@@ -30,13 +30,13 @@ void SlamPattern::Begin(AttackContext& context)
 	if (context.playerPosition.x <= Screen::CENTER_X)
 	{
 		m_startAngle = -DX_PI_F / 2.0f;// 真上（-90°）は半円（180°）の半分 → DX_PI_F / 2.0f（マイナスなら -DX_PI_F / 2.0f）
-		m_endAngle   = 0.2f;
+		m_endAngle   = 0.0f;
 		context.slamTentacle.SetHomeRoot(Vector2D{ ROOT_LEFT_X, ROOT_Y });
 	}
 	else
 	{
 		m_startAngle = DX_PI_F * 1.5f; // 270°（3/2π）は半円の1.5倍 → DX_PI_F * 1.5f
-		m_endAngle   = DX_PI_F - 0.2f;
+		m_endAngle   = DX_PI_F;
 		context.slamTentacle.SetHomeRoot(Vector2D{ ROOT_RIGHT_X, ROOT_Y });
 	}
 
