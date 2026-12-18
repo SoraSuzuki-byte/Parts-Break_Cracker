@@ -22,6 +22,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
 	, m_position{ INITIAL_FACE_X, INITIAL_FACE_Y }
+	, m_slamPattern(std::make_unique<SlamPattern>()) // 一時的で生成
 {
 	// 顔のインスタンスを作る
 	m_face = std::make_unique<OctopusFace>(m_gameContext, m_position);
@@ -124,7 +125,6 @@ void OctopusBoss::Initialize()
 			tentacle->Restore();
 		}
 	}
-
 }
 
 
@@ -141,10 +141,23 @@ void OctopusBoss::Update(float elapsedTime)
 	// 第一フェーズ中は叩きつけ触手を更新
 	if (!IsPhase2())
 	{
-		if (m_slamTentacle != nullptr)
+
+		AttackContext context{ *m_slamTentacle, GetTargetPosition() };
+
+		// 最初の1回だけ開始する
+		if (!m_isSlamTested)
 		{
-			m_slamTentacle->Update(elapsedTime);
+			m_slamPattern->Begin(context);
+			m_isSlamTested = true;
 		}
+
+		// 終わるまで、毎フレーム更新する
+		if (!m_slamPattern->IsFinished())
+		{
+			m_slamPattern->Update(context, elapsedTime);
+		}
+
+		m_slamTentacle->Update(elapsedTime);
 	}
 
 	// HPが3分の2以下なら(フェーズ2)

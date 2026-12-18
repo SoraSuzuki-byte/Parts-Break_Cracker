@@ -13,7 +13,9 @@ class Tentacle;
 class SlamPattern : public AttackPattern
 {
 private:
-
+	float m_elapsed{ 0.0f };     // 経過時間
+	float m_startAngle{ 0.0f };  // 振り下ろし前の角度(上向き)
+	float m_endAngle{ 0.0f };    // 振り下ろし後の角度
 
 public:
 	/// <summary>

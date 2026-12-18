@@ -17,6 +17,7 @@ class Tentacle;
 class OctopusFace;
 class AttackPattern;
 struct GameContext;
+class SlamPattern;
 
 class OctopusBoss : public Boss, public ITentacleObserver
 {
@@ -111,8 +112,9 @@ private:
 	size_t m_nextPatternIndex{ 0 };
 
 
-
-
+	// 叩きつけパターン（一時的に持つ）
+	std::unique_ptr<SlamPattern> m_slamPattern;
+	bool m_isSlamTested{ false };
 public:
 #pragma region コンストラクタ・デストラクタ・コピーとムーブの禁止
 	// コンストラクタ / デストラクタ
