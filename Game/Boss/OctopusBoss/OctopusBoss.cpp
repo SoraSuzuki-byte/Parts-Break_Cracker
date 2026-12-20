@@ -14,6 +14,7 @@
 #include "OctopusFace.h"
 #include "Patterns/AttackPattern.h"
 #include "Patterns/SlamPattern.h"
+#include "Patterns/ThrustPattern.h"
 #include "Patterns/AttackContext.h"
  /// <summary>
  /// コンストラクタ
@@ -22,8 +23,12 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
 	, m_position{ INITIAL_FACE_X, INITIAL_FACE_Y }
-	, m_slamPattern(std::make_unique<SlamPattern>()) // 一時的で生成
 {
+	//「叩きつけ攻撃を作って、フェーズ1の技リスト（m_phase1Patterns）の末尾に追加
+	m_phase1Patterns.push_back(std::make_unique<SlamPattern>());
+	// 突き攻撃...
+	m_phase1Patterns.push_back(std::make_unique<ThrustPattern>());
+
 	// 顔のインスタンスを作る
 	m_face = std::make_unique<OctopusFace>(m_gameContext, m_position);
 
@@ -47,6 +52,17 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 		tentacleImages
 	);
 	m_slamTentacle->SetObserver(this);
+	m_slamTentacle->SetActive(false);
+
+	// 突き触手の生成（位置は ThrustPattern が決めるので仮の値）
+	m_thrustTentacle = std::make_unique<Tentacle>(
+		m_gameContext,
+		Vector2D{ 0.0f, 0.0f },
+		THRUST_SEGMENT_COUNT,
+		tentacleImages
+	);
+	m_thrustTentacle->SetObserver(this);
+	m_thrustTentacle->SetActive(false);
 
 
 	// 通常触手の、縦の間隔
@@ -118,6 +134,7 @@ void OctopusBoss::Initialize()
 	ApplyFacing();
 	ApplyPosition();
 
+
 	// 壊れた節などを元の状態に戻す
 	for (auto& tentacle : m_tentacles)
 	{
@@ -125,6 +142,12 @@ void OctopusBoss::Initialize()
 			tentacle->Restore();
 		}
 	}
+	if (m_slamTentacle != nullptr)
+	{
+		m_slamTentacle->Restore();
+	}
+	m_currentPhase1Pattern = nullptr;
+	m_phase1Wait = PHASE1_INTERVAL;
 }
 
 
@@ -138,26 +161,10 @@ void OctopusBoss::Initialize()
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::Update(float elapsedTime)
 {
-	// 第一フェーズ中は叩きつけ触手を更新
+	// 第一フェーズ中
 	if (!IsPhase2())
 	{
-
-		AttackContext context{ *m_slamTentacle, GetTargetPosition() };
-
-		// 最初の1回だけ開始する
-		if (!m_isSlamTested)
-		{
-			m_slamPattern->Begin(context);
-			m_isSlamTested = true;
-		}
-
-		// 終わるまで、毎フレーム更新する
-		if (!m_slamPattern->IsFinished())
-		{
-			m_slamPattern->Update(context, elapsedTime);
-		}
-
-		m_slamTentacle->Update(elapsedTime);
+		UpdatePhase1(elapsedTime);
 	}
 
 	// HPが3分の2以下なら(フェーズ2)
@@ -194,13 +201,11 @@ void OctopusBoss::Update(float elapsedTime)
 /// </summary>
 void OctopusBoss::Render() const
 {
-	// 第一フェーズ中は叩きつけ触手を描画
+	// 第一フェーズの触手を描画
 	if (!IsPhase2())
 	{
-		if (m_slamTentacle != nullptr)
-		{
-			m_slamTentacle->Render();
-		}
+		m_slamTentacle->Render();
+		m_thrustTentacle->Render();
 	}
 
 	if (IsPhase2())
@@ -346,7 +351,61 @@ void OctopusBoss::OnSegmentBroken()
 
 
 
+
 #pragma region 内部実装
+
+/// <summary>
+/// フェーズ１の更新
+/// </summary>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
+void OctopusBoss::UpdatePhase1(float elapsedTime)
+{
+	AttackContext context{ *m_slamTentacle, *m_thrustTentacle, GetTargetPosition() };
+
+	if (m_currentPhase1Pattern == nullptr)
+	{
+		m_phase1Wait -= elapsedTime;
+		if (m_phase1Wait <= 0.0f) StartRandomPattern(context);
+	}
+	else
+	{
+		m_currentPhase1Pattern->Update(context, elapsedTime);
+		if (m_currentPhase1Pattern->IsFinished())
+		{
+			m_currentPhase1Pattern->End(context);
+			m_currentPhase1Pattern = nullptr;
+			m_phase1Wait = PHASE1_INTERVAL;
+		}
+	}
+	m_slamTentacle->Update(elapsedTime);
+	m_thrustTentacle->Update(elapsedTime);
+}
+
+
+
+
+
+/// <summary>
+/// 攻撃パターンをランダムで、決めて開始する
+/// </summary>
+void OctopusBoss::StartRandomPattern(AttackContext& context)
+{
+	// 候補がなければ何もしない
+	if (m_phase1Patterns.empty()) return;
+
+	// 0 〜 (候補数 - 1) の番号をランダムに選ぶ
+	std::uniform_int_distribution<size_t> dist{ 0, m_phase1Patterns.size() - 1 };
+	const size_t index = dist(m_random);
+
+	// 選んだ技を「実行中」にして、開始する
+	m_currentPhase1Pattern = m_phase1Patterns[index].get();
+	m_currentPhase1Pattern->Begin(context);
+}
+
+
+
+
+
 
 /// <summary>
 /// 行動フェーズのタイマー更新と切り替え

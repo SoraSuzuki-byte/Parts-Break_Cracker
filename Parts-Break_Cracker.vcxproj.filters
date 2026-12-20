@@ -189,6 +189,9 @@
     <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SlamPattern.cpp">
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\OctopusBoss\Patterns\ThrustPattern.cpp">
+      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -329,6 +332,9 @@
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\OctopusBoss\Patterns\AttackContext.h">
+      <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\OctopusBoss\Patterns\ThrustPattern.h">
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
     </ClInclude>
   </ItemGroup>

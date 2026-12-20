@@ -32,6 +32,9 @@ namespace
 /// <param name="context">攻撃パターンのコンテキスト</param>
 void SlamPattern::Begin(AttackContext& context)
 {
+	// 有効化
+	context.slamTentacle.SetActive(true);
+
 	bool isLeft = true;
 	// 左側にPlayerが居たら
 	if (context.playerPosition.x <= Screen::CENTER_X)

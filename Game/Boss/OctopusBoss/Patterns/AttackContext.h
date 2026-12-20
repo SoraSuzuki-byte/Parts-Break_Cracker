@@ -11,5 +11,6 @@ class Tentacle;
 struct AttackContext
 {
 	Tentacle& slamTentacle;     // 叩きつけ触手
-	Vector2D playerPosition{};   // プレイヤーの位置
+	Tentacle& thrustTentacle;   // 突き触手
+	Vector2D playerPosition{};  // プレイヤーの位置
 };

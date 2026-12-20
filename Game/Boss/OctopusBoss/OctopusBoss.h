@@ -13,11 +13,12 @@
 #include "ITentacleObserver.h"
 #include <vector>
 #include <memory>
+#include <random>
 class Tentacle;
 class OctopusFace;
 class AttackPattern;
+struct AttackContext;
 struct GameContext;
-class SlamPattern;
 
 class OctopusBoss : public Boss, public ITentacleObserver
 {
@@ -58,7 +59,7 @@ private:
 	static constexpr Vector2D SLAM_ROOT_POS = {0,720};// 仮出力のための位置
 
 	// 突き触手1つあたりの部位の数
-	static constexpr int THRUST_SEGMENT_COUNT = 20;
+	static constexpr int THRUST_SEGMENT_COUNT = 30;
 
 	// 最大HP
 	static constexpr int MAX_HP = 500;
@@ -103,6 +104,8 @@ private:
 
 	// 叩きつけ触手
 	std::unique_ptr<Tentacle> m_slamTentacle;
+	// 突き触手
+	std::unique_ptr<Tentacle> m_thrustTentacle;
 
 	// 追加アクションの候補（ビーム、地面触手など）
 	std::vector<std::unique_ptr<AttackPattern>> m_extraPatterns;
@@ -112,9 +115,15 @@ private:
 	size_t m_nextPatternIndex{ 0 };
 
 
-	// 叩きつけパターン（一時的に持つ）
-	std::unique_ptr<SlamPattern> m_slamPattern;
-	bool m_isSlamTested{ false };
+
+	// ランダムのための
+	std::mt19937 m_random{ std::random_device{}() };
+
+	std::vector<std::unique_ptr<AttackPattern>> m_phase1Patterns; // フェーズ1で使う攻撃パターンの候補リスト（叩きつけ・突きなど）をまとめて保持
+	AttackPattern* m_currentPhase1Pattern{ nullptr };             // 現在の攻撃パターン
+	float m_phase1Wait{ 0.0f };                                   // 次の技までの待ち時間
+	static constexpr float PHASE1_INTERVAL = 3.0f;                // フェーズ１のインターバル時間
+
 public:
 #pragma region コンストラクタ・デストラクタ・コピーとムーブの禁止
 	// コンストラクタ / デストラクタ
@@ -149,6 +158,19 @@ public:
 
 #pragma region 内部実装
 private:
+
+	/// <summary>
+	/// フェーズ１の更新
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	void UpdatePhase1(float elapsedTime);
+
+
+	/// <summary>
+	/// 攻撃パターンをランダムで、決めて開始する
+	/// </summary>
+	void StartRandomPattern(AttackContext& context);
+
 
 	/// <summary>
 	/// フェーズ２か？
