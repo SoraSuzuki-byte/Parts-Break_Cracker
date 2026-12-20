@@ -53,14 +53,20 @@ void ThrustPattern::Update(AttackContext& context, float elapsedTime)
 
 			const float t = std::min(m_stepTimer / WINDUP_TIME, 1.0f);
 			tentacle.SetLengthScale(WINDUP_SCALE * t);
-			if (t >= 1.0f) ChangeStep(Step::Thrust);
+			if (t >= 1.0f) {
+				tentacle.SetAttacking(true);
+				ChangeStep(Step::Thrust);
+			}
 			break;
 		}
 		case Step::Thrust:
 		{
 			const float t = std::min(m_stepTimer / THRUST_TIME, 1.0f);
 			tentacle.SetLengthScale(WINDUP_SCALE + (1.0f - WINDUP_SCALE) * t);
-			if (t >= 1.0f) ChangeStep(Step::Chance);
+			if (t >= 1.0f) {
+				tentacle.SetAttacking(false);
+				ChangeStep(Step::Chance);
+			}
 			break;
 		}
 		case Step::Chance:
@@ -90,6 +96,7 @@ bool ThrustPattern::IsFinished() const
 
 void ThrustPattern::End(AttackContext& context)
 {
+	context.thrustTentacle.SetAttacking(false);
 	context.thrustTentacle.SetActive(false);
 }
 

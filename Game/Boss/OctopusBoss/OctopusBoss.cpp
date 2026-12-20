@@ -142,12 +142,19 @@ void OctopusBoss::Initialize()
 			tentacle->Restore();
 		}
 	}
-	if (m_slamTentacle != nullptr)
-	{
-		m_slamTentacle->Restore();
-	}
+
+	// --- フェーズ1の状態を戻す ---
 	m_currentPhase1Pattern = nullptr;
-	m_phase1Wait = PHASE1_INTERVAL;
+	m_phase1Wait = PHASE1_INTERVAL; // コンストラクタの初期値と同じにする
+
+	// 壊れた部位を戻す
+	m_slamTentacle->Restore();
+	m_thrustTentacle->Restore();
+
+	// 技の途中で止まっても、状態が残らないようにする
+	m_slamTentacle->SetAttacking(false);
+	m_thrustTentacle->SetAttacking(false);
+	m_thrustTentacle->SetActive(false);
 }
 
 
@@ -235,12 +242,6 @@ void OctopusBoss::Render() const
 /// <returns>触手または顔のいずれかと衝突していれば true、していなければ false</returns>
 bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut, bool& dealsDamage) const
 {
-	// フェーズ2でなければ、無効化
-	if (!IsPhase2())
-	{
-		return false;
-	}
-
 	bool isHit = false;
 	Vector2D maxPushOut{ 0.0f, 0.0f };
 	float maxLenSq = 0.0f;
@@ -249,7 +250,7 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 	dealsDamage = false;
 
 	// 触手との判定
-	for (const auto& tentacle : m_tentacles)
+	for (const auto& tentacle : GetBodyTentacles())
 	{
 		Vector2D tempPushOut{ 0.0f, 0.0f };
 
@@ -276,9 +277,10 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 		}
 	}
 
-	// 顔との判定（攻撃フェーズ中だけ、触れるとダメージを受ける）
+	// 顔との判定（フェーズ２だけ）
 	Vector2D facePush{ 0.0f, 0.0f };
-	if (m_face->IsCollidingWithCircle(center, radius, facePush))
+	if (IsPhase2() && 
+		m_face->IsCollidingWithCircle(center, radius, facePush))
 	{
 		isHit = true;
 		const float lenSq = facePush.x * facePush.x + facePush.y * facePush.y;
@@ -311,14 +313,8 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 /// <returns></returns>
 int OctopusBoss::TakeDamageByCircle(const Vector2D& center, float radius, int damage, int attackId)
 {
-	// フェーズ2でなければ、無効化
-	if (!IsPhase2())
-	{
-		return 0;
-	}
-
 	int totalHitCount = 0;
-	for (auto& tentacle : m_tentacles)
+	for (auto& tentacle : GetBodyTentacles())
 	{
 		totalHitCount += tentacle->TakeDamageByCircle(center, radius, damage, attackId);
 	}
@@ -353,6 +349,32 @@ void OctopusBoss::OnSegmentBroken()
 
 
 #pragma region 内部実装
+
+/// <summary>
+/// 今のフェーズで、当たり判定の対象になる触手を返す
+/// </summary>
+std::vector<Tentacle*> OctopusBoss::GetBodyTentacles() const
+{
+	std::vector<Tentacle*> result;
+
+	if (IsPhase2())
+	{
+		for (const auto& tentacle : m_tentacles)
+		{
+			result.push_back(tentacle.get());
+		}
+	}
+	else
+	{
+		result.push_back(m_slamTentacle.get());
+		result.push_back(m_thrustTentacle.get());
+	}
+	return result;
+}
+
+
+
+
 
 /// <summary>
 /// フェーズ１の更新

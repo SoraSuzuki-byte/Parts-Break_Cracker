@@ -63,6 +63,9 @@ void SlamPattern::Begin(AttackContext& context)
 	
 	// 揺れの向きの設定（ひだりなら1.0f） 
 	context.slamTentacle.SetWaveSign(isLeft ? 1.0f : -1.0f);
+
+	// 攻撃フラグを有効化
+	context.slamTentacle.SetAttacking(true);
 }
 
 
@@ -101,6 +104,7 @@ void SlamPattern::Update(AttackContext& context, float elapsedTime)
 
 			// Stepの切り替え
 			if (t >= 1.0f) {
+				context.slamTentacle.SetAttacking(false);
 				ChangeStep(Step::Chance);
 			}
 			break;
@@ -160,6 +164,7 @@ bool SlamPattern::IsFinished() const
 /// <param name="context">攻撃パターンのコンテキスト</param>
 void SlamPattern::End(AttackContext& context)
 {
+	context.slamTentacle.SetAttacking(false);
 }
 
 

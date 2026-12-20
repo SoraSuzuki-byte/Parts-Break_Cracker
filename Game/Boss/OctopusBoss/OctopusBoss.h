@@ -160,6 +160,11 @@ public:
 private:
 
 	/// <summary>
+	/// 今のフェーズで、当たり判定の対象になる触手を返す
+	/// </summary>
+	std::vector<Tentacle*> GetBodyTentacles() const;
+
+	/// <summary>
 	/// フェーズ１の更新
 	/// </summary>
 	/// <param name="elapsedTime">前フレームからの経過時間</param>
