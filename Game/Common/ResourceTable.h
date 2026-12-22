@@ -34,6 +34,8 @@ namespace sora
 		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"hpIcon_max.png" },
 		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"hpIcon_half.png" },
 
+		{ GraphicsID::OnewayPlatform, SORA_TEXTURE_DIR L"oneway_platform.png" },
+
 
 
 		// 追加するときは ここと

@@ -142,11 +142,13 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 /// </summary>
 void PlayScene::Render()
 {
-    const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage01);
-	DrawGraph(0, 0, graphicsHandle, TRUE);
+    // 背景の描画
+    const int bg_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage01);
+	DrawGraph(0, 0, bg_Gh, TRUE);
 
     // 足場を描画
-    m_oneWay.Render();
+    const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatform);
+    m_oneWay.Render(op_Gh);
 
     m_boss->Render();
     m_player->Render();

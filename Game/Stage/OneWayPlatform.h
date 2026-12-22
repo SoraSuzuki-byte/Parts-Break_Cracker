@@ -20,7 +20,7 @@ private:
 
 public:
 	bool Load(const std::string& csvPath);
-	void Render() const;
+	void Render(int texture) const;
 
 	// 足場に着地するなら、その上面のY座標を返す 	
 	/// <summary>

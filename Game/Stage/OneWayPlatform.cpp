@@ -46,7 +46,8 @@ bool OneWayPlatform::Load(const std::string& csvPath)
 /// <summary>
 /// 描画
 /// </summary>
-void OneWayPlatform::Render() const
+/// <param name="texture">描画する足場のテクスチャ</param>
+void OneWayPlatform::Render(int texture) const
 {
 	const int T = GameConstants::TILE_SIZE;
 	for (int row = 0; row < static_cast<int>(m_tiles.size()); ++row)
@@ -55,14 +56,7 @@ void OneWayPlatform::Render() const
 		{
 			if (!HasTile(col, row)) continue;
 
-			// いったん、仮で四角を
-			DrawBox(
-				col * T,
-				row * T,
-				(col + 1) * T,
-				(row + 1) * T,
-				Colors::GRAY,
-				TRUE);
+			DrawGraph(col * T, row * T, texture, TRUE);
 		}
 	}
 }
