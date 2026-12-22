@@ -196,10 +196,7 @@ void OctopusBoss::Update(float elapsedTime)
 			tentacle->Update(elapsedTime);
 		}
 	}
-
 }
-
-
 
 
 
@@ -295,12 +292,7 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 		pushOut = maxPushOut;
 	}
 	return isHit;
-
 }
-
-
-
-
 
 
 
@@ -313,6 +305,14 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 /// <returns></returns>
 int OctopusBoss::TakeDamageByCircle(const Vector2D& center, float radius, int damage, int attackId)
 {
+	// チャージ中におでこに当たったら、チャージをキャンセルする
+	if (m_attackPhase == AttackPhase::Charge
+		&& m_face->IsHitForehead(center, radius))
+	{
+		BeginInterval();
+	}
+
+
 	int totalHitCount = 0;
 	for (auto& tentacle : GetBodyTentacles())
 	{
@@ -321,9 +321,6 @@ int OctopusBoss::TakeDamageByCircle(const Vector2D& center, float radius, int da
 
 	return totalHitCount;
 }
-
-
-
 
 
 /// <summary>
@@ -351,6 +348,24 @@ void OctopusBoss::OnSegmentBroken()
 #pragma region 内部実装
 
 /// <summary>
+/// ビームチャージ状態に入るときの初期化関数
+/// </summary>
+void OctopusBoss::BeginCharge()
+{
+	m_attackPhase = AttackPhase::Charge;
+	m_attackPhaseTimer = CHARGE_TIME;
+}
+
+/// <summary>
+/// 攻撃が終わったあとのインターバル状態に入るときの初期化関数
+/// </summary>
+void OctopusBoss::BeginInterval()
+{
+	m_attackPhase = AttackPhase::Interval;
+	m_attackPhaseTimer = INTERVAL_TIME;
+}
+
+/// <summary>
 /// 今のフェーズで、当たり判定の対象になる触手を返す
 /// </summary>
 std::vector<Tentacle*> OctopusBoss::GetBodyTentacles() const
@@ -371,10 +386,6 @@ std::vector<Tentacle*> OctopusBoss::GetBodyTentacles() const
 	}
 	return result;
 }
-
-
-
-
 
 /// <summary>
 /// フェーズ１の更新
@@ -442,12 +453,12 @@ void OctopusBoss::UpdateAttackPhase(float elapsedTime)
 	// 時間が来るまでは何もしない
 	if (m_attackPhaseTimer > 0.0f) return;
 
-	// 時間が来たら、もう一方のフェーズに切り替える
-	if (m_attackPhase == AttackPhase::Attack) { 
-		EndAttack(); 
-	}
-	else {
-		BeginAttack(); 
+	// 時間が来たら、フェーズを切り替える
+	switch (m_attackPhase)
+	{
+		case AttackPhase::Attack:   EndAttack();     break;
+		case AttackPhase::Charge:   BeginInterval(); break;
+		case AttackPhase::Interval: BeginAttack();   break;
 	}
 }
 
@@ -483,8 +494,7 @@ void OctopusBoss::EndAttack()
 	SetAllAttacking(false);
 	m_face->SetAttacking(false);
 
-	m_attackPhase = AttackPhase::Interval;
-	m_attackPhaseTimer = INTERVAL_TIME;
+	BeginCharge();
 }
 
 
@@ -611,6 +621,9 @@ void OctopusBoss::UpdateFacing(float elapsedTime)
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::UpdateMovement(float elapsedTime)
 {
+	// ビームチャージ中は止まる
+	if (m_attackPhase == AttackPhase::Charge) return;
+
 	// 攻撃状態じゃなければ
 	if (!IsAttacking()) {
 		// Playerから離れる

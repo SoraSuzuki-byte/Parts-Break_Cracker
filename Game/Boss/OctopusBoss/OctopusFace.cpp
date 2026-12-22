@@ -24,8 +24,6 @@ OctopusFace::OctopusFace(GameContext& gameContext, const Vector2D& homeCenter)
 
 
 
-
-
 /// <summary>
 /// 更新
 /// </summary>
@@ -35,22 +33,6 @@ void OctopusFace::Update(float elapsedTime)
 	m_time += elapsedTime;
 	m_swayOffsetY = std::sin(m_time * SWAY_SPEED) * SWAY_AMPLITUDE;
 }
-
-
-
-
-
-/// <summary>
-/// 揺れを反映した現在の中心座標を取得する
-/// </summary>
-/// <returns>現在の中心座標</returns>
-Vector2D OctopusFace::GetCenter() const
-{
-	// 揺れ込みの現在位置（描画と判定で同じ座標を使う）
-	return Vector2D{ m_homeCenter.x, m_homeCenter.y + m_swayOffsetY };
-}
-
-
 
 
 
@@ -82,9 +64,12 @@ void OctopusFace::Render() const
 	{
 		DrawCircle(static_cast<int>(c.x), static_cast<int>(c.y),
 			static_cast<int>(COLLISION_RADIUS), GetColor(0, 255, 0), FALSE);
+
+		const Vector2D forehead = GetForeheadPosition();
+		DrawCircle(static_cast<int>(forehead.x), static_cast<int>(forehead.y),
+			static_cast<int>(FOREHEAD_RADIUS), GetColor(255, 255, 0), FALSE);
 	}
 }
-
 
 
 
@@ -118,6 +103,51 @@ bool OctopusFace::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 	const float depth = r - dist;
 	pushOut = Vector2D{ (dx / dist) * depth, (dy / dist) * depth };
 	return true;
+}
+
+
+
+
+
+
+/// <summary>
+/// 揺れを反映した現在の中心座標を取得する
+/// </summary>
+/// <returns>現在の中心座標</returns>
+Vector2D OctopusFace::GetCenter() const
+{
+	// 揺れ込みの現在位置（描画と判定で同じ座標を使う）
+	return Vector2D{ m_homeCenter.x, m_homeCenter.y + m_swayOffsetY };
+}
+
+
+
+
+
+/// <summary>
+/// おでこの位置をゲット
+/// </summary>
+Vector2D OctopusFace::GetForeheadPosition() const
+{
+	// 向きに合わせて、X のずれを反転する
+	const float offsetX = m_isFacingRight ? FOREHEAD_OFFSET.x : -FOREHEAD_OFFSET.x;
+	return m_homeCenter + Vector2D{ offsetX, FOREHEAD_OFFSET.y };
+}
+
+
+
+
+
+
+/// <summary>
+/// 円がおでこに当たっているか？
+/// </summary>
+bool OctopusFace::IsHitForehead(const Vector2D& center, float radius) const
+{
+	const Vector2D d = (center - GetForeheadPosition());
+	const float r    = (radius + FOREHEAD_RADIUS);
+
+	return ((d.x * d.x + d.y * d.y) <= r * r);
 }
 
 

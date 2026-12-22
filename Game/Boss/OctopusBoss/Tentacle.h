@@ -43,7 +43,7 @@ private:
 
 
 	// 崩壊が次の部位へ進むまでの時間（秒）
-	static constexpr float COLLAPSE_INTERVAL = 0.1f;
+	static constexpr float COLLAPSE_INTERVAL = 0.05f;
 
 
 

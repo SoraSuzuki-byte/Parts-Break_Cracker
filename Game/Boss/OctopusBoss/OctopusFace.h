@@ -19,10 +19,15 @@ class OctopusFace
 private:
 	GameContext& m_gameContext;
 
-	static constexpr float IMAGE_SIZE = 300.0f;  // 画像の表示サイズ
+	static constexpr float IMAGE_SIZE       = 300.0f;  // 画像の表示サイズ
 	static constexpr float COLLISION_RADIUS = 140.0f;  // 当たり判定の半径
-	static constexpr float SWAY_AMPLITUDE = 12.0f;   // 上下の揺れ幅(px)
-	static constexpr float SWAY_SPEED = 2.0f;    // 揺れの速さ(rad/秒)
+	static constexpr float SWAY_AMPLITUDE   = 12.0f;   // 上下の揺れ幅(px)
+	static constexpr float SWAY_SPEED       = 2.0f;    // 揺れの速さ(rad/秒)
+
+	// おでこの判定の、顔の中心からのずれ（向きによって左右反転する）
+	static constexpr Vector2D FOREHEAD_OFFSET = { 40.0f, -60.0f };
+	// おでこの判定の半径
+	static constexpr float FOREHEAD_RADIUS    = 30.0f;
 
 
 	// 揺れの基準位置
@@ -84,4 +89,16 @@ public:
 	/// 攻撃状態かどうか
 	/// </summary>
 	bool IsAttacking() const { return m_isAttacking; }
+
+
+	/// <summary>
+	/// おでこの位置をゲット
+	/// </summary>
+	Vector2D GetForeheadPosition() const;
+
+
+	/// <summary>
+	/// 円がおでこに当たっているか？
+	/// </summary>
+	bool IsHitForehead(const Vector2D& center, float radius) const;
 };
