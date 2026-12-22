@@ -57,6 +57,9 @@
     <Filter Include="Game\UI">
       <UniqueIdentifier>{1a9da0b4-f24a-48c0-8d24-f3e581b88a8c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Stage">
+      <UniqueIdentifier>{33ebd2e6-c6a4-4d8e-a29a-b3cbb35daaed}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <!-- ファイル -->
   <ItemGroup>
@@ -191,6 +194,9 @@
     </ClCompile>
     <ClCompile Include="Game\Boss\OctopusBoss\Patterns\ThrustPattern.cpp">
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Stage\OneWayPlatform.cpp">
+      <Filter>Game\Stage</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -336,6 +342,9 @@
     </ClInclude>
     <ClInclude Include="Game\Boss\OctopusBoss\Patterns\ThrustPattern.h">
       <Filter>Game\Boss\OctopusBoss\Patterns</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Stage\OneWayPlatform.h">
+      <Filter>Game\Stage</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

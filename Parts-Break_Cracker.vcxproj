@@ -165,6 +165,7 @@
     <ClCompile Include="Game\Scenes\ResultScene.cpp" />
     <ClCompile Include="Game\Scenes\SceneManager.cpp" />
     <ClCompile Include="Game\Scenes\TitleScene.cpp" />
+    <ClCompile Include="Game\Stage\OneWayPlatform.cpp" />
     <ClCompile Include="Game\UI\HpIconEffect.cpp" />
     <ClCompile Include="Game\UI\PlayerHpUI.cpp" />
     <ClCompile Include="Library\MyLib\MyLibDrawGraph.cpp" />
@@ -212,6 +213,7 @@
     <ClInclude Include="Game\Scenes\SceneID.h" />
     <ClInclude Include="Game\Scenes\SceneManager.h" />
     <ClInclude Include="Game\Scenes\TitleScene.h" />
+    <ClInclude Include="Game\Stage\OneWayPlatform.h" />
     <ClInclude Include="Game\UI\HpIconEffect.h" />
     <ClInclude Include="Game\UI\PlayerHpUI.h" />
     <ClInclude Include="Library\GameMath.h" />

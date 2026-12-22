@@ -43,6 +43,8 @@ private:
 	float m_velocityY{};    ///< Y方向の速度
 	bool  m_facingRight{true}; ///< 右向きか
 
+	float m_prevY = 0.0f;   // 前フレームの足元Y
+
 	// 触手などの足場に乗っているか
 	bool m_isOnPlatform{};
 
@@ -123,25 +125,43 @@ public:
 	void StartAttackEffect();
 
 
+	/// <summary>
+	/// 足場に着地する
+	/// </summary>
+	/// <param name="topY">足場上面のY座標</param>
+	void LandOn(float topY);
+
+
+	/// <summary>
+	/// すり抜け足場から下へ降りる状態にし、一時的に着地判定を無効化します。
+	/// </summary>
+	void DropThrough();
+
+
 // 入力
 public:
+	// 左右入力（左:-1, なし:0, 右:1）
+	int GetMoveDirection() const;
+
+
+#pragma region 取得/設定
+public:
+	// 前フレームの足元のY座標をゲット
+	float GetPrevY() const { return m_prevY; }
+
+	// すり抜け足場から降りる入力があるか
+	bool  WantsToDrop() const { return IsPressed(PAD_INPUT_DOWN); }
+
 	// ボタンが押されているか
 	bool IsHeld(int button) const;
 
 	// ボタンが押された瞬間か
 	bool IsPressed(int button) const;
 
-	// 左右入力（左:-1, なし:0, 右:1）
-	int GetMoveDirection() const;
-
-
-#pragma region 取得/設定
-// 取得/設定
-public:
-	// 攻撃できるかを返す
+	// 攻撃可能か？
 	bool CanAttack() const;
 
-	// 攻撃中か
+	// 攻撃中か？
 	bool IsAttacking() const;
 
 	// 今、攻撃の判定を出してよいか

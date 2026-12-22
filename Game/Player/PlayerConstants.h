@@ -36,8 +36,8 @@ namespace PlayerConstants
 
 	// 動き
 	constexpr float MOVE_SPEED  = 280.0f;  ///< 移動速度（px/秒）
-	constexpr float JUMP_SPEED  = -700.0f; ///< ジャンプの初速（px/秒、上向きが負）
-	constexpr float GRAVITY     = 2000.0f; ///< 重力加速度（px/秒^2）
+	constexpr float JUMP_SPEED  = -900.0f; ///< ジャンプの初速（px/秒、上向きが負）
+	constexpr float GRAVITY     = 1800.0f; ///< 重力加速度（px/秒^2）
 
 	constexpr float ATTACK_RADIUS = 40.0f; ///< 攻撃の円の半径
 	constexpr float ATTACK_REACH  = 80.0f; ///< 体の中心から、攻撃の円の中心までの距離

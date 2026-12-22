@@ -112,6 +112,7 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 	}
 
 	// 位置の更新
+	m_prevY = m_y;
 	UpdatePosition(elapsedTime);
 
 	// 着地補正の処理
@@ -310,6 +311,53 @@ void Player::StartAttackEffect()
 
 
 /// <summary>
+/// 足場に着地する
+/// </summary>
+/// <param name="topY">足場の上面のY</param>
+void Player::LandOn(float topY)
+{
+	m_y = topY;
+	SetVelocityY(0.0f);
+	m_isOnPlatform = true;
+}
+
+
+
+
+
+/// <summary>
+/// すり抜け足場から下へ降りる状態にし、一時的に着地判定を無効化します。
+/// </summary>
+void Player::DropThrough()
+{
+	m_y += 1.0f; // 足場の中に入れて、着地判定から外す
+	m_isOnPlatform = false;
+}
+
+
+
+
+
+/// <summary>
+/// 左右入力（左:-1, なし:0, 右:1）
+/// </summary>
+/// <returns>X軸の移動量</returns>
+int Player::GetMoveDirection() const
+{
+	int direction = 0;
+
+	if (IsHeld(PAD_INPUT_RIGHT)) { direction += 1; }
+	if (IsHeld(PAD_INPUT_LEFT)) { direction -= 1; }
+
+	return direction;
+}
+
+
+
+
+
+
+/// <summary>
 /// ボタンが押されているか
 /// </summary>
 /// <param name="button">押されたボタン</param>
@@ -331,24 +379,6 @@ bool Player::IsHeld(int button) const
 bool Player::IsPressed(int button) const
 {
 	return (m_keyTrigger & button) != 0;
-}
-
-
-
-
-
-/// <summary>
-/// 左右入力（左:-1, なし:0, 右:1）
-/// </summary>
-/// <returns>X軸の移動量</returns>
-int Player::GetMoveDirection() const
-{
-	int direction = 0;
-
-	if (IsHeld(PAD_INPUT_RIGHT)) { direction += 1; }
-	if (IsHeld(PAD_INPUT_LEFT))  { direction -= 1; }
-
-	return direction;
 }
 
 

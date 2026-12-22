@@ -10,6 +10,7 @@
 #include "Game/Common/Animator.h"
 #include "Game/UI/PlayerHpUI.h"
 #include "Game/UI/HpIconEffect.h"
+#include "Game/Stage/OneWayPlatform.h"
 #include <memory>
 
 // 前方宣言
@@ -31,6 +32,7 @@ private:
     std::unique_ptr<Player> m_player;
     std::unique_ptr<Boss>   m_boss; // ボスを基底クラスで保持
     //CollisionManager m_collisionManager{};
+    OneWayPlatform m_oneWay; // 足場クラスのインスタンス
 
 public:
     // コンストラクタ / デストラクタ
@@ -45,4 +47,9 @@ public:
     virtual void DebugDraw() override;
     
 private:
+
+    /// <summary>
+    /// Playerと足場の当たり判定
+    /// </summary>
+    void UpdateOneWayPlatform();
 };

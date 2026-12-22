@@ -38,6 +38,9 @@ PlayScene::~PlayScene() = default;
 /// </summary>
 void PlayScene::Initialize()
 {
+    // 足場の読み込み
+    const bool loaded = m_oneWay.Load("Resources/Stage/oneway.csv");
+    assert(loaded && "oneway.csv が読み込めません");
 
     // プレイヤーの初期化
     if (m_player)
@@ -115,6 +118,8 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 
     // Player更新
     m_player->Update(elapsedTime, keyCondition, keyTrigger);
+    // 足場とPlayerの当たり判定
+    UpdateOneWayPlatform();
 
     // プレイヤの最新位置をボスに渡す
     m_boss->SetTargetPosition(m_player->GetBodyCenter());
@@ -139,6 +144,9 @@ void PlayScene::Render()
 {
     const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage01);
 	DrawGraph(0, 0, graphicsHandle, TRUE);
+
+    // 足場を描画
+    m_oneWay.Render();
 
     m_boss->Render();
     m_player->Render();
@@ -175,4 +183,39 @@ void PlayScene::DebugDraw()
     // デバッグ時に表示したいことを、ここに書く
 #endif
 
+}
+
+
+
+
+
+/// <summary>
+  /// Playerと足場の当たり判定
+  /// </summary>
+void PlayScene::UpdateOneWayPlatform()
+{
+    const float x = m_player->GetX();
+    const float y = m_player->GetY();
+    const float half = PlayerConstants::HALF_WIDTH;
+
+    // 立っている = 前後の足元が同じ位置でも着地判定が通る
+    const bool isStanding = m_oneWay.FindLandingY(x, half, y, y).has_value();
+
+    // 下キーで下りる（この回は着地判定をしない）
+    if (isStanding && m_player->WantsToDrop())
+    {
+        m_player->DropThrough();
+        return;
+    }
+
+    // 上昇中はすり抜ける
+    if (m_player->GetVelocityY() < 0.0f) {
+        return;
+    }
+
+    const auto landingY = m_oneWay.FindLandingY(x, half, m_player->GetPrevY(), y);
+    if (landingY)
+    {
+        m_player->LandOn(*landingY);
+    }
 }

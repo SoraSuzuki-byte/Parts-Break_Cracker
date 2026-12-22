@@ -14,4 +14,6 @@ namespace GameConstants
 	// 地面の位置
 	constexpr float GROUND_Y = 720.0f;
 
+	// タイルのサイズ
+	static constexpr int TILE_SIZE = 40;
 }
