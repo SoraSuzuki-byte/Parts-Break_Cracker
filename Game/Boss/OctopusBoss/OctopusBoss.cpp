@@ -18,13 +18,69 @@
 #include "Patterns/AttackContext.h"
 #include "Game/Common/GameContext.h"
 
+// このファイルでのみ使える（複数読まれるヘッダーとは違うので、1つだけになるstaticを付けなくていい）
+namespace
+{
+	constexpr float TURN_DELAY = 2.0f;        // 振り向くまでの待ち時間
+	constexpr float TURN_DEAD_ZONE = 20.0f;   // この幅以内なら左右を判定しない
+	constexpr float INITIAL_FACE_X = 640;     // 初期位置X
+	constexpr float INITIAL_FACE_Y = -300.0f; // 初期位置Y 
+	constexpr float MOVE_SPEED = 220.0f;      // 攻撃時の移動速度
+	constexpr float RETREAT_SPEED = 40.0f;    // 攻撃していないときに 離れる速さ
+	constexpr float STOP_DISTANCE = 1.0f;     // この距離よりは近づかない
+
+	// ボス基準位置のX座標の可動範囲
+	constexpr float MIN_X = 400.0f;;
+	constexpr float MAX_X = 1200.0f;
+	// ボス基準位置のY座標の可動範囲
+	constexpr float MIN_Y = -300.0f;
+	constexpr float MAX_Y = 650.0f;
+	// 触手ごとにずらす波の動きの 秒数
+	constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;
+
+	// 通常触手の本数
+	constexpr int TENTACLE_COUNT = 4;
+	// 通常触手1つあたりの部位の数
+	constexpr int TENTACLE_SEGMENT_COUNT = 18;
+	// 叩きつけ触手1つあたりの部位の数
+	constexpr int SLAM_SEGMENT_COUNT = 35;
+	// 突き触手1つあたりの部位の数
+	constexpr int THRUST_SEGMENT_COUNT = 30;
+
+	// 最大HP
+	constexpr int MAX_HP = 1000;
+	// 1部位壊れるごとに減るHP量
+	constexpr int DAMAGE_PER_SEGMENT = 5;
+	// このHP以下になると、攻撃フェーズに追加アクションを行う（最大HPの3分の2）
+	constexpr int EXTRA_ACTION_HP = MAX_HP * 2 / 3;
+
+	// 攻撃の時間
+	constexpr float ATTACK_TIME   = 3.0f;        // 攻撃フェーズの長さ
+	constexpr float INTERVAL_TIME = 4.0f;        // インターバルの長さ
+	constexpr float INITIAL_ATTACK_TIMEINTERVAL = 1.0f;// 初めのインターバル
+
+	
+	constexpr float CHARGE_TIME = 6.0f;   // ビームのチャージの時間
+	constexpr float FIRE_TIME = 1.0f;     // ビームを撃っている時間	
+	constexpr float BEAM_LENGTH = 1600.0f;// ビームの長さ
+	constexpr float BEAM_WIDTH = 40.0f;	 // ビームの太さ
+	constexpr float CHARGE_EFFECT_SCALE = 0.5f;// チャージエフェクトの縮小率
+	constexpr float PHASE1_INTERVAL = 3.0f;    // // フェーズ１のインターバル時間            
+
+}
+
+
+
+
  /// <summary>
  /// コンストラクタ
  /// </summary>
 OctopusBoss::OctopusBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
-	, m_position{ INITIAL_FACE_X, INITIAL_FACE_Y }
+	, m_position        { INITIAL_FACE_X, 
+						  INITIAL_FACE_Y }
+	, m_attackPhaseTimer{ INITIAL_ATTACK_TIMEINTERVAL }
 {
 	//「叩きつけ攻撃を作って、フェーズ1の技リスト（m_phase1Patterns）の末尾に追加
 	m_phase1Patterns.push_back(std::make_unique<SlamPattern>());
@@ -49,7 +105,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	// 叩きつけ触手の生成・初期配置
 	m_slamTentacle = std::make_unique<Tentacle>(
 		m_gameContext,
-		SLAM_ROOT_POS,
+		Vector2D{ 0.0f, 720.0f },
 		SLAM_SEGMENT_COUNT,
 		tentacleImages
 	);
@@ -67,8 +123,10 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	m_thrustTentacle->SetActive(false);
 
 
-	// 通常触手の、縦の間隔
-	constexpr float ROOT_INTERVAL_Y = 20.0f;
+	// 通常触手の、横の間隔
+	constexpr float ROOT_INTERVAL_X = 40.0f;
+	// 顔の中心から根元までの、下方向の距離
+	constexpr float ROOT_OFFSET_Y = 40.0f;
 
 	// メモリ上を事前確保
 	m_tentacles.reserve(TENTACLE_COUNT);
@@ -83,8 +141,9 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 
 	for (int i = 0; i < TENTACLE_COUNT; ++i)
 	{
-		// 顔の中心Yを基準に並べる
-		const Vector2D local{ 0.0f, ROOT_INTERVAL_Y * ((TENTACLE_COUNT - 1) / 2.0f - i) };
+		// 顔の中心Xを基準に、左右へ均等に並べる
+		const float centeredIndex = i - (TENTACLE_COUNT - 1) / 2.0f;
+		const Vector2D local{ ROOT_INTERVAL_X * centeredIndex, ROOT_OFFSET_Y };
 
 		// 初期配置の付け根座標（基準位置 + 相対位置）で触手を生成
 		auto tentacle = std::make_unique<Tentacle>(
@@ -220,13 +279,13 @@ void OctopusBoss::Render() const
 
 	if (IsPhase2())
 	{
-		// 顔の描画
-		m_face->Render();
 		// 触手の描画
 		for (const auto& tentacle : m_tentacles)
 		{
 			tentacle->Render();
 		}
+		// 顔の描画
+		m_face->Render();
 
 
 		if (m_attackPhase == AttackPhase::Fire)
@@ -544,14 +603,24 @@ void OctopusBoss::StartRandomPattern(AttackContext& context)
 
 
 /// <summary>
+/// フェーズ２か？
+/// </summary>
+/// <returns>フェーズ２か？</returns>
+bool OctopusBoss::IsPhase2() const {
+	return GetHp() <= EXTRA_ACTION_HP;
+}
+
+
+
+
+
+/// <summary>
 /// 行動フェーズのタイマー更新と切り替え
 /// </summary>
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::UpdateAttackPhase(float elapsedTime)
 {
 	m_attackPhaseTimer -= elapsedTime;
-
-	// TODO: 追加アクションの更新（AttackContext 実装後）
 
 	// 時間が来るまでは何もしない
 	if (m_attackPhaseTimer > 0.0f) return;
@@ -580,8 +649,6 @@ void OctopusBoss::BeginAttack()
 
 	SetAllAttacking(true);
 	m_face->SetAttacking(true);   // 顔も攻撃状態（画像とダメージ判定が変わる）
-
-	// TODO: 追加アクションの開始（AttackContext 実装後）
 }
 
 
@@ -593,8 +660,6 @@ void OctopusBoss::BeginAttack()
 /// </summary>
 void OctopusBoss::EndAttack()
 {
-	// TODO: 追加アクションの終了（AttackContext 実装後）
-
 	SetAllAttacking(false);
 	m_face->SetAttacking(false);
 
@@ -643,17 +708,17 @@ void OctopusBoss::SetAllAttacking(bool isAttacking)
 /// </summary>
 void OctopusBoss::ApplyFacing()
 {
-	// 角度
-	const float angle = m_isFacingRight ? 0.0f : DX_PI_F; // 条件式 ? 真のときの値 : 偽のときの値
+	// 根元の角度は下向き
+	constexpr float ROOT_ANGLE_DOWN = DX_PI_F / 2.0f;
 
 	// 波の向き
-	const float sign = m_isFacingRight ? -1.0f : 1.0f;    // 条件式 ? 真のときの値 : 偽のときの値
+	const float waveSign = m_isFacingRight ? -1.0f : 1.0f;    // 条件式 ? 真のときの値 : 偽のときの値
 
 	// セット
 	for (auto& tentacle : m_tentacles)
 	{
-		tentacle->SetRootAngle(angle);
-		tentacle->SetWaveSign(sign);
+		tentacle->SetRootAngle(ROOT_ANGLE_DOWN);
+		tentacle->SetWaveSign(waveSign);
 	}
 	m_face->SetFacingRight(m_isFacingRight);
 }

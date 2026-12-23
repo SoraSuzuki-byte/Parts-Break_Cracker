@@ -10,13 +10,14 @@
 #include "AttackContext.h"
 #include "Game/Screen.h"
 
+// このファイルでのみ使える
 namespace
 {
 	constexpr float ROOT_LEFT_X = -100.0f;
 	constexpr float ROOT_RIGHT_X = 1380.0f;
 	constexpr float MIN_Y = 100.0f, MAX_Y = 700.0f; // 狙える高さの範囲
 
-	constexpr float WINDUP_TIME = 0.8f;  // 予備動作(秒)
+	constexpr float WINDUP_TIME = 1.8f;  // 予備動作(秒)
 	constexpr float THRUST_TIME = 0.15f; // 突きの速さ(秒)
 	constexpr float CHANCE_TIME = 2.0f;  // 後隙(秒)
 	constexpr float RETREAT_TIME = 0.5f;  // 縮む時間(秒)

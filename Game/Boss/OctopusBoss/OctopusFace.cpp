@@ -10,7 +10,6 @@
 #include "OctopusFace.h"
 #include "Game/Common/GameContext.h" 
 
-
 /// <summary>
 /// コンストラクタ
 /// </summary>
