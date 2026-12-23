@@ -11,6 +11,8 @@
 #pragma once
 #include "Game/Boss/Boss.h"
 #include "ITentacleObserver.h"
+
+#include "Game/Common/Animator.h"
 #include "Game/Screen.h"
 #include <vector>
 #include <memory>
@@ -76,10 +78,21 @@ private:
 	// 攻撃の時間
 	static constexpr float ATTACK_TIME = 3.0f;          // 攻撃フェーズ
 	static constexpr float INTERVAL_TIME = 4.0f;        // インターバル
-	static constexpr float INITIAL_ATTACK_TIMEINTERVAL = 1.0f;// 始めのインターバル
+	static constexpr float INITIAL_ATTACK_TIMEINTERVAL = 1.0f;// 初めのインターバル
 
 	// ビームのチャージの時間
-	static constexpr float CHARGE_TIME = 2.0f;
+	static constexpr float CHARGE_TIME = 6.0f;
+	// ビームを撃つ時間（秒）
+	static constexpr float FIRE_TIME = 1.0f;
+	// ビームの長さと太さ
+	static constexpr float BEAM_LENGTH = 1600.0f;
+	static constexpr float BEAM_WIDTH = 40.0f;
+	// ビームの向き（単位ベクトル。発射時に固定する）
+	Vector2D m_beamDirection{ -1.0f, 0.0f };
+	// チャージのエフェクト
+	Animator m_chargeEffectAnimator;
+	// チャージエフェクトの縮小率
+	static constexpr float CHARGE_EFFECT_SCALE = 0.5f;
 
 	// このHP以下になると、攻撃フェーズに追加アクションを行う（最大HPの3分の2）
 	static constexpr int EXTRA_ACTION_HP = MAX_HP * 2 / 3;
@@ -88,6 +101,7 @@ private:
 	{
 		Attack,   // 技の実行中
 		Charge,   // ビームのチャージ中
+		Fire,     // ビームの発射
 		Interval, // 待機中
 	};
 	// 現在の行動段階
@@ -161,7 +175,25 @@ public:
 private:
 
 	/// <summary>
-	/// ビームチャージ状態に入るときの初期化関数
+	/// チャージ演出をおでこの位置に描画する
+	/// </summary>
+	void RenderChargeEffect() const;
+
+	/// <summary>
+	/// 円がビームに当たっているか
+	/// </summary>
+	/// <param name="center">円の中心</param>
+	/// <param name="radius">円の半径</param>
+	/// <returns>当たっていれば true</returns>
+	bool IsCollidingWithBeam(const Vector2D& center, float radius) const;
+
+	/// <summary>
+	/// ビーム発射時の初期化関数
+	/// </summary>
+	void BeginFire();
+
+	/// <summary>
+	/// ビームチャージを始める時の初期化関数
 	/// </summary>
 	void BeginCharge();
 

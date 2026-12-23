@@ -16,6 +16,8 @@
 #include "Patterns/SlamPattern.h"
 #include "Patterns/ThrustPattern.h"
 #include "Patterns/AttackContext.h"
+#include "Game/Common/GameContext.h"
+
  /// <summary>
  /// コンストラクタ
  /// </summary>
@@ -104,7 +106,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 		m_tentacles.push_back(std::move(tentacle));
 	}
 
-	// 初期の向き（左向き）と揺れの符号を顔・触手に反映
+	// 顔と触手の向き（左向き）と、触手の揺れの符号を反映
 	ApplyFacing();
 
 
@@ -179,6 +181,10 @@ void OctopusBoss::Update(float elapsedTime)
 	{
 		// 行動段階を更新
 		UpdateAttackPhase(elapsedTime);
+		// チャージエフェクトのアニメーションを更新
+		if (m_attackPhase == AttackPhase::Charge) {
+			m_chargeEffectAnimator.Update(elapsedTime);
+		}
 		// 攻撃中のボス移動を更新
 		UpdateMovement(elapsedTime);
 		// プレイヤーが反対にいるかを確認し、時間が経てば向きを切り替える
@@ -221,8 +227,18 @@ void OctopusBoss::Render() const
 		{
 			tentacle->Render();
 		}
-	}
 
+
+		if (m_attackPhase == AttackPhase::Fire)
+		{
+			const Vector2D from = m_face->GetForeheadPosition();
+			const float toX = from.x + m_beamDirection.x * BEAM_LENGTH;
+			const float toY = from.y + m_beamDirection.y * BEAM_LENGTH;
+			DrawLineAA(from.x, from.y, toX, toY, GetColor(255, 255, 128), BEAM_WIDTH);
+		}
+
+		RenderChargeEffect();
+	}
 }
 
 
@@ -288,6 +304,13 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 		}
 	}
 
+	// ビームとの判定（当たったらダメージ。押し出しはしない）
+	if (IsCollidingWithBeam(center, radius))
+	{
+		isHit = true;
+		dealsDamage = true;
+	}
+
 	if (isHit) {
 		pushOut = maxPushOut;
 	}
@@ -348,12 +371,93 @@ void OctopusBoss::OnSegmentBroken()
 #pragma region 内部実装
 
 /// <summary>
+/// チャージ演出をおでこの位置に描画する
+/// </summary>
+void OctopusBoss::RenderChargeEffect() const
+{
+	// チャージ中だけ描画する
+	if (m_attackPhase != AttackPhase::Charge) return;
+
+	const int handle = m_chargeEffectAnimator.GetCurrentHandle();
+	if (handle == -1) return;
+
+	const Vector2D center = m_face->GetForeheadPosition();
+	DrawRotaGraph(
+		static_cast<int>(center.x),
+		static_cast<int>(center.y),
+		CHARGE_EFFECT_SCALE, 0.0, handle, TRUE);
+}
+
+/// <summary>
+	/// 円がビームに当たっているか
+/// </summary>
+/// <param name="center">円の中心</param>
+/// <param name="radius">円の半径</param>
+/// <returns>当たっていれば true</returns>
+bool OctopusBoss::IsCollidingWithBeam(const Vector2D& center, float radius) const
+{
+	// 発射中だけ判定する
+	if (m_attackPhase != AttackPhase::Fire) return false;
+
+	// ビームの線分（始点 → 終点）
+	const Vector2D from = m_face->GetForeheadPosition();
+	const float ex = m_beamDirection.x * BEAM_LENGTH;
+	const float ey = m_beamDirection.y * BEAM_LENGTH;
+
+	// 始点から円の中心までのベクトル
+	const float px = center.x - from.x;
+	const float py = center.y - from.y;
+
+	// 線分上で、円の中心に一番近い点の位置（0〜1）
+	const float lenSq = ex * ex + ey * ey;
+	const float t = std::clamp((px * ex + py * ey) / lenSq, 0.0f, 1.0f);
+
+	// その点と円の中心の距離
+	const float dx = px - ex * t;
+	const float dy = py - ey * t;
+	const float hit = radius + BEAM_WIDTH / 2.0f;
+
+	return (dx * dx + dy * dy) <= hit * hit;
+}
+
+/// <summary>
+/// ビーム発射時の初期化関数
+/// </summary>
+void OctopusBoss::BeginFire()
+{
+	m_attackPhase = AttackPhase::Fire;
+	m_attackPhaseTimer = FIRE_TIME;
+
+	// 発射した瞬間のプレイヤーの方向に、向きを固定する
+	const Vector2D from = m_face->GetForeheadPosition();
+	const float dx = GetTargetPosition().x - from.x;
+	const float dy = GetTargetPosition().y - from.y;
+	const float len = std::sqrt(dx * dx + dy * dy);
+
+	if (len > 0.0f)
+	{
+		m_beamDirection = Vector2D{ dx / len, dy / len };
+	}
+}
+
+/// <summary>
 /// ビームチャージ状態に入るときの初期化関数
 /// </summary>
 void OctopusBoss::BeginCharge()
 {
 	m_attackPhase = AttackPhase::Charge;
 	m_attackPhaseTimer = CHARGE_TIME;
+
+	// チャージエフェクトの、アニメーションフレームを取得
+	const std::vector<int>& frames =
+		m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::ChargeEffect);
+
+	if (!frames.empty())
+	{
+		// チャージ時間内に全コマを1回再生するよう1コマあたりの時間を算出
+		const float frameTime = CHARGE_TIME / static_cast<float>(frames.size());
+		m_chargeEffectAnimator.Play(&frames, frameTime, false);
+	}
 }
 
 /// <summary>
@@ -439,7 +543,6 @@ void OctopusBoss::StartRandomPattern(AttackContext& context)
 
 
 
-
 /// <summary>
 /// 行動フェーズのタイマー更新と切り替え
 /// </summary>
@@ -457,7 +560,8 @@ void OctopusBoss::UpdateAttackPhase(float elapsedTime)
 	switch (m_attackPhase)
 	{
 		case AttackPhase::Attack:   EndAttack();     break;
-		case AttackPhase::Charge:   BeginInterval(); break;
+		case AttackPhase::Charge:   BeginFire();     break;
+		case AttackPhase::Fire:     BeginInterval(); break;
 		case AttackPhase::Interval: BeginAttack();   break;
 	}
 }
@@ -621,8 +725,9 @@ void OctopusBoss::UpdateFacing(float elapsedTime)
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::UpdateMovement(float elapsedTime)
 {
-	// ビームチャージ中は止まる
-	if (m_attackPhase == AttackPhase::Charge) return;
+	// チャージ中と、発射中は止まる
+	if (m_attackPhase == AttackPhase::Charge
+		|| m_attackPhase == AttackPhase::Fire) return;
 
 	// 攻撃状態じゃなければ
 	if (!IsAttacking()) {
