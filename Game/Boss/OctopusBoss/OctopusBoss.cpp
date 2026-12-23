@@ -58,15 +58,27 @@ namespace
 	constexpr float ATTACK_TIME   = 3.0f;        // 攻撃フェーズの長さ
 	constexpr float INTERVAL_TIME = 4.0f;        // インターバルの長さ
 	constexpr float INITIAL_ATTACK_TIMEINTERVAL = 1.0f;// 初めのインターバル
-
 	
 	constexpr float CHARGE_TIME = 6.0f;   // ビームのチャージの時間
 	constexpr float FIRE_TIME = 1.0f;     // ビームを撃っている時間	
 	constexpr float BEAM_LENGTH = 1600.0f;// ビームの長さ
 	constexpr float BEAM_WIDTH = 40.0f;	 // ビームの太さ
 	constexpr float CHARGE_EFFECT_SCALE = 0.5f;// チャージエフェクトの縮小率
-	constexpr float PHASE1_INTERVAL = 3.0f;    // // フェーズ１のインターバル時間            
+	constexpr float PHASE1_INTERVAL = 3.0f;    // // フェーズ１のインターバル時間          
 
+	// チャージのキャンセルに関した定数
+	constexpr float CANCEL_EFFECT_TIME = 0.4f;   // 演出の長さ（秒）
+	constexpr float CANCEL_SHAKE_WIDTH = 10.0f;  // 震えの幅
+	constexpr float CANCEL_SHAKE_SPEED = 60.0f;  // 震えの速さ
+	constexpr float CANCEL_RING_RADIUS = 120.0f; // 輪の最大半径
+	constexpr int   CANCEL_SPARK_COUNT = 8;      // 火花の本数
+	constexpr int   CANCEL_DAMAGE      = 100;    // チャージ中断で受けるダメージ量
+
+	// ビームに関する定数
+	constexpr float BEAM_FRAME_TIME = 0.05f;   // 1コマの表示時間（秒）
+	constexpr float BEAM_FRAME_WIDTH = 256.0f; // 素材の1コマの幅
+	constexpr float BEAM_FRAME_HEIGHT = 128.0f;// 素材の1コマの高さ
+	constexpr float BEAM_CORE_HEIGHT = 50.0f;  // 素材内の光線の太さ（目安）
 }
 
 
@@ -186,6 +198,7 @@ OctopusBoss::~OctopusBoss() = default;// unique_ptr<Tentacle> を正しく破棄
 /// </summary>
 void OctopusBoss::Initialize()
 {
+	m_cancelEffectTimer = 0.0f;
 	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
 	m_attackPhase = AttackPhase::Interval;
 	m_attackPhaseTimer = INTERVAL_TIME;
@@ -235,19 +248,30 @@ void OctopusBoss::Update(float elapsedTime)
 		UpdatePhase1(elapsedTime);
 	}
 
+
 	// HPが3分の2以下なら(フェーズ2)
 	if (IsPhase2())
 	{
 		// 行動段階を更新
 		UpdateAttackPhase(elapsedTime);
+
 		// チャージエフェクトのアニメーションを更新
 		if (m_attackPhase == AttackPhase::Charge) {
 			m_chargeEffectAnimator.Update(elapsedTime);
 		}
+		// ビームのアニメーションを更新
+		if (m_attackPhase == AttackPhase::Fire) {
+			m_beamAnimator.Update(elapsedTime);
+		}
+
 		// 攻撃中のボス移動を更新
 		UpdateMovement(elapsedTime);
+
 		// プレイヤーが反対にいるかを確認し、時間が経てば向きを切り替える
 		UpdateFacing(elapsedTime);
+
+		// チャージキャンセルの演出のタイマーを進める（0未満にはならない）
+		m_cancelEffectTimer = std::max(0.0f, m_cancelEffectTimer - elapsedTime);
 
 		// ボス基準位置を、顔と全触手の付け根の基準位置に反映する
 		ApplyPosition();
@@ -288,15 +312,9 @@ void OctopusBoss::Render() const
 		m_face->Render();
 
 
-		if (m_attackPhase == AttackPhase::Fire)
-		{
-			const Vector2D from = m_face->GetForeheadPosition();
-			const float toX = from.x + m_beamDirection.x * BEAM_LENGTH;
-			const float toY = from.y + m_beamDirection.y * BEAM_LENGTH;
-			DrawLineAA(from.x, from.y, toX, toY, GetColor(255, 255, 128), BEAM_WIDTH);
-		}
-
 		RenderChargeEffect();
+		RenderChargeCancelEffect();
+		RenderBeam();	
 	}
 }
 
@@ -391,7 +409,8 @@ int OctopusBoss::TakeDamageByCircle(const Vector2D& center, float radius, int da
 	if (m_attackPhase == AttackPhase::Charge
 		&& m_face->IsHitForehead(center, radius))
 	{
-		BeginInterval();
+		ReduceHp(CANCEL_DAMAGE);
+		CancelCharge();
 	}
 
 
@@ -428,6 +447,75 @@ void OctopusBoss::OnSegmentBroken()
 
 
 #pragma region 内部実装
+/// <summary>
+/// ビームの描画
+/// </summary>
+void OctopusBoss::RenderBeam() const
+{
+	// 発射中だけ描画する
+	if (m_attackPhase != AttackPhase::Fire) return;
+
+	const int handle = m_beamAnimator.GetCurrentHandle();
+	if (handle == -1) return;
+
+	const Vector2D from = m_face->GetForeheadPosition();
+	const float angle = std::atan2(m_beamDirection.y, m_beamDirection.x);
+
+	// 長さは射程に合わせ、太さは当たり判定に合わせる
+	const float scaleX = BEAM_LENGTH / BEAM_FRAME_WIDTH;
+	const float scaleY = static_cast<float>(BEAM_WIDTH) / BEAM_CORE_HEIGHT;
+
+	// 画像の「左端の中央」を基準点にして、伸ばしながら回転する
+	DrawRotaGraph3F(
+		from.x, from.y,
+		0.0f, BEAM_FRAME_HEIGHT / 2.0f,
+		scaleX, scaleY,
+		angle, handle, TRUE);
+}
+
+/// <summary>
+/// チャージを中断して、ひるみ演出を始める
+/// </summary>
+void OctopusBoss::CancelCharge()
+{
+	m_cancelEffectTimer = CANCEL_EFFECT_TIME;
+	BeginInterval();
+}
+
+/// <summary>
+/// チャージのキャンセル演出の描画
+/// </summary>
+void OctopusBoss::RenderChargeCancelEffect() const
+{
+	if (m_cancelEffectTimer <= 0.0f) return;
+
+	const float remain = m_cancelEffectTimer / CANCEL_EFFECT_TIME; // 残り時間の割合 (1 → 0)
+	const float radius = CANCEL_RING_RADIUS * (1.0f - remain);     // 輪の半径を 0 から最大値へ広げる (0 → 最大)
+	const Vector2D center = m_face->GetForeheadPosition();
+	const unsigned int color = GetColor(255, 255, 200);
+
+	// だんだん薄くする
+	SetDrawBlendMode(DX_BLENDMODE_ADD, static_cast<int>(255 * remain));
+
+	// 衝撃の輪を描画
+	DrawCircleAA(center.x, center.y, radius, 32, color, FALSE, 6.0f);
+
+	// 放射状の火花を描画
+	for (int i = 0; i < CANCEL_SPARK_COUNT; ++i)
+	{
+		const float angle = DX_TWO_PI_F * i / CANCEL_SPARK_COUNT;
+		const float cosA = std::cos(angle);
+		const float sinA = std::sin(angle);
+
+		DrawLineAA(
+			center.x + cosA * radius, center.y + sinA * radius,
+			center.x + cosA * radius * 1.4f, center.y + sinA * radius * 1.4f,
+			color, 4.0f);
+	}
+
+	// ブレンドモードを元に戻す
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+}
 
 /// <summary>
 /// チャージ演出をおでこの位置に描画する
@@ -497,6 +585,12 @@ void OctopusBoss::BeginFire()
 	{
 		m_beamDirection = Vector2D{ dx / len, dy / len };
 	}
+
+	// ビームのアニメーション再生
+	m_beamAnimator.Play(
+		&m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::BeamEffect),
+		BEAM_FRAME_TIME,
+		true);
 }
 
 /// <summary>
@@ -733,7 +827,10 @@ void OctopusBoss::ApplyFacing()
 void OctopusBoss::ApplyPosition()
 {
 	// 顔の位置を、ボス全体の基準座標に合わせる
-	m_face->SetHomeCenter(m_position);
+	// ひるみ中は顔だけを左右に震わせる（時間とともに弱くなる）
+	const float ratio = m_cancelEffectTimer / CANCEL_EFFECT_TIME;
+	const float shakeX = std::sin(m_cancelEffectTimer * CANCEL_SHAKE_SPEED) * CANCEL_SHAKE_WIDTH * ratio;
+	m_face->SetHomeCenter(m_position + Vector2D{ shakeX, 0.0f });
 
 	// 各触手の付け根基準位置に、あらかじめ保持しておいた相対位置を加算して反映
 	for (size_t i = 0; i < m_tentacles.size(); ++i)

@@ -35,7 +35,7 @@ namespace PlayerConstants
 
 
 	// 動き
-	constexpr float MOVE_SPEED  = 280.0f;  ///< 移動速度（px/秒）
+	constexpr float MOVE_SPEED  = 380.0f;  ///< 移動速度（px/秒）
 	constexpr float JUMP_SPEED  = -900.0f; ///< ジャンプの初速（px/秒、上向きが負）
 	constexpr float GRAVITY     = 1800.0f; ///< 重力加速度（px/秒^2）
 

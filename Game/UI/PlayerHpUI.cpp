@@ -30,8 +30,18 @@ void PlayerHpUI::Update(int hp, float elapsedTime)
 	if (hp < m_prevHp)
 	{
 		const int index = (m_prevHp - 1) / 2;
-		const int centerX = PlayerConstants::HP_POS_X + 25; // アイコン画像が50の中心X座標
-		const int centerY = PlayerConstants::HP_POS_Y + (index * PlayerConstants::HP_ICON_DISTANCE) + 25;
+
+		// アイコン画像が50の中心X座標
+		const int centerX = static_cast<int>(
+			PlayerConstants::HP_POS_X + 25
+			); 
+
+		const int centerY = static_cast<int>(
+			PlayerConstants::HP_POS_Y
+			+ (index * PlayerConstants::HP_ICON_DISTANCE)
+			+ 25
+			);
+
 		m_effect.Start(m_resourceManager, centerX, centerY);
 	}
 
@@ -47,16 +57,28 @@ void PlayerHpUI::Render() const
 	// 奇数なら半分用のアイコン
 	if (m_currentHp % 2 == 1)
 	{
-		DrawGraph(PlayerConstants::HP_POS_X,
-			PlayerConstants::HP_POS_Y + (halfHp * PlayerConstants::HP_ICON_DISTANCE),
-			m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpHalf), TRUE);
+		DrawGraph(
+			static_cast<int>(PlayerConstants::HP_POS_X),
+			static_cast<int>(
+				PlayerConstants::HP_POS_Y
+				+ (halfHp * PlayerConstants::HP_ICON_DISTANCE)
+				),
+			m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpHalf),
+			TRUE
+		);
 	}
 
 	for (int i = 0; i < halfHp; i++)
 	{
-		DrawGraph(PlayerConstants::HP_POS_X,
-			PlayerConstants::HP_POS_Y + (i * PlayerConstants::HP_ICON_DISTANCE),
-			m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpMax), TRUE);
+		DrawGraph(
+			static_cast<int>(PlayerConstants::HP_POS_X),
+			static_cast<int>(
+				PlayerConstants::HP_POS_Y
+				+ (i * PlayerConstants::HP_ICON_DISTANCE)
+				),
+			m_resourceManager.GetGraphicsHandle(sora::GraphicsID::IconHpMax),
+			TRUE
+		);
 	}
 
 	m_effect.Render();

@@ -69,6 +69,7 @@ namespace sora
 		{ AnimationID::HpIconBreakEffect, SORA_TEXTURE_DIR L"hpIcon_break_effect.png", 4, 4, 1, 200, 200 },
 
 		{ AnimationID::ChargeEffect, SORA_TEXTURE_DIR L"charge_effect_sheet.png", 24, 6, 4, 355, 384 },
+		{ AnimationID::BeamEffect, SORA_TEXTURE_DIR L"beam_sheet.png", 8, 4, 2, 256, 128 },
 	};
 
 }

@@ -35,7 +35,7 @@ Tentacle::Tentacle(GameContext& gameContext, const Vector2D& root, int segmentCo
 		Vector2D pos = m_root;
 		pos.x += SEGMENT_LENGTH * i;
 		// 根元から先端に向けて、だんだん細くする
-		const float radius = BASE_RADIUS * (1.0f - 0.5f * static_cast<float>(i) / m_segmentCount);
+		const float radius = BASE_RADIUS * (1.0f - 0.45f * static_cast<float>(i) / m_segmentCount);
 
 		// その場で部位を作る（BossPartはコピーできないため、emplace_back）
 		m_parts.emplace_back(std::make_unique<BossPart>(pos, radius, PART_MAX_HP));

@@ -39,6 +39,10 @@ private:
 	Vector2D m_beamDirection{ -1.0f, 0.0f };
 	// チャージのエフェクト
 	Animator m_chargeEffectAnimator;
+	// チャージのキャンセルエフェクト演出の残り時間
+	float m_cancelEffectTimer{};
+	// ビームのエフェクト
+	Animator m_beamAnimator; 
 
 	// 攻撃フェーズ
 	enum class AttackPhase
@@ -104,6 +108,20 @@ public:
 
 #pragma region 内部実装
 private:
+	/// <summary>
+	/// ビームの描画
+	/// </summary>
+	void RenderBeam() const;
+
+	/// <summary>
+	/// チャージを中断して、ひるみ演出を始める
+	/// </summary>
+	void CancelCharge();
+
+	/// <summary>
+	/// チャージのキャンセル演出の描画
+	/// </summary>
+	void RenderChargeCancelEffect() const;
 
 	/// <summary>
 	/// チャージ演出をおでこの位置に描画する
