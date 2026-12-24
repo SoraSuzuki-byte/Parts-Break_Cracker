@@ -143,6 +143,12 @@ public:
 #pragma region 設定・取得
 
 	/// <summary>
+	/// 現在の伸び具合を取得する（0.0f〜1.0f）
+	/// </summary>
+	float GetLengthScale() const { return m_lengthScale; }
+
+
+	/// <summary>
 	/// 波の現在時刻を設定する（触手ごとの揺れタイミングをずらす用）
 	/// </summary>
 	/// <param name="time">波の開始時刻</param>

@@ -52,6 +52,13 @@ public:
 
 
 	/// <summary>
+	/// 今の動きをやめて、縮む段階へ移る
+	/// </summary>
+	void Cancel(AttackContext& context) override;
+
+
+private:
+	/// <summary>
 	/// ステップの切り替え
 	/// </summary>
 	/// <param name="next">切り替える次のステップ</param>

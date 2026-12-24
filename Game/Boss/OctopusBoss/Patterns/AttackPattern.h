@@ -19,4 +19,6 @@ public:
 	virtual void Update(AttackContext& context, float elapsedTime) = 0;
 	virtual bool IsFinished() const = 0;
 	virtual void End(AttackContext& context) = 0;
+	virtual void Cancel(AttackContext& context) = 0;
+
 };

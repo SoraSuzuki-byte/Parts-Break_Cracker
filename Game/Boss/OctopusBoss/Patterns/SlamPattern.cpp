@@ -172,6 +172,22 @@ void SlamPattern::End(AttackContext& context)
 
 
 /// <summary>
+/// 今の動きをやめて、縮む段階へ移る
+/// </summary>
+void SlamPattern::Cancel(AttackContext& context)
+{
+	// すでに縮んでいる・終わっているなら何もしない
+	if (m_step == Step::Retreat || m_step == Step::Done) return;
+
+	context.slamTentacle.SetAttacking(false);
+	ChangeStep(Step::Retreat);
+}
+
+
+
+
+
+/// <summary>
 /// ステップの切り替え
 /// </summary>
 /// <param name="next">切り替える次のステップ</param>

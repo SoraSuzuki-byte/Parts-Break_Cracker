@@ -32,6 +32,7 @@ void ThrustPattern::Begin(AttackContext& context)
 
 	m_step = Step::Windup;
 	m_stepTimer = 0.0f;
+	m_retreatStartScale = 1.0f;
 	m_rootY = std::clamp(context.playerPosition.y, MIN_Y, MAX_Y);
 
 	Tentacle& tentacle = context.thrustTentacle;
@@ -77,7 +78,7 @@ void ThrustPattern::Update(AttackContext& context, float elapsedTime)
 		case Step::Retreat:
 		{
 			const float t = std::min(m_stepTimer / RETREAT_TIME, 1.0f);
-			tentacle.SetLengthScale(1.0f - t);
+			tentacle.SetLengthScale(m_retreatStartScale * (1.0f - t));
 			if (t >= 1.0f) ChangeStep(Step::Done);
 			break;
 		}
@@ -99,6 +100,21 @@ void ThrustPattern::End(AttackContext& context)
 {
 	context.thrustTentacle.SetAttacking(false);
 	context.thrustTentacle.SetActive(false);
+}
+
+
+/// <summary>
+/// 今の動きをやめて、縮む段階へ移る
+/// </summary>
+void ThrustPattern::Cancel(AttackContext& context)
+{
+	// すでに縮んでいる・終わっているなら何もしない
+	if (m_step == Step::Retreat || m_step == Step::Done) return;
+
+	Tentacle& tentacle = context.thrustTentacle;
+	tentacle.SetAttacking(false);
+	m_retreatStartScale = tentacle.GetLengthScale(); // 今の長さから縮む
+	ChangeStep(Step::Retreat);
 }
 
 void ThrustPattern::ChangeStep(Step next)

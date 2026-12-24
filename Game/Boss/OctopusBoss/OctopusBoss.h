@@ -22,6 +22,15 @@ class AttackPattern;
 struct AttackContext;
 struct GameContext;
 
+// HP変動で変わる フェーズたち
+enum class BossPhase
+{
+	Phase1, // HP > 2/3
+	Phase2, // HP 2/3超〜1/3超
+	Phase3, // HP <= 1/3
+};
+
+
 class OctopusBoss : public Boss, public ITentacleObserver
 {
 private:
@@ -57,6 +66,7 @@ private:
 	// 現在の段階の残り時間（秒）
 	float m_attackPhaseTimer{};
 
+
 	// 顔のインスタンス
 	std::unique_ptr<OctopusFace> m_face;
 
@@ -70,8 +80,8 @@ private:
 	// ランダムのための
 	std::mt19937 m_random{ std::random_device{}() };
 
-	std::vector<std::unique_ptr<AttackPattern>> m_phase1Patterns; // フェーズ1で使う攻撃パターンの候補リスト（叩きつけ・突きなど）をまとめて保持
-	AttackPattern* m_currentPhase1Pattern{ nullptr };             // 現在の攻撃パターン
+	std::vector<std::unique_ptr<AttackPattern>> m_tentaclePatterns; // 攻撃パターンの候補リスト（叩きつけ・突きなど）をまとめて保持
+	AttackPattern* m_currentTentaclePattern{ nullptr };             // 現在の攻撃パターン
 	float m_phase1Wait{ 0.0f };                                   // 次の技までの待ち時間
 
 public:
@@ -108,6 +118,13 @@ public:
 
 #pragma region 内部実装
 private:
+	/// <summary>
+	/// フェーズ1の触手パターンを更新する
+	/// </summary>
+	/// <param name="context">パターンに渡すコンテキスト</param>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	void UpdateTentaclePattern(AttackContext& context, float elapsedTime);
+
 	/// <summary>
 	/// ビームの描画
 	/// </summary>
@@ -168,10 +185,11 @@ private:
 	void StartRandomPattern(AttackContext& context);
 
 	/// <summary>
-	/// フェーズ２か？
+	/// 今のフェーズを取得
 	/// </summary>
-	/// <returns>フェーズ２か</returns>
-	bool IsPhase2() const;
+	/// <returns>今のフェーズ</returns>
+	BossPhase GetPhase() const;
+
 
 	/// <summary>
 	/// 行動フェーズのタイマー更新と切り替え

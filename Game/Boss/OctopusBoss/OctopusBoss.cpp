@@ -41,7 +41,7 @@ namespace
 	// 通常触手の本数
 	constexpr int TENTACLE_COUNT = 4;
 	// 通常触手1つあたりの部位の数
-	constexpr int TENTACLE_SEGMENT_COUNT = 18;
+	constexpr int TENTACLE_SEGMENT_COUNT = 16;
 	// 叩きつけ触手1つあたりの部位の数
 	constexpr int SLAM_SEGMENT_COUNT = 35;
 	// 突き触手1つあたりの部位の数
@@ -94,10 +94,10 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 						  INITIAL_FACE_Y }
 	, m_attackPhaseTimer{ INITIAL_ATTACK_TIMEINTERVAL }
 {
-	//「叩きつけ攻撃を作って、フェーズ1の技リスト（m_phase1Patterns）の末尾に追加
-	m_phase1Patterns.push_back(std::make_unique<SlamPattern>());
+	//「叩きつけ攻撃を作って、フェーズ1の技リスト（m_tentaclePatterns）の末尾に追加
+	m_tentaclePatterns.push_back(std::make_unique<SlamPattern>());
 	// 突き攻撃...
-	m_phase1Patterns.push_back(std::make_unique<ThrustPattern>());
+	m_tentaclePatterns.push_back(std::make_unique<ThrustPattern>());
 
 	// 顔のインスタンスを作る
 	m_face = std::make_unique<OctopusFace>(m_gameContext, m_position);
@@ -138,7 +138,7 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	// 通常触手の、横の間隔
 	constexpr float ROOT_INTERVAL_X = 40.0f;
 	// 顔の中心から根元までの、下方向の距離
-	constexpr float ROOT_OFFSET_Y = 40.0f;
+	constexpr float ROOT_OFFSET_Y = 30.0f;
 
 	// メモリ上を事前確保
 	m_tentacles.reserve(TENTACLE_COUNT);
@@ -218,7 +218,7 @@ void OctopusBoss::Initialize()
 	}
 
 	// --- フェーズ1の状態を戻す ---
-	m_currentPhase1Pattern = nullptr;
+	m_currentTentaclePattern = nullptr;
 	m_phase1Wait = PHASE1_INTERVAL; // コンストラクタの初期値と同じにする
 
 	// 壊れた部位を戻す
@@ -242,15 +242,42 @@ void OctopusBoss::Initialize()
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::Update(float elapsedTime)
 {
-	// 第一フェーズ中
-	if (!IsPhase2())
+	AttackContext context{ *m_slamTentacle, *m_thrustTentacle, GetTargetPosition() };
+	const BossPhase phase = GetPhase();
+
+	switch (phase)
 	{
-		UpdatePhase1(elapsedTime);
+		case BossPhase::Phase1:
+			UpdatePhase1(elapsedTime);
+			break;
+
+		case BossPhase::Phase2:
+			// やりかけのフェーズ1技があればキャンセルして縮める
+			if (m_currentTentaclePattern != nullptr)
+			{
+				m_currentTentaclePattern->Cancel(context);
+				UpdateTentaclePattern(context, elapsedTime);
+			}
+			break;
+
+		case BossPhase::Phase3:
+			// フェーズ2の行動と並行して、フェーズ1の触手攻撃も再開
+			UpdateTentaclePattern(context, elapsedTime);
+			break;
 	}
 
+	// フェーズ1・フェーズ3の触手本体更新（フェーズ2でキャンセル中も縮むように更新する）
+	if ((phase == BossPhase::Phase1) ||
+		(phase == BossPhase::Phase3) ||
+		m_currentTentaclePattern != nullptr)
+	{
+		m_slamTentacle->Update(elapsedTime);
+		m_thrustTentacle->Update(elapsedTime);
+	}
 
-	// HPが3分の2以下なら(フェーズ2)
-	if (IsPhase2())
+	// フェーズ2・フェーズ3の本体（顔・ビーム・通常触手）更新
+	if ((phase == BossPhase::Phase2) ||
+		(phase == BossPhase::Phase3))
 	{
 		// 行動段階を更新
 		UpdateAttackPhase(elapsedTime);
@@ -294,14 +321,19 @@ void OctopusBoss::Update(float elapsedTime)
 /// </summary>
 void OctopusBoss::Render() const
 {
-	// 第一フェーズの触手を描画
-	if (!IsPhase2())
+	const BossPhase phase = GetPhase();
+
+	// 叩きつけ・突き触手（フェーズ1と3、またはフェーズ2のキャンセル縮み中）
+	if ((phase == BossPhase::Phase1) || 
+		(phase == BossPhase::Phase3) ||
+		m_currentTentaclePattern != nullptr)
 	{
 		m_slamTentacle->Render();
 		m_thrustTentacle->Render();
 	}
 
-	if (IsPhase2())
+	if ((phase == BossPhase::Phase2) ||
+		(phase == BossPhase::Phase3))
 	{
 		// 触手の描画
 		for (const auto& tentacle : m_tentacles)
@@ -369,7 +401,8 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 
 	// 顔との判定（フェーズ２だけ）
 	Vector2D facePush{ 0.0f, 0.0f };
-	if (IsPhase2() && 
+	const BossPhase phase = GetPhase();
+	if ((phase == BossPhase::Phase2 || phase == BossPhase::Phase3) &&
 		m_face->IsCollidingWithCircle(center, radius, facePush))
 	{
 		isHit = true;
@@ -447,6 +480,31 @@ void OctopusBoss::OnSegmentBroken()
 
 
 #pragma region 内部実装
+/// <summary>
+/// フェーズ1の触手パターンを更新する
+/// </summary>
+/// <param name="context">パターンに渡すコンテキスト</param>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
+void OctopusBoss::UpdateTentaclePattern(AttackContext& context, float elapsedTime)
+{
+	if (m_currentTentaclePattern == nullptr)
+	{
+		m_phase1Wait -= elapsedTime;
+		if (m_phase1Wait <= 0.0f) {
+			StartRandomPattern(context);
+		}
+		return;
+	}
+
+	m_currentTentaclePattern->Update(context, elapsedTime);
+	if (m_currentTentaclePattern->IsFinished())
+	{
+		m_currentTentaclePattern->End(context);
+		m_currentTentaclePattern = nullptr;
+		m_phase1Wait = PHASE1_INTERVAL;
+	}
+}
+
 /// <summary>
 /// ビームの描画
 /// </summary>
@@ -628,20 +686,29 @@ void OctopusBoss::BeginInterval()
 std::vector<Tentacle*> OctopusBoss::GetBodyTentacles() const
 {
 	std::vector<Tentacle*> result;
+	const BossPhase phase = GetPhase();
 
-	if (IsPhase2())
+	if (phase == BossPhase::Phase1)
 	{
-		for (const auto& tentacle : m_tentacles)
-		{
-			result.push_back(tentacle.get());
-		}
+		result.push_back(m_slamTentacle.get());
+		result.push_back(m_thrustTentacle.get());
+		return result;
 	}
-	else
+
+	// Phase2 / Phase3 は通常触手が対象
+	for (const auto& tentacle : m_tentacles)
+	{
+		result.push_back(tentacle.get());
+	}
+
+	// Phase3 は叩きつけ・突き触手も追加
+	if (phase == BossPhase::Phase3)
 	{
 		result.push_back(m_slamTentacle.get());
 		result.push_back(m_thrustTentacle.get());
 	}
-	return result;
+
+		return result;
 }
 
 /// <summary>
@@ -651,24 +718,7 @@ std::vector<Tentacle*> OctopusBoss::GetBodyTentacles() const
 void OctopusBoss::UpdatePhase1(float elapsedTime)
 {
 	AttackContext context{ *m_slamTentacle, *m_thrustTentacle, GetTargetPosition() };
-
-	if (m_currentPhase1Pattern == nullptr)
-	{
-		m_phase1Wait -= elapsedTime;
-		if (m_phase1Wait <= 0.0f) StartRandomPattern(context);
-	}
-	else
-	{
-		m_currentPhase1Pattern->Update(context, elapsedTime);
-		if (m_currentPhase1Pattern->IsFinished())
-		{
-			m_currentPhase1Pattern->End(context);
-			m_currentPhase1Pattern = nullptr;
-			m_phase1Wait = PHASE1_INTERVAL;
-		}
-	}
-	m_slamTentacle->Update(elapsedTime);
-	m_thrustTentacle->Update(elapsedTime);
+	UpdateTentaclePattern(context, elapsedTime);
 }
 
 
@@ -681,30 +731,28 @@ void OctopusBoss::UpdatePhase1(float elapsedTime)
 void OctopusBoss::StartRandomPattern(AttackContext& context)
 {
 	// 候補がなければ何もしない
-	if (m_phase1Patterns.empty()) return;
+	if (m_tentaclePatterns.empty()) return;
 
 	// 0 〜 (候補数 - 1) の番号をランダムに選ぶ
-	std::uniform_int_distribution<size_t> dist{ 0, m_phase1Patterns.size() - 1 };
+	std::uniform_int_distribution<size_t> dist{ 0, m_tentaclePatterns.size() - 1 };
 	const size_t index = dist(m_random);
 
 	// 選んだ技を「実行中」にして、開始する
-	m_currentPhase1Pattern = m_phase1Patterns[index].get();
-	m_currentPhase1Pattern->Begin(context);
+	m_currentTentaclePattern = m_tentaclePatterns[index].get();
+	m_currentTentaclePattern->Begin(context);
 }
-
-
-
-
 
 /// <summary>
-/// フェーズ２か？
+/// 今のフェーズを取得
 /// </summary>
-/// <returns>フェーズ２か？</returns>
-bool OctopusBoss::IsPhase2() const {
-	return GetHp() <= EXTRA_ACTION_HP;
+/// <returns>今のフェーズ</returns>
+BossPhase OctopusBoss::GetPhase() const
+{
+	const int hp = GetHp();
+	if (hp <= MAX_HP / 3)      return BossPhase::Phase3;
+	if (hp <= EXTRA_ACTION_HP) return BossPhase::Phase2;
+	return BossPhase::Phase1;
 }
-
-
 
 
 
@@ -950,3 +998,5 @@ void OctopusBoss::MoveAwayFromPlayer(float elapsedTime)
 
 
 #pragma endregion
+//HPが３分の１以下になると、フェーズ1の触手攻撃をするようにしたい
+//（HPを減らせる部位がなくなってくるので）
