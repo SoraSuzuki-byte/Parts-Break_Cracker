@@ -37,12 +37,15 @@ private:
 	// 参照
 	GameContext& m_gameContext;
 
+	// 向きを変える時の、フェードの残り時間
+	float m_turnFadeTimer = 0.0f; 
+	bool  m_isFacingRight{ false }; // 今向いている向き
+	float m_turnTimer{};            // 逆側にプレイヤーがいる時間
+
 	// ボス全体の基準位置（顔の中心）
 	Vector2D m_position;
 	// 各触手の付け根の相対位置（m_tentacles と同じ順）
 	std::vector<Vector2D> m_rootLocal;
-	bool  m_isFacingRight{ false }; // 今向いている向き
-	float m_turnTimer{};            // 逆側にプレイヤーがいる時間
 
 	// ビームの向き（単位ベクトル。発射時に固定する）
 	Vector2D m_beamDirection{ -1.0f, 0.0f };
@@ -118,6 +121,18 @@ public:
 
 #pragma region 内部実装
 private:
+	/// <summary>
+	/// 向きを変える時の、フェードを更新
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	void UpdateTurnFade(float elapsedTime);
+
+	/// <summary>
+	/// 透明度を取得（向きを変える時、フェードするため）
+	/// </summary>
+	/// <returns>現在の体の透明度</returns>
+	int GetBodyAlpha() const;
+
 	/// <summary>
 	/// フェーズ1の触手パターンを更新する
 	/// </summary>

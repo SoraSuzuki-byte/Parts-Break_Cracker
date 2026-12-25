@@ -21,7 +21,8 @@
 // このファイルでのみ使える（複数読まれるヘッダーとは違うので、1つだけになるstaticを付けなくていい）
 namespace
 {
-	constexpr float TURN_DELAY = 2.0f;        // 振り向くまでの待ち時間
+	constexpr float TURN_FADE_TIME = 0.24f;    // フェード全体の時間（向きを変える時の）
+	constexpr float TURN_DELAY = 0.4f;        // 振り向くまでの待ち時間
 	constexpr float TURN_DEAD_ZONE = 20.0f;   // この幅以内なら左右を判定しない
 	constexpr float INITIAL_FACE_X = 640;     // 初期位置X
 	constexpr float INITIAL_FACE_Y = -420.0f; // 初期位置Y 
@@ -208,6 +209,7 @@ void OctopusBoss::Initialize()
 	m_attackPhaseTimer = INTERVAL_TIME;
 	m_isFacingRight = false;
 	m_turnTimer = 0.0f;
+	m_turnFadeTimer = 0.0f;
 	m_face->SetAttacking(false);
 	ApplyFacing();
 	ApplyPosition();
@@ -339,6 +341,9 @@ void OctopusBoss::Render() const
 	if ((phase == BossPhase::Phase2) ||
 		(phase == BossPhase::Phase3))
 	{
+		// 透明度を設定
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, GetBodyAlpha());
+
 		// 触手の描画
 		for (const auto& tentacle : m_tentacles)
 		{
@@ -346,6 +351,9 @@ void OctopusBoss::Render() const
 		}
 		// 顔の描画
 		m_face->Render();
+
+		
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0); // 透明度をもとに戻す
 
 
 		RenderChargeEffect();
@@ -484,6 +492,40 @@ void OctopusBoss::OnSegmentBroken()
 
 
 #pragma region 内部実装
+/// <summary>
+/// フェードを進め、完全に消えた時点で向きを反転する
+/// </summary>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
+void OctopusBoss::UpdateTurnFade(float elapsedTime)
+{
+	constexpr float HALF_TIME = TURN_FADE_TIME / 2.0f;
+
+	const float previousTimer = m_turnFadeTimer;
+	m_turnFadeTimer = std::max(0.0f, m_turnFadeTimer - elapsedTime);
+
+	// 折り返し地点を通過したフレームで、一度だけ反転する
+	if (previousTimer > HALF_TIME && m_turnFadeTimer <= HALF_TIME)
+	{
+		m_isFacingRight = !m_isFacingRight;
+		ApplyFacing();
+	}
+}
+
+/// <summary>
+/// 本体の不透明度を返す
+/// </summary>
+/// <returns>0（透明）〜 255（不透明）</returns>
+int OctopusBoss::GetBodyAlpha() const
+{
+	if (m_turnFadeTimer <= 0.0f) return 255;
+
+	constexpr float HALF_TIME = TURN_FADE_TIME / 2.0f;
+
+	// 1 → 0 → 1 と変化する
+	const float ratio = std::abs(m_turnFadeTimer - HALF_TIME) / HALF_TIME;
+	return static_cast<int>(255 * ratio);
+}
+
 /// <summary>
 /// フェーズ1の触手パターンを更新する
 /// </summary>
@@ -901,8 +943,14 @@ void OctopusBoss::ApplyPosition()
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::UpdateFacing(float elapsedTime)
 {
-	const float dx = GetTargetPosition().x - m_position.x;
+	// フェード中は、フェードを進めるだけにする
+	if (m_turnFadeTimer > 0.0f)
+	{
+		UpdateTurnFade(elapsedTime);
+		return;
+	}
 
+	const float dx = GetTargetPosition().x - m_position.x;
 	// 真上・真下付近では判定しない
 	if (std::abs(dx) < TURN_DEAD_ZONE)
 	{
@@ -923,9 +971,8 @@ void OctopusBoss::UpdateFacing(float elapsedTime)
 	m_turnTimer += elapsedTime;
 	if (m_turnTimer >= TURN_DELAY)
 	{
-		m_isFacingRight = playerIsRight;
 		m_turnTimer = 0.0f;
-		ApplyFacing();
+		m_turnFadeTimer = TURN_FADE_TIME;
 	}
 }
 

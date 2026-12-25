@@ -65,7 +65,7 @@ namespace sora
 		{ AnimationID::SlimeFall, SORA_TEXTURE_DIR L"SlimeFall.png", 1, 1, 1, 128, 62 },
 
 		{ AnimationID::SlimeAttackEffect, SORA_TEXTURE_DIR L"SlimeAttackEffect.png", 5, 5, 1, 96, 80 },
-		{ AnimationID::TentacleBroken, SORA_TEXTURE_DIR L"TentacleBroken.png", 6, 6, 1, 160, 160 },
+		{ AnimationID::TentacleBroken, SORA_TEXTURE_DIR L"TentacleBroken.png", 16, 4, 4, 128, 128 },
 		{ AnimationID::HpIconBreakEffect, SORA_TEXTURE_DIR L"hpIcon_break_effect.png", 4, 4, 1, 200, 200 },
 
 		{ AnimationID::ChargeEffect, SORA_TEXTURE_DIR L"charge_effect_sheet.png", 24, 6, 4, 355, 384 },
