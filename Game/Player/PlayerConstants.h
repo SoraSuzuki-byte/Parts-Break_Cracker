@@ -24,7 +24,13 @@ namespace PlayerConstants
 	constexpr int   MAX_HP = 10;
 	constexpr float INVINCIBLE_TIME = 2.0f;   ///< ダメージ後の無敵時間（秒）
 
-	constexpr float BLINK_INTERVAL = 0.1f;   ///< 無敵時間の点滅の間隔
+	constexpr float BLINK_INTERVAL = 0.1f;       ///< 無敵時間の点滅の間隔
+	constexpr float DAMAGE_EFFECT_TIME = 1.25f;  ///< 被弾演出の長さ（秒）
+	constexpr float DAMAGE_SHAKE_INTERVAL = 0.03f;///< 揺れが切り替わる間隔（秒）
+	constexpr int   DAMAGE_SHAKE_WIDTH = 3;      ///< 揺れ幅（px）
+	constexpr int   DAMAGE_COLOR_SHIFT = 6;      ///< 色ズレ幅（px）
+	constexpr int   DAMAGE_GHOST_ALPHA = 160;    ///< 色ズレの濃さ（0～255）
+	constexpr int   BLINK_ALPHA = 160;           ///< 点滅中の濃さ（0～255）
 
 	// 見た目
 	constexpr float SPRITE_HEIGHT = 34.0f;      ///< 画像1フレームの高さ

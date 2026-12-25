@@ -136,30 +136,8 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 /// </summary>
 void Player::Render() const
 {
-	// 無敵中の点滅
-	bool visible = true;
-	if (m_invincibleTimer > 0)
-	{
-		const int AttackPhase = static_cast<int>(m_invincibleTimer / PlayerConstants::BLINK_INTERVAL);
-		visible = (AttackPhase % 2 == 0);
-	}
-	// Playerの描画
-	const int handle = m_animator.GetCurrentHandle();
-	if (handle != (-1))
-	{
-		if (!visible) {
-			const int ALPHA = 100;
-			SetDrawBlendMode(DX_BLENDMODE_ALPHA, ALPHA);   // 薄く表示
-		}
-
-		DrawRotaGraph(static_cast<int>(m_x),
-			static_cast<int>(m_y - PlayerConstants::SPRITE_HEIGHT / 2),
-			1.0, 0.0, handle, TRUE);
-
-		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);      // 必ず元に戻す
-	}
-
-
+	// 本体の描画（被弾演出・点滅もこの中）
+	RenderBody();
 
 	// 状態固有の描画（攻撃のエフェクトなど）
 	m_state->RenderEffect(*this);
@@ -546,6 +524,65 @@ void Player::ApplyGravity(float elapsedTime)
 }
 
 
+
+/// <summary>
+/// 本体の描画（被弾演出・無敵中の点滅を含む）
+/// </summary>
+void Player::RenderBody() const
+{
+	const int handle = m_animator.GetCurrentHandle();
+	if (handle == -1) return;
+
+	const int x = static_cast<int>(m_x);
+	const int y = static_cast<int>(m_y - PlayerConstants::SPRITE_HEIGHT / 2);
+
+	const bool isInvincible = m_invincibleTimer > 0.0f;
+	// 被弾してからの経過時間
+	const float damagedTime = PlayerConstants::INVINCIBLE_TIME - m_invincibleTimer;
+
+	// 被弾直後は専用の演出
+	if (isInvincible && damagedTime < PlayerConstants::DAMAGE_EFFECT_TIME)
+	{
+		RenderDamagedBody(x, y, handle, damagedTime);
+		return;
+	}
+
+	// その後の無敵時間は点滅
+	const int blinkPhase = static_cast<int>(m_invincibleTimer / PlayerConstants::BLINK_INTERVAL);
+	if (isInvincible && blinkPhase % 2 != 0)
+	{
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, PlayerConstants::BLINK_ALPHA);
+	}
+
+	DrawRotaGraph(x, y, 1.0, 0.0, handle, TRUE);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+}
+
+
+/// <summary>
+/// 被弾直後の描画（色ズレ・赤色化・揺れ）
+/// </summary>
+void Player::RenderDamagedBody(int x, int y, int handle, float damagedTime) const
+{
+	// 一定間隔で左右に揺らす
+	const int shakePhase = static_cast<int>(damagedTime / PlayerConstants::DAMAGE_SHAKE_INTERVAL);
+	const int shakenX = x + ((shakePhase % 2 == 0) ? PlayerConstants::DAMAGE_SHAKE_WIDTH
+		: -PlayerConstants::DAMAGE_SHAKE_WIDTH);
+
+	// 色ズレ：左に赤、右に水色の残像を置く
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, PlayerConstants::DAMAGE_GHOST_ALPHA);
+	SetDrawBright(255, 0, 0);
+	DrawRotaGraph(shakenX - PlayerConstants::DAMAGE_COLOR_SHIFT, y, 1.0, 0.0, handle, TRUE);
+	SetDrawBright(0, 255, 255);
+	DrawRotaGraph(shakenX + PlayerConstants::DAMAGE_COLOR_SHIFT, y, 1.0, 0.0, handle, TRUE);
+
+	// 本体は赤みがかった色で上に重ねる
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	SetDrawBright(255, 80, 80);
+	DrawRotaGraph(shakenX, y, 1.0, 0.0, handle, TRUE);
+
+	SetDrawBright(255, 255, 255);  // 必ず元に戻す
+}
 
 
 

@@ -246,5 +246,15 @@ private:
 	// 重力の処理
 	void ApplyGravity(float elapsedTime);
 
+	/// <summary>
+	/// 本体の描画（被弾演出・無敵中の点滅を含む）
+	/// </summary>
+	void RenderBody() const;
+
+	/// <summary>
+	/// 被弾直後の描画（色ズレ・赤色化・揺れ）
+	/// </summary>
+	void RenderDamagedBody(int x, int y, int handle, float damagedTime) const;
+
 
 };
