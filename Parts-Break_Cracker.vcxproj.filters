@@ -198,6 +198,9 @@
     <ClCompile Include="Game\Stage\OneWayPlatform.cpp">
       <Filter>Game\Stage</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\HpBar.cpp">
+      <Filter>Game\Boss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -345,6 +348,9 @@
     </ClInclude>
     <ClInclude Include="Game\Stage\OneWayPlatform.h">
       <Filter>Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\HpBar.h">
+      <Filter>Game\Boss</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -124,6 +124,8 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
     // プレイヤの最新位置をボスに渡す
     m_boss->SetTargetPosition(m_player->GetBodyCenter());
 
+    // m_bossのHpを更新
+    m_boss->UpdateHpBar(elapsedTime);
     // Boss更新
     m_boss->Update(elapsedTime);
 
@@ -150,9 +152,9 @@ void PlayScene::Render()
     const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatform);
     m_oneWay.Render(op_Gh);
 
+    m_boss->RenderHpBar(m_gameContext.m_resourceManager);
     m_boss->Render();
     m_player->Render();
-    m_boss->RenderHpBar();
 
 
     // HPアイコンを描画

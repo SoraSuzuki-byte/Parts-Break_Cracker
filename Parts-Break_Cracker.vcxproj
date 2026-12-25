@@ -143,6 +143,7 @@
     <!-- プリコンパイル済みヘッダー -->
     <ClCompile Include="Game\Boss\Boss.cpp" />
     <ClCompile Include="Game\Boss\BossPart.cpp" />
+    <ClCompile Include="Game\Boss\HpBar.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusBoss.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\OctopusFace.cpp" />
     <ClCompile Include="Game\Boss\OctopusBoss\Patterns\SlamPattern.cpp" />
@@ -177,6 +178,7 @@
     <ClInclude Include="Game\Boss\BossConstants.h" />
     <ClInclude Include="Game\Boss\BossImageID.h" />
     <ClInclude Include="Game\Boss\BossPart.h" />
+    <ClInclude Include="Game\Boss\HpBar.h" />
     <ClInclude Include="Game\Boss\IBossPartObserver.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\ITentacleObserver.h" />
     <ClInclude Include="Game\Boss\OctopusBoss\OctopusBoss.h" />

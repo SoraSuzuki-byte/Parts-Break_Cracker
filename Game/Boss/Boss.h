@@ -10,6 +10,8 @@
 
 #pragma once
 #include "Library/GameMath.h"
+#include "HpBar.h"
+class ResourceManager;
 
 class Boss
 {
@@ -52,8 +54,12 @@ public:
 
 	// BossのHpが0以下なのか
 	bool IsDefeated() const { return m_hp <= 0; }
+	// Hpバーの更新
+	void UpdateHpBar(float elapsedTime) { m_hpBar.Update(elapsedTime); }
 	// Hpバーの描画
-	void RenderHpBar() const;
+	void RenderHpBar(const ResourceManager& resources) const;
+	// Hpのリセット
+	void ResetHp();
 #pragma endregion
 
 protected:
@@ -65,5 +71,6 @@ protected:
 private:
 	int m_maxHp;
 	int m_hp;
+	HpBar m_hpBar;
 	Vector2D m_targetPos{};
 };

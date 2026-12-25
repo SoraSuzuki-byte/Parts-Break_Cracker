@@ -203,6 +203,7 @@ OctopusBoss::~OctopusBoss() = default;// unique_ptr<Tentacle> を正しく破棄
 /// </summary>
 void OctopusBoss::Initialize()
 {
+	ResetHp();
 	m_cancelEffectTimer = 0.0f;
 	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
 	m_attackPhase = AttackPhase::Interval;
@@ -248,6 +249,7 @@ void OctopusBoss::Initialize()
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void OctopusBoss::Update(float elapsedTime)
 {
+
 	AttackContext context{ *m_slamTentacle, *m_thrustTentacle, GetTargetPosition() };
 	const BossPhase phase = GetPhase();
 

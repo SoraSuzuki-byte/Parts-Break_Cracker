@@ -12,43 +12,47 @@ namespace sora
 {
     enum class GraphicsID : uint16_t
     {
+        // 背景
         BgTitle,
         BgWin,
         BgLose,
         BgStage01,
-
+        // スライムのHP
+        IconHpMax,
+        IconHpHalf,
+        // BossのHP
+        BossHpBack,
+        BossHpDamage,
+        BossHpFill,
+        BossHpFrame,
+        // タコボス
         TentacleNormal,
         TentacleDamaged,
         TentacleAttack,
         OctopusFace,
         OctopusFaceAttack,
-
-        IconHpMax,
-        IconHpHalf,
-
+        // 足場よ
         OnewayPlatform,
-        // 追加するときは この場所と
-        // ResourceTable.hの　GraphicsEntryに一行。 
     };
     
 
     // アニメーション(分割画像)ID
-        enum class AnimationID : uint16_t
+    enum class AnimationID : uint16_t
     {
+        // スライムの
         SlimeIdle,
         SlimeAttack,
         SlimeRun,
         SlimeJump,
 		SlimeFall,
-
         SlimeAttackEffect,
-        TentacleBroken,
         HpIconBreakEffect,
-
+        // BossのHP
+        BossHpHit,
+        // タコボス
+        TentacleBroken,
         ChargeEffect,
         BeamEffect,
-        // 追加するときは この場所と
-        // ResourceTable.hの ANIMATION_TABLE に一行。
     };
 
 
