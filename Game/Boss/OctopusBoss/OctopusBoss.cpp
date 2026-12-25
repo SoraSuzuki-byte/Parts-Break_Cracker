@@ -24,17 +24,21 @@ namespace
 	constexpr float TURN_DELAY = 2.0f;        // 振り向くまでの待ち時間
 	constexpr float TURN_DEAD_ZONE = 20.0f;   // この幅以内なら左右を判定しない
 	constexpr float INITIAL_FACE_X = 640;     // 初期位置X
-	constexpr float INITIAL_FACE_Y = -300.0f; // 初期位置Y 
+	constexpr float INITIAL_FACE_Y = -420.0f; // 初期位置Y 
 	constexpr float MOVE_SPEED = 220.0f;      // 攻撃時の移動速度
 	constexpr float RETREAT_SPEED = 40.0f;    // 攻撃していないときに 離れる速さ
 	constexpr float STOP_DISTANCE = 1.0f;     // この距離よりは近づかない
 
+
 	// ボス基準位置のX座標の可動範囲
 	constexpr float MIN_X = 400.0f;;
-	constexpr float MAX_X = 1200.0f;
+	constexpr float MAX_X = 880.0f;
 	// ボス基準位置のY座標の可動範囲
-	constexpr float MIN_Y = -300.0f;
 	constexpr float MAX_Y = 650.0f;
+	// 戦闘中、これより上には行かない
+	constexpr float BATTLE_MIN_Y = 150.0f;
+
+
 	// 触手ごとにずらす波の動きの 秒数
 	constexpr float WAVE_TIME_OFFSET_STEP = 1.3f;
 
@@ -959,13 +963,17 @@ void OctopusBoss::UpdateMovement(float elapsedTime)
 	// 今のフレームの最大移動量と、停止距離手前までの残り距離のうち 小さい方を採用する	
 	const float step = std::min((MOVE_SPEED * elapsedTime), (dist - STOP_DISTANCE));
 
+	// 移動する前に、今回の上限を決める
+	// 登場中：今の位置より上に戻らない／到着後：戦闘ラインより上に行かない
+	const float minY = std::min(m_position.y, BATTLE_MIN_Y);
+
 	// ターゲット方向へ移動する
 	m_position.x += (dx / dist) * step;
 	m_position.y += (dy / dist) * step;
 
 	// ボス基準位置を、想定範囲外に出ないように制限する
 	m_position.x = std::clamp(m_position.x, MIN_X, MAX_X);
-	m_position.y = std::clamp(m_position.y, MIN_Y, MAX_Y);
+	m_position.y = std::clamp(m_position.y, minY, MAX_Y);
 }
 
 
@@ -996,7 +1004,4 @@ void OctopusBoss::MoveAwayFromPlayer(float elapsedTime)
 
 
 
-
 #pragma endregion
-//HPが３分の１以下になると、フェーズ1の触手攻撃をするようにしたい
-//（HPを減らせる部位がなくなってくるので）
