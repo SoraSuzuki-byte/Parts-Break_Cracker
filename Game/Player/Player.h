@@ -21,6 +21,8 @@
 #include "Game/Player/States/JumpState.h"
 #include "Game/Player/States/AttackState.h"
 #include "Game/Player/States/FallState.h"
+#include "Game/Player/States/ChargeState.h"
+#include "Game/Player/BeamBall.h"
 
 #include "Game/Common/Animator.h"
 struct GameContext;
@@ -67,8 +69,10 @@ private:
 	JumpState   m_jump;	    ///< ジャンプ状態の実態
 	AttackState m_attack;   ///< 攻撃状態の実態
 	FallState   m_fall;     ///< 落下状態の実体
+	ChargeState m_charge;   ///< チャージ状態の実体
 	PlayerState* m_state{nullptr}; ///< 現在の状態
 
+	BeamBall    m_beamBall; ///< 発射するビームボール
 
 	// アニメーションの管理クラス
 	Animator m_animator;       ///< 本体
@@ -146,6 +150,15 @@ public:
 
 #pragma region 取得/設定
 public:
+	// チャージの位置をゲット
+	Vector2D GetChargePosition() const; 
+
+	// 発射（ビームボールを）
+	void FireBeamBall();
+
+	// 当たり判定用（ビームボールを取得）
+	const BeamBall& GetBeamBall() const { return m_beamBall; } 
+
 	// 前フレームの足元のY座標をゲット
 	float GetPrevY() const { return m_prevY; }
 
@@ -203,6 +216,7 @@ public:
 	PlayerState* GetJumpState()   { return &m_jump; }
 	PlayerState* GetAttackState() { return &m_attack; }
 	PlayerState* GetFallState()   { return &m_fall; }
+	PlayerState* GetChargeState() { return &m_charge; }
 
 
 	// 位置の取得とセット

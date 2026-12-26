@@ -9,6 +9,7 @@
 #include "pch.h"
 #include "OctopusFace.h"
 #include "Game/Common/GameContext.h" 
+#include "Library/MyLib/MyLibCircleCollision.h"
 
 /// <summary>
 /// コンストラクタ
@@ -143,10 +144,19 @@ Vector2D OctopusFace::GetForeheadPosition() const
 /// </summary>
 bool OctopusFace::IsHitForehead(const Vector2D& center, float radius) const
 {
-	const Vector2D d = (center - GetForeheadPosition());
-	const float r    = (radius + FOREHEAD_RADIUS);
+	////ここでは、円と円の当たり判定を、自作ライブラリを用いて行っているッ！！！！
+	// 円を２つ作る（構造体）
+	const mylib::BoundingCircle forehead{
+			GetForeheadPosition(),
+			FOREHEAD_RADIUS
+	};
+	const mylib::BoundingCircle attack{
+		center,
+		radius
+	};
 
-	return ((d.x * d.x + d.y * d.y) <= r * r);
+	// 円と円の当たり判定（ライブラリの）
+	return mylib::IsCircleHit(forehead, attack);
 }
 
 

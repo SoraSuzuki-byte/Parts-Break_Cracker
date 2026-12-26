@@ -12,6 +12,7 @@
 #include <algorithm>
 #include "BossPart.h"
 #include "Game/Common/GameContext.h" 
+#include "Library/MyLib/MyLibCircleCollision.h"
 
 
 /// <summary>
@@ -177,11 +178,16 @@ bool BossPart::IsHit(const Vector2D& center, float radius) const
 {
 	if (IsBroken()) return false; // 壊れた部位には当たらない
 
-	const float dx = m_centerPosition.x - center.x;
-	const float dy = m_centerPosition.y - center.y;
-	const float r = m_radius + radius;
+	const mylib::BoundingCircle part{
+	m_centerPosition,
+	m_radius
+	};
+	const mylib::BoundingCircle attack{
+		center,
+		radius
+	};
 
-	return (dx * dx + dy * dy) <= (r * r);
+	return mylib::IsCircleHit(part, attack);
 }
 
 

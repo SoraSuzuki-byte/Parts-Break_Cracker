@@ -27,7 +27,7 @@ private:
 	// おでこの判定の、顔の中心からのずれ（向きによって左右反転する）
 	static constexpr Vector2D FOREHEAD_OFFSET = { 40.0f, -60.0f };
 	// おでこの判定の半径
-	static constexpr float FOREHEAD_RADIUS    = 30.0f;
+	static constexpr float FOREHEAD_RADIUS    = 40.0f;
 
 
 	// 揺れの基準位置

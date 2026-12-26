@@ -10,6 +10,7 @@
 #include "pch.h"
 #include "IdleState.h"
 #include "Game/Player/Player.h"
+#include "Game/Player/PlayerConstants.h"
 #include "RunState.h"
 #include "JumpState.h"
 #include "AttackState.h"
@@ -52,6 +53,14 @@ PlayerState* IdleState::Update(Player& player, float elapsedTime)
 	{
 		return player.GetAttackState();
 	}
+
+	// ビームボール（Spaceキー）
+	if (player.IsPressed(PAD_INPUT_10) &&
+		player.IsGrounded())
+	{
+		return player.GetChargeState();
+	}
+
 	return nullptr;
 }
 

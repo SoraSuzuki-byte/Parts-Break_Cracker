@@ -12,7 +12,7 @@
 #include "AttackState.h"
 #include "Game/Player/Player.h"
 #include "IdleState.h"
-
+#include "ChargeState.h"
 
  // ===========================================================================
  // AttackState（攻撃）
@@ -44,23 +44,22 @@ void AttackState::Enter(Player& player)
 /// <returns>次に切り替わるState</returns>
 PlayerState* AttackState::Update(Player& player, float elapsedTime)
 {
-	// 着地していれば
-	if (player.IsGrounded())
-	{
-		player.SetVelocityX(0.0f);
-	}
-
-	// 持続時間が終わったら待機へ
+	// 持続時間が終わったら次の状態へ
 	m_timer -= elapsedTime;
 	if (m_timer <= 0.0f)
 	{
-		if (player.IsGrounded())
-		{
-			return player.GetIdleState();
+		if (!player.IsGrounded()) {
+			return player.GetFallState();
 		}
-		return player.GetFallState();
-	}
 
+		// 押し続けていればチャージへ
+		if (player.IsHeld(PAD_INPUT_10))
+		{
+			return player.GetChargeState();
+		}
+
+		return player.GetIdleState();
+	}
 	return nullptr;
 }
 

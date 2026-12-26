@@ -16,7 +16,7 @@ namespace mylib
     };
 
     // 円と円の衝突判定
-    inline bool Intersects(const BoundingCircle& lhs, const BoundingCircle& rhs)
+    inline bool IsCircleHit(const BoundingCircle& lhs, const BoundingCircle& rhs)
     {
         // 各軸で差分を計算
         const float dx = lhs.center.x - rhs.center.x;

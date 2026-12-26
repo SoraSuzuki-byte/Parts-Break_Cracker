@@ -56,7 +56,7 @@ void Player::Initialize()
 	// 最初は IdleState
 	ChangeState(&m_idle);
 
-
+	m_beamBall.Deactivate();
 }
 
 
@@ -141,10 +141,7 @@ void Player::Render() const
 
 	// 状態固有の描画（攻撃のエフェクトなど）
 	m_state->RenderEffect(*this);
-
-	
-
-
+	m_beamBall.Render();
 
 	// デバッグ描画
 	if (m_gameContext.m_isDebugDraw)
@@ -192,8 +189,6 @@ void Player::ChangeState(PlayerState* nextState)
 
 
 
-
-
 /// <summary>
 /// X方向に移動する（画面外に出ないよう制限にもする）
 /// </summary>
@@ -203,9 +198,6 @@ void Player::MoveX(float dx)
 	m_x += dx;
 	ClampToScreen(); // 画面から出ないにする
 }
-
-
-
 
 
 /// <summary>
@@ -226,8 +218,6 @@ void Player::ClampToScreen()
 
 
 
-
-
 /// <summary>
 /// ダメージを受ける
 /// </summary>
@@ -241,9 +231,6 @@ void Player::TakeDamage(int damage)
 	if (m_hp < 0) m_hp = 0;
 	m_invincibleTimer = PlayerConstants::INVINCIBLE_TIME;
 }
-
-
-
 
 
 /// <summary>
@@ -270,9 +257,6 @@ void Player::ApplyPushOut(const Vector2D& pushOut)
 }
 
 
-
-
-
 /// <summary>
 /// 攻撃のエフェクトの再生を始める
 /// </summary>
@@ -283,9 +267,6 @@ void Player::StartAttackEffect()
 		0.05f,
 		false);   // 1回だけ再生のためfalse
 }
-
-
-
 
 
 /// <summary>
@@ -300,9 +281,6 @@ void Player::LandOn(float topY)
 }
 
 
-
-
-
 /// <summary>
 /// すり抜け足場から下へ降りる状態にし、一時的に着地判定を無効化します。
 /// </summary>
@@ -311,9 +289,6 @@ void Player::DropThrough()
 	m_y += 1.0f; // 足場の中に入れて、着地判定から外す
 	m_isOnPlatform = false;
 }
-
-
-
 
 
 /// <summary>
@@ -330,8 +305,26 @@ int Player::GetMoveDirection() const
 	return direction;
 }
 
+/// <summary>
+/// チャージの位置をゲット
+/// </summary>
+/// <returns></returns>
+Vector2D Player::GetChargePosition() const
+{
+	const float direction = m_facingRight ? 1.0f : -1.0f;
 
+	Vector2D position = GetBodyCenter();
+	position.x += direction * PlayerConstants::CHARGE_OFFSET_X;
+	return position;
+}
 
+/// <summary>
+/// 発射（ビームボールを）
+/// </summary>
+void Player::FireBeamBall()
+{
+	m_beamBall.Fire(GetChargePosition(), m_facingRight);
+}
 
 
 
@@ -346,9 +339,6 @@ bool Player::IsHeld(int button) const
 }
 
 
-
-
-
 /// <summary>
 /// ボタンが押された"瞬間"か
 /// </summary>
@@ -358,9 +348,6 @@ bool Player::IsPressed(int button) const
 {
 	return (m_keyTrigger & button) != 0;
 }
-
-
-
 
 
 /// <summary>
@@ -373,8 +360,6 @@ bool Player::CanAttack() const
 }
 
 
-
-
 /// <summary>
 /// 攻撃中か
 /// </summary>
@@ -383,8 +368,6 @@ bool Player::IsAttacking() const
 {
 	return m_state == &m_attack;
 }
-
-
 
 
 /// <summary>
@@ -396,8 +379,6 @@ bool Player::CanDealAttackDamage() const
 	// 攻撃中 かつ、この攻撃がまだ当たっていない
 	return IsAttacking();
 }
-
-
 
 
 /// <summary>
@@ -419,8 +400,6 @@ Vector2D Player::GetAttackCenter() const
 }
 
 
-
-
 /// <summary>
 /// 攻撃の円の半径を取得
 /// </summary>
@@ -429,9 +408,6 @@ float Player::GetAttackRadius() const
 {
 	return PlayerConstants::ATTACK_RADIUS;
 }
-
-
-
 
 
 /// <summary>
@@ -443,9 +419,6 @@ void Player::StartAttackCooldown()
 }
 
 
-
-
-
 /// <summary>
 /// 攻撃を開始し、新しい攻撃IDを発行する
 /// </summary>
@@ -453,9 +426,6 @@ void Player::BeginAttack()
 {
 	m_attackedId++;
 }
-
-
-
 
 
 /// <summary>
@@ -466,9 +436,6 @@ int Player::GetAttackId() const
 {
 	return m_attackedId;
 }
-
-
-
 
 
 /// <summary>
@@ -482,9 +449,6 @@ Vector2D Player::GetBodyCenter() const
 }
 
 
-
-
-
 /// <summary>
 /// 体の半径を取得
 /// </summary>
@@ -493,9 +457,6 @@ float Player::GetBodyRadius() const
 {
 	return PlayerConstants::BODY_RADIUS;
 }
-
-
-
 
 
 /// <summary>
@@ -512,9 +473,6 @@ void Player::UpdatePosition(float elapsedTime)
 }
 
 
-
-
-
 /// <summary>
 /// 重力の適応
 /// </summary>
@@ -522,7 +480,6 @@ void Player::ApplyGravity(float elapsedTime)
 {
 	SetVelocityY(GetVelocityY() + PlayerConstants::GRAVITY * elapsedTime);
 }
-
 
 
 /// <summary>

@@ -30,7 +30,7 @@ void Boss::RenderHpBar(const ResourceManager& resources) const
 /// <param name="maxHp">Bossの最大Hp</param>
 Boss::Boss(int maxHp)
 	: m_maxHp{ maxHp }
-	, m_hp   { maxHp }
+	, m_hp   { 300 }
 {
 }
 

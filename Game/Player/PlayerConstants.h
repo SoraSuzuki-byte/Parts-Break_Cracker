@@ -52,6 +52,10 @@ namespace PlayerConstants
 	constexpr float ATTACK_TIME = 0.3f;    ///< 攻撃の持続時間（秒）
 	constexpr float ATTACK_COOLDOWN = 0.01f;///< 攻撃のクールダウン（秒）
 
-
+	// チャージ＆発射
+	constexpr float CHARGE_TIME = 2.0f;        // 発射までの秒数
+	constexpr float CHARGE_OFFSET_X = 50.0f;       // 体の中心から横へのずれ
+	constexpr float CHARGE_MIN_RADIUS = 6.0f;
+	constexpr float CHARGE_MAX_RADIUS = 24.0f;       // BeamBallの半径と同じ
 
 }

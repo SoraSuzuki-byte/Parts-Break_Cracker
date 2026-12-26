@@ -31,8 +31,7 @@ void RunState::Enter(Player& player)
 
 PlayerState* RunState::Update(Player& player, float elapsedTime)
 {
-
-	// ジャンプ（Zキー）
+	// ジャンプ（上キー）
 	if (player.IsPressed(PAD_INPUT_UP))
 	{
 		return player.GetJumpState();
@@ -55,6 +54,13 @@ PlayerState* RunState::Update(Player& player, float elapsedTime)
 	{
 		return player.GetAttackState();
 	}
+	// ビームボール（Spaceキー）
+	if (player.IsPressed(PAD_INPUT_10) &&
+		player.IsGrounded())
+	{
+		return player.GetChargeState();
+	}
+
 	return nullptr;
 }
 
