@@ -30,17 +30,12 @@ Player::Player(GameContext& gameContext)
 
 
 
-
-
 /// <summary>
 /// デストラクタ
 /// </summary>
 Player::~Player()
 {
-
 }
-
-
 
 
 
@@ -57,6 +52,12 @@ void Player::Initialize()
 	ChangeState(&m_idle);
 
 	m_beamBall.Deactivate();
+	m_beamBall.SetAnimations(
+		m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::BeamBallLaunch),
+		m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::BeamBallLoop),
+		m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::BeamBallHit)
+	);
+
 }
 
 
@@ -305,6 +306,16 @@ int Player::GetMoveDirection() const
 	if (IsHeld(PAD_INPUT_LEFT)) { direction -= 1; }
 
 	return direction;
+}
+
+/// <summary>
+/// 画像を取得する関数
+/// </summary>
+/// <param name="id">画像ID</param>
+/// <returns>IDに合った画像</returns>
+const std::vector<int>& Player::GetAnimationHandles(sora::AnimationID id) const
+{
+	return m_gameContext.m_resourceManager.GetAnimationHandles(id);
 }
 
 /// <summary>

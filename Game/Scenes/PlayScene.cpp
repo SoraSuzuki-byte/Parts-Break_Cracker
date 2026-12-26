@@ -141,7 +141,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
             beam.GetPosition(), beam.GetRadius(),
             PlayerConstants::BEAM_DAMAGE, beam.GetAttackId());
 
-        if (hitCount > 0) m_player->DeactivateBeamBall();
+        if (hitCount > 0) m_player->OnBeamBallHit();
     }
 }
 

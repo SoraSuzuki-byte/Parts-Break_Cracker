@@ -66,6 +66,13 @@ namespace sora
 		{ AnimationID::SlimeFall, SORA_TEXTURE_DIR L"SlimeFall.png", 1, 1, 1, 128, 62 },
 		{ AnimationID::SlimeAttackEffect, SORA_TEXTURE_DIR L"SlimeAttackEffect.png", 5, 5, 1, 96, 80 },
 		{ AnimationID::HpIconBreakEffect, SORA_TEXTURE_DIR L"hpIcon_break_effect.png", 4, 4, 1, 200, 200 },
+
+		// ビームボール
+		{ AnimationID::BeamBallCharge, SORA_TEXTURE_DIR L"BeamBall/charge_sheet.png",     18, 6, 3, 256, 256 },
+		{ AnimationID::BeamBallLaunch, SORA_TEXTURE_DIR L"BeamBall/beam_ball_launch.png",  4, 4, 1, 512, 256 },
+		{ AnimationID::BeamBallLoop,   SORA_TEXTURE_DIR L"BeamBall/beam_ball_loop.png",    6, 6, 1, 512, 256 },
+		{ AnimationID::BeamBallHit,    SORA_TEXTURE_DIR L"BeamBall/beam_ball_hit.png",     8, 8, 1, 384, 384 },
+
 		// BossのHP
 		{ AnimationID::BossHpHit, SORA_TEXTURE_DIR L"BossHP/boss_hp_hit.png", 6, 6, 1, 160, 104 },
 		// タコボス

@@ -58,24 +58,24 @@ PlayerState* ChargeState::Update(Player& player, float elapsedTime)
 
 
 /// <summary>
-/// チャージエフェクト（溜まるほど大きくなる円）
+/// チャージエフェクト（溜まり具合に合わせてコマを進める）
 /// </summary>
 void ChargeState::RenderEffect(const Player& player) const
 {
-	const float rate = std::min(m_timer / PlayerConstants::CHARGE_TIME, 1.0f);
-	const float radius =
-		PlayerConstants::CHARGE_MIN_RADIUS +
-		(PlayerConstants::CHARGE_MAX_RADIUS - PlayerConstants::CHARGE_MIN_RADIUS) * rate;
+	// 最後の3コマは消えていく絵なので使わない
+	constexpr int CHARGE_FRAME_COUNT = 15;
+	constexpr float CHARGE_EFFECT_SCALE = 0.5f;
 
+	const std::vector<int>& frames = player.GetAnimationHandles(sora::AnimationID::BeamBallCharge);
+	if (frames.size() < CHARGE_FRAME_COUNT) return;
+
+	const float rate = std::min(m_timer / PlayerConstants::CHARGE_TIME, 1.0f);
+	const int index = std::min(static_cast<int>(rate * CHARGE_FRAME_COUNT), CHARGE_FRAME_COUNT - 1);
 	const Vector2D position = player.GetChargePosition();
 
-	DrawCircle(static_cast<int>(position.x),
-		static_cast<int>(position.y),
-		static_cast<int>(radius),
-		GetColor(80, 180, 255),
-		TRUE);
+	DrawRotaGraph(static_cast<int>(position.x), static_cast<int>(position.y),
+		CHARGE_EFFECT_SCALE, 0.0, frames[index], TRUE);
 }
-
 
 unsigned int ChargeState::GetBodyColor() const
 {

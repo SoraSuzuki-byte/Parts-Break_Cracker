@@ -155,6 +155,10 @@ public:
 
 #pragma region 取得/設定
 public:
+	// 画像を取得する関数
+	const std::vector<int>& GetAnimationHandles(sora::AnimationID id) const;
+
+
 	// チャージの位置をゲット
 	Vector2D GetChargePosition() const; 
 
@@ -163,6 +167,9 @@ public:
 
 	// 当たり判定用（ビームボールを取得）
 	const BeamBall& GetBeamBall() const { return m_beamBall; } 
+
+	// ビームボールが当たったか？
+	void OnBeamBallHit() { m_beamBall.OnHit(); }
 
 	// 前フレームの足元のY座標をゲット
 	float GetPrevY() const { return m_prevY; }

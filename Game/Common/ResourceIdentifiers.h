@@ -47,6 +47,12 @@ namespace sora
 		SlimeFall,
         SlimeAttackEffect,
         HpIconBreakEffect,
+        // ビームボール
+        BeamBallCharge,
+        BeamBallLaunch,
+        BeamBallLoop,
+        BeamBallHit,
+
         // BossのHP
         BossHpHit,
         // タコボス
