@@ -12,11 +12,12 @@
 /// <summary>
 /// 発射する
 /// </summary>
-void BeamBall::Fire(const Vector2D& position, bool facingRight)
+void BeamBall::Fire(const Vector2D& position, bool facingRight, int attackId)
 {
 	m_position = position;
 	m_velocityX = facingRight ? SPEED : -SPEED;
 	m_isActive = true;
+	m_attackId = attackId;
 }
 
 

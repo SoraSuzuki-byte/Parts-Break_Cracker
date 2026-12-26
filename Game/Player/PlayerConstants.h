@@ -57,5 +57,6 @@ namespace PlayerConstants
 	constexpr float CHARGE_OFFSET_X = 50.0f;       // 体の中心から横へのずれ
 	constexpr float CHARGE_MIN_RADIUS = 6.0f;
 	constexpr float CHARGE_MAX_RADIUS = 24.0f;       // BeamBallの半径と同じ
+	constexpr int BEAM_DAMAGE = 50; // ビームボールの攻撃力
 
 }

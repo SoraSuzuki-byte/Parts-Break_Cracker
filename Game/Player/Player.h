@@ -141,6 +141,11 @@ public:
 	/// </summary>
 	void DropThrough();
 
+	/// <summary>
+	/// ビームボールを消す
+	/// </summary>
+	void DeactivateBeamBall() { m_beamBall.Deactivate(); }
+
 
 // 入力
 public:

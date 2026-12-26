@@ -132,6 +132,17 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 
     // HPアイコンの更新
     m_playerHpUI.Update(m_player->GetHp(), elapsedTime);
+
+    // ビームボールとEnemyの当たり判定
+    const BeamBall& beam = m_player->GetBeamBall();
+    if (beam.IsActive())
+    {
+        const int hitCount = m_boss->TakeDamageByCircle(
+            beam.GetPosition(), beam.GetRadius(),
+            PlayerConstants::BEAM_DAMAGE, beam.GetAttackId());
+
+        if (hitCount > 0) m_player->DeactivateBeamBall();
+    }
 }
 
 

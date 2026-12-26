@@ -4,6 +4,15 @@
 	@author 鈴木蒼良
 	@date   2026年11月4日
 */
+#pragma once
+#include "Library/GameMath.h"
+#include <vector>
+#include <memory>
+#include "Game/Boss/IBossPartObserver.h"
+#include "Game/Boss/BossPart.h"
+class ITentacleObserver;
+struct GameContext;
+
 
 // 触手の波のパラメータ
 struct WaveParams
@@ -15,17 +24,10 @@ struct WaveParams
 	float time = 0.0f;   // 波の現在時刻
 };
 
-#pragma once
-#include "Library/GameMath.h"
-#include <vector>
-#include <memory>
-#include "Game/Boss/IBossPartObserver.h"
-#include "Game/Boss/BossPart.h"
-class ITentacleObserver;
-struct GameContext;
 
 
-class Tentacle : public IBossPartObserver
+class Tentacle 
+	: public IBossPartObserver
 {
 private:
 	// GameContextの参照

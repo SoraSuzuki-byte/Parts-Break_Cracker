@@ -452,16 +452,18 @@ bool OctopusBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Ve
 /// <returns></returns>
 int OctopusBoss::TakeDamageByCircle(const Vector2D& center, float radius, int damage, int attackId)
 {
+	int totalHitCount = 0;
+
 	// チャージ中におでこに当たったら、チャージをキャンセルする
 	if (m_attackPhase == AttackPhase::Charge
 		&& m_face->IsHitForehead(center, radius))
 	{
 		ReduceHp(CANCEL_DAMAGE);
 		CancelCharge();
+		++totalHitCount;
 	}
 
 
-	int totalHitCount = 0;
 	for (auto& tentacle : GetBodyTentacles())
 	{
 		totalHitCount += tentacle->TakeDamageByCircle(center, radius, damage, attackId);

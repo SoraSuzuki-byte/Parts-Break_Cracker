@@ -16,7 +16,7 @@
 #include "Game/Screen.h"
 #include "PlayerConstants.h"
 #include "Game/GameConstants.h"
-
+#include "Library/MyLib/MyLibCircleCollision.h"
 
 
 
@@ -323,7 +323,8 @@ Vector2D Player::GetChargePosition() const
 /// </summary>
 void Player::FireBeamBall()
 {
-	m_beamBall.Fire(GetChargePosition(), m_facingRight);
+	BeginAttack();  // 新しい攻撃IDを発行
+	m_beamBall.Fire(GetChargePosition(), m_facingRight, GetAttackId());
 }
 
 
