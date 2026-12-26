@@ -103,6 +103,8 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 	m_animator.Update(elapsedTime);
 	m_attackEffectAnimator.Update(elapsedTime);
 
+	// ビームボールの移動
+	m_beamBall.Update(elapsedTime);
 
 	// 重力の更新
 	if (!IsGrounded())
