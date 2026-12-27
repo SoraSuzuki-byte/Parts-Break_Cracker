@@ -7,6 +7,7 @@
 #include <vector>
 #include "Library/GameMath.h"
 #include "Game/Common/Animator.h"
+class ResourceManager;
 
 class BeamBall
 {
@@ -23,6 +24,9 @@ private:
 	Animator m_hitAnimator;             // 命中
 	Vector2D m_hitPosition{ 0.0f, 0.0f };
 	bool m_isLaunching = false;         // 発射の演出中か
+
+	// リソースマネージャーのポインタを入れる変数
+	const ResourceManager* m_resourceManager = nullptr;
 
 public:
 	/// <summary>
@@ -55,11 +59,16 @@ public:
 	void Render() const;
 
 	// 消す（敵に当たったとき、初期化のとき）
-	void Deactivate() { m_isActive = false; }
+	void Deactivate();
 
 	// 当たり判定で使う情報
 	bool     IsActive() const    { return m_isActive; }
 	Vector2D GetPosition() const { return m_position; }
 	float    GetRadius() const;
 
+
+
+
+	// リソースマネージャーのポインタをセット
+	void SetResourceManager(const ResourceManager* resourceManager) { m_resourceManager = resourceManager; }
 };

@@ -57,6 +57,7 @@ void Player::Initialize()
 		m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::BeamBallLoop),
 		m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::BeamBallHit)
 	);
+	m_beamBall.SetResourceManager(&m_gameContext.m_resourceManager);
 
 }
 
@@ -133,7 +134,6 @@ void Player::Update(float elapsedTime, int keyCondition, int keyTrigger)
 
 
 
-
 /// <summary>
 /// 描画
 /// </summary>
@@ -163,6 +163,14 @@ void Player::Render() const
 		DrawFormatString(10, 100, GetColor(255, 255, 255), L"VelY: %.1f", m_velocityY);
 		DrawFormatString(10, 150, GetColor(255, 255, 255), L"HP: %d", m_hp);
 	}
+}
+
+/// <summary>
+/// 終了処理
+/// </summary>
+void Player::Finalize()
+{
+	m_beamBall.Deactivate();
 }
 
 

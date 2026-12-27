@@ -26,6 +26,8 @@ TitleScene::TitleScene(GameContext& gameContext)
 /// </summary>
 void TitleScene::Initialize()
 {
+    // PlayScene::Initialize()
+    m_gameContext.m_resourceManager.PlayBgm(sora::BgmID::Title, true);
 }
 
 /// <summary>

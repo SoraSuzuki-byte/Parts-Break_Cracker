@@ -7,6 +7,7 @@
 #include "BeamBall.h"
 
 #include "Game/Screen.h"
+#include "Game/Common/ResourceManager.h"
 
 
 namespace
@@ -54,6 +55,10 @@ void BeamBall::Fire(const Vector2D& position, bool facingRight, int attackId)
 
 	m_isLaunching = true;
 	m_shotAnimator.Play(m_launchFrames, LAUNCH_FRAME_TIME, false);
+
+	if (m_resourceManager != nullptr) {
+		m_resourceManager->PlaySe(sora::SeID::BeamBallFlying, DX_PLAYTYPE_LOOP);
+	}
 }
 
 /// <summary>
@@ -66,6 +71,10 @@ void BeamBall::OnHit()
 	m_hitPosition = m_position;
 	m_hitAnimator.Play(m_hitFrames, HIT_FRAME_TIME, false);
 	Deactivate();
+
+	if (m_resourceManager != nullptr) {
+		m_resourceManager->PlaySe(sora::SeID::BeamBallHit, DX_PLAYTYPE_BACK);
+	}
 }
 
 /// <summary>
@@ -131,6 +140,22 @@ void BeamBall::Render() const
 	//}
 }
 
+/// <summary>
+/// 消す（敵に当たったとき、初期化のとき）
+/// </summary>
+void BeamBall::Deactivate()
+{
+	m_isActive = false;
+
+	if (m_resourceManager != nullptr) {
+		m_resourceManager->StopSe(sora::SeID::BeamBallFlying);
+	}
+}
+
+/// <summary>
+/// 半径を取得
+/// </summary>
+/// <returns>ビームボールの半径</returns>
 float BeamBall::GetRadius() const
 {
 	return RADIUS; 

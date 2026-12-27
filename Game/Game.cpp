@@ -43,6 +43,16 @@ void Game::Initialize()
     {
         m_resourceManager.LoadDivGraphics(e);
     }
+    // SEを読み込んで登録
+    for (const auto& e : sora::SE_TABLE)
+    {
+        m_resourceManager.LoadSe(e.id, e.path);
+    }
+    // BGMを読み込んで登録
+    for (const auto& e : sora::BGM_TABLE)
+    {
+        m_resourceManager.LoadBgm(e.id, e.path);
+    }
 
     // デバッグ描画フラグを初期化する
     m_isDebugDraw = false;
@@ -116,8 +126,12 @@ void Game::Render()
 /// </summary>
 void Game::Finalize()
 {
-    // すべてのグラフィックスハンドルを削除
+    // すべてのリソースを削除
     m_resourceManager.DeleteAllGraphics();
+    m_resourceManager.DeleteAllAnimations();
+    m_resourceManager.DeleteAllSe();
+    m_resourceManager.DeleteAllBgm();
+
 
 	// シーンマネジャーを終了する
 	m_sceneManager->Finalize();

@@ -87,10 +87,11 @@ public:
 	~Player();
 // 操作
 public:
-	// 初期化・更新・描画
+	// 初期化・更新・描画・終了
 	void Initialize();
 	void Update(float elapsedTime, int keyCondition, int keyTrigger);
 	void Render() const;
+	void Finalize();
 
 	// 状態の変更
 	void ChangeState(PlayerState* nextState);
@@ -245,7 +246,7 @@ public:
 
 
 	// 向いている向きの取得とセット
-	bool IsFacingRight() const { return m_facingRight; }
+	bool IsFacingRight() const            { return m_facingRight; }
 	void SetFacingRight(bool facingRight) { m_facingRight = facingRight; }
 
 
@@ -265,6 +266,9 @@ public:
 
 	// デバッグ描画が有効かどうか
 	bool IsDebugDraw() const { return m_gameContext.m_isDebugDraw; }
+
+	// リソースマネージャーの参照をゲット
+	ResourceManager& GetResourceManager() const { return m_gameContext.m_resourceManager; }
 #pragma endregion
 
 // 内部処理

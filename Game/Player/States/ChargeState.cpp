@@ -19,6 +19,7 @@ void ChargeState::Enter(Player& player)
 {
 	m_timer = 0.0f;
 	player.SetVelocityX(0.0f);
+	player.GetResourceManager().PlaySe(sora::SeID::BeamBallCharge, DX_PLAYTYPE_BACK);
 }
 
 
@@ -83,6 +84,7 @@ unsigned int ChargeState::GetBodyColor() const
 }
 
 
-void ChargeState::Exit(Player& /*player*/)
+void ChargeState::Exit(Player& player)
 {
+	player.GetResourceManager().StopSe(sora::SeID::BeamBallCharge);
 }

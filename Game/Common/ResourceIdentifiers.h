@@ -67,10 +67,13 @@ namespace sora
     enum class BgmID : uint8_t
     {
         None,
+        Title,
     };
     enum class SeID : uint8_t
     {
-        None,
+        BeamBallCharge,
+        BeamBallFlying,
+        BeamBallHit,
     };
 }
 

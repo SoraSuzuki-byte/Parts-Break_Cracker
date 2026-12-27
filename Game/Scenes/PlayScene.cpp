@@ -181,6 +181,7 @@ void PlayScene::Render()
 /// </summary>
 void PlayScene::Finalize()
 {
+    m_player->Finalize();
 }
 
 

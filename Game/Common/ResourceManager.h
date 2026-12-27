@@ -12,6 +12,7 @@
 
 class ResourceManager
 {
+#pragma region グラフィックス
 private:
     // グラフィックスハンドルの連想配列
     std::unordered_map<sora::GraphicsID, int> m_graphicsHandles{};
@@ -31,20 +32,17 @@ public:
     ResourceManager& operator=(ResourceManager&&) = delete;
 
 
-    // グラフィックスハンドルを登録する
-    //void AddGraphicsHandle(sora::GraphicsID id, int graphicsHandle);
-
     // グラフィックスを読み込んで登録する（登録済みなら何もしない）
     bool LoadGraphics(sora::GraphicsID id, const wchar_t* path);
 
     // グラフィックスハンドルを削除する
-    void DeleteGraphicsHandle(sora::GraphicsID id);
+    //void DeleteGraphicsHandle(sora::GraphicsID id);
 
     // すべてのグラフィックスハンドルを削除する
     void DeleteAllGraphics();
 
     // 指定のグラフィックスハンドルを、取得する
-    int GetGraphicsHandle(sora::GraphicsID id) const ;
+    int GetGraphicsHandle(sora::GraphicsID id) const;
 
 
     // 分割画像を読み込んで登録する（登録済みなら何もしない）
@@ -55,4 +53,50 @@ public:
 
     // 分割画像のハンドル配列を取得する(未登録なら空の配列)
     const std::vector<int>& GetAnimationHandles(sora::AnimationID id) const;
+
+#pragma endregion
+
+
+
+
+#pragma region サウンド
+private:
+    // SEハンドルの連想配列
+    std::unordered_map<sora::SeID, int> m_seHandles{};
+
+    // BGMハンドルの連想配列
+    std::unordered_map<sora::BgmID, int> m_bgmHandles{};
+    // 今のBGMを入れる変数
+    sora::BgmID m_currentBgmId = sora::BgmID::None;
+public:
+    // SEを読み込んで登録する（登録済みなら何もしない）
+    bool LoadSe(sora::SeID id, const wchar_t* path);
+
+    // 指定のSEハンドルを、取得する
+    int GetSeHandle(sora::SeID id) const;
+
+    // すべてのSEハンドルを削除する
+    void DeleteAllSe();
+
+
+    // BGMを読み込んで登録する（登録済みなら何もしない）
+    bool LoadBgm(sora::BgmID id, const wchar_t* path);
+
+    // 指定のBGMハンドルを取得する
+    int GetBgmHandle(sora::BgmID id) const;
+
+    // すべてのBGMハンドルを削除する
+    void DeleteAllBgm();
+
+
+    // SEの再生・停止
+    void PlaySe(sora::SeID id, int playType = DX_PLAYTYPE_BACK) const;
+    void StopSe(sora::SeID id) const;
+
+    // BGMの再生・停止
+    void PlayBgm(sora::BgmID id, bool loop = true);
+    void StopBgm();
+
+#pragma endregion
+
 };
