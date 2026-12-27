@@ -36,42 +36,53 @@ void TitleScene::Initialize()
 void TitleScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCondition, int keyTrigger)
 {
     // 未使用変数の警告を防止
-    UNREFERENCED_PARAMETER(elapsedTime);
+    //UNREFERENCED_PARAMETER(elapsedTime);
     UNREFERENCED_PARAMETER(keyCondition);
 
     // 上下キーで選択変更
     {
         constexpr int optionCount = static_cast<int>(TitleMenuOption::Count);
         int currentIndex = static_cast<int>(m_currentMenuOption);
+        bool optionChanged = false;
 
-        // 上キーで前の項目へ（先頭から上へ押したら末尾へループ）
-        if (keyTrigger & PAD_INPUT_UP) {
+        // 上キーで前の項目へループ
+        if (keyTrigger & PAD_INPUT_UP)
+        {
             currentIndex = (currentIndex - 1 + optionCount) % optionCount;
             m_currentMenuOption = static_cast<TitleMenuOption>(currentIndex);
+            optionChanged = true;
         }
 
-        // 下キーで次の項目へ（末尾から下へ押したら先頭へループ）
-        if (keyTrigger & PAD_INPUT_DOWN) {
+        // 下キーで次の項目へループ
+        if (keyTrigger & PAD_INPUT_DOWN)
+        {
             currentIndex = (currentIndex + 1) % optionCount;
             m_currentMenuOption = static_cast<TitleMenuOption>(currentIndex);
+            optionChanged = true;
         }
-    }
 
-    // Enterキーを0.5秒押したら
-    if (CheckHitKey(KEY_INPUT_RETURN) == 1)
-    {
-        // シーンを変更
-        
-
-        switch (m_currentMenuOption)
+        // カーソル移動時はゲージをリセット
+        if (optionChanged)
         {
-            case TitleMenuOption::Tutorial: sceneManager.RequestNextSceneID(SceneID::TutorialSceneID); break;
-            case TitleMenuOption::BossPlay: sceneManager.RequestNextSceneID(SceneID::PlaySceneID);     break;
-            case TitleMenuOption::Exit:     m_gameContext.m_isExitRequested = true;                    break; // ゲームを終了
-            default: break;
+            m_enterHoldTime = 0.0f;
         }
 
+        // Enterキーを押している間だけカウンターを進める
+        if (CheckHitKey(KEY_INPUT_RETURN) != 0)
+        {
+            m_enterHoldTime += elapsedTime;
 
+            if (m_enterHoldTime >= EnterConfirmDuration)
+            {
+                m_enterHoldTime = 0.0f;
+                ExecuteSelectedOption(sceneManager);
+            }
+        }
+        else
+        {
+            // 途中で離したらリセット
+            m_enterHoldTime = 0.0f;
+        }
     }
 }
 
@@ -82,6 +93,32 @@ void TitleScene::Render()
 {
     const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgTitle);
     //DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle, TRUE);
+
+
+    const wchar_t* labels[] = {
+            L"チュートリアルステージ",
+            L"Boss戦",
+            L"ゲーム終了",
+    };
+
+    // 画面下部寄りに配置
+    const int baseY = Screen::CENTER_Y + 210;
+    const int lineHeight = 56;
+    const int fontSize = 40;
+
+    for (int i = 0; i < static_cast<int>(TitleMenuOption::Count); ++i)
+    {
+        const bool isSelected = (static_cast<int>(m_currentMenuOption) == i);
+        const int centerY = baseY + lineHeight * i;
+
+        // ラベル本体だけを中央揃えして、選択中の項目は色やカーソルで強調
+        if (isSelected)
+        {
+            mylib::DrawStringAligned(Screen::CENTER_X - 220, centerY, L"▶", mylib::StringAlign::Center, fontSize);
+        }
+
+        mylib::DrawStringAligned(Screen::CENTER_X, centerY, labels[i], mylib::StringAlign::Center, fontSize);
+    }
 
     // チラつき文字の描画
     {
@@ -104,20 +141,37 @@ void TitleScene::Render()
             default: break;
         }
 
+        const int glitchCenterX = Screen::CENTER_X;
+        const int glitchCenterY = Screen::CENTER_Y;
+        const int boxHalfWidth = 280; // 文字サイズ50に合わせて少し広め
+        const int boxHalfHeight = 36;
+
         if (label != nullptr && !isDropout)
         {
             if (isGhost)
             {
                 // 残像・走査線ズレっぽい薄表示
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA, 90);
-                mylib::DrawStringAligned(Screen::CENTER_X + 3, Screen::CENTER_Y, label, mylib::StringAlign::Center, 50);
-                SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0); // 環境に合わせて DX_BLENDMODE_ALPHA, 255 でもOK
+                mylib::DrawStringAligned(glitchCenterX + 3, glitchCenterY, label, mylib::StringAlign::Center, 70);
+                SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
             }
 
-            mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y, label, mylib::StringAlign::Center, 50);
+            mylib::DrawStringAligned(glitchCenterX, glitchCenterY, label, mylib::StringAlign::Center, 70);
+        }
+
+        const float progress = m_enterHoldTime / EnterConfirmDuration;
+        // Enter長押し中はチラつき文字の周囲に白い枠を描画
+        if (progress > 0.0f)
+        {
+            const int ghostOffsetX = (!isDropout && isGhost) ? 3 : 0;
+            DrawProgressBorder(
+                glitchCenterX + ghostOffsetX - boxHalfWidth,
+                glitchCenterY - boxHalfHeight,
+                glitchCenterX + ghostOffsetX + boxHalfWidth,
+                glitchCenterY + boxHalfHeight,
+                progress);
         }
     }
-
 }
 
 /// <summary>
@@ -136,4 +190,102 @@ void TitleScene::DebugDraw()
 #if defined(_DEBUG)
     DrawString(Screen::WIDTH - 120, Screen::HEIGHT - 30, L"Title Scene", Colors::YELLOW);
 #endif
+}
+
+
+
+/// <summary>
+/// 選択中メニューの実行処理
+/// </summary>
+/// <param name="sceneManager">シーンマネージャーの参照</param>
+void TitleScene::ExecuteSelectedOption(SceneManager& sceneManager)
+{
+    // シーンを変更
+    switch (m_currentMenuOption)
+    {
+        case TitleMenuOption::Tutorial:
+        {
+            // チュートリアル開始処理
+            sceneManager.RequestNextSceneID(SceneID::TutorialSceneID);
+            break;
+        }
+
+        case TitleMenuOption::BossPlay:
+        {
+            sceneManager.RequestNextSceneID(SceneID::PlaySceneID);
+            break;
+        }
+
+        case TitleMenuOption::Exit:
+        {
+            // ゲーム終了処理
+            m_gameContext.m_isExitRequested = true;
+            break;
+        }
+
+        default:
+            break;
+    }
+}
+
+
+
+/// <summary>
+/// 進行度(0.0～1.0)に応じて矩形の周囲に白い枠を描画
+/// </summary>
+/// <param name="left"></param>
+/// <param name="top"></param>
+/// <param name="right"></param>
+/// <param name="bottom"></param>
+/// <param name="progress"></param>
+void TitleScene::DrawProgressBorder(int left, int top, int right, int bottom, float progress) const
+{
+    if (progress <= 0.0f)
+    {
+        return;
+    }
+
+    if (progress > 1.0f)
+    {
+        progress = 1.0f;
+    }
+
+    const unsigned int white = GetColor(255, 255, 255);
+    const int thickness = 3; // 枠の太さ
+
+    const int width = right - left;
+    const int height = bottom - top;
+    const int perimeter = (width + height) * 2;
+    int remaining = static_cast<int>(perimeter * progress);
+
+    // 1. 上辺（左 -> 右）
+    if (remaining > 0)
+    {
+        const int len = (remaining < width) ? remaining : width;
+        DrawBox(left, top, left + len, top + thickness, white, TRUE);
+        remaining -= width;
+    }
+
+    // 2. 右辺（上 -> 下）
+    if (remaining > 0)
+    {
+        const int len = (remaining < height) ? remaining : height;
+        DrawBox(right - thickness, top, right, top + len, white, TRUE);
+        remaining -= height;
+    }
+
+    // 3. 下辺（右 -> 左）
+    if (remaining > 0)
+    {
+        const int len = (remaining < width) ? remaining : width;
+        DrawBox(right - len, bottom - thickness, right, bottom, white, TRUE);
+        remaining -= width;
+    }
+
+    // 4. 左辺（下 -> 上）
+    if (remaining > 0)
+    {
+        const int len = (remaining < height) ? remaining : height;
+        DrawBox(left, bottom - len, left + thickness, bottom, white, TRUE);
+    }
 }

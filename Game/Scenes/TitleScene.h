@@ -25,15 +25,29 @@ enum TitleMenuOption
 class TitleScene final // 「final」を付ければ、もし　このクラスの派生クラスを作っちゃっても、コンパイラでエラーにしてくれる
     : public IScene
 {
+/// 定数
 private:
+    // 決定に必要な長押し時間
+    static constexpr float EnterConfirmDuration = 0.5f;
+
+/// 変数
+private: 
     // ゲームコンテキスト
     GameContext& m_gameContext;
 
     // 選ばれているメニューオプションを保持する変数
     TitleMenuOption m_currentMenuOption = Tutorial;
 
+    // Enterキー長押し時間（秒）
+    float m_enterHoldTime = 0.0f;
 
+    // 前フレームのEnterキー押下状態（トリガー検出用）
+    bool m_prevEnterPressed = false;
+
+    // チラつき用のカウンタ
     int m_renderFrame = 0;
+
+/// 関数
 public:
     // コンストラクタ / デストラクタ
     explicit TitleScene(GameContext& gameContext);
@@ -45,4 +59,11 @@ public:
     virtual void Render()override;
     virtual void Finalize() override;
     virtual void DebugDraw() override;
+
+private:
+    // 選択中メニューの実行処理
+    void ExecuteSelectedOption(SceneManager& sceneManager);
+
+    // 進行度(0.0～1.0)に応じて矩形の周囲に白い枠を描画
+    void DrawProgressBorder(int left, int top, int right, int bottom, float progress) const;
 };

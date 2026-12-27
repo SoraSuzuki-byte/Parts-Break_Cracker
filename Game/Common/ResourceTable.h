@@ -25,12 +25,12 @@ namespace sora
 	{
 		// 背景
 		{ GraphicsID::BgTitle,    SORA_TEXTURE_DIR L"bg_title.jpg" },
-		{ GraphicsID::BgTutorial, SORA_TEXTURE_DIR L"bg_tutorial.png" },
+		{ GraphicsID::BgTutorial, SORA_TEXTURE_DIR L"bg_tutorial.jpeg" },
 		{ GraphicsID::BgWin,      SORA_TEXTURE_DIR L"bg_win.jpg" },
 		{ GraphicsID::BgLose,     SORA_TEXTURE_DIR L"bg_lose.jpg" },
-		{ GraphicsID::BgStage01,  SORA_TEXTURE_DIR L"bg_stage01.jpg" },
+		{ GraphicsID::BgStage02,  SORA_TEXTURE_DIR L"bg_stage02.jpg" },
 		// スライムの
-		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"hpIcon_max.png" },
+		{ GraphicsID::IconHpMax,  SORA_TEXTURE_DIR L"hpIcon_max.png" },
 		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"hpIcon_half.png" },
 		// BossのHP
 		{ GraphicsID::BossHpBack,   SORA_TEXTURE_DIR L"BossHP/boss_hp_back.png" },
@@ -38,11 +38,16 @@ namespace sora
 		{ GraphicsID::BossHpFill,   SORA_TEXTURE_DIR L"BossHP/boss_hp_fill.png" },
 		{ GraphicsID::BossHpFrame,  SORA_TEXTURE_DIR L"BossHP/boss_hp_frame.png" },
 		// タコボス
-		{ GraphicsID::TentacleNormal, SORA_TEXTURE_DIR L"OctopusBoss/TentacleNormal.png" },
-		{ GraphicsID::TentacleDamaged, SORA_TEXTURE_DIR L"OctopusBoss/TentacleDamaged.png" },
-		{ GraphicsID::TentacleAttack, SORA_TEXTURE_DIR L"OctopusBoss/TentacleAttack.png" },
-		{ GraphicsID::OctopusFace, SORA_TEXTURE_DIR L"OctopusBoss/OctopusFace.png" },
+		{ GraphicsID::TentacleNormal,    SORA_TEXTURE_DIR L"OctopusBoss/TentacleNormal.png" },
+		{ GraphicsID::TentacleDamaged,   SORA_TEXTURE_DIR L"OctopusBoss/TentacleDamaged.png" },
+		{ GraphicsID::TentacleAttack,    SORA_TEXTURE_DIR L"OctopusBoss/TentacleAttack.png" },
+		{ GraphicsID::OctopusFace,      SORA_TEXTURE_DIR L"OctopusBoss/OctopusFace.png" },
 		{ GraphicsID::OctopusFaceAttack, SORA_TEXTURE_DIR L"OctopusBoss/OctopusFace_Attack.png" },
+
+		// ガラスケース
+		{ GraphicsID::GlassNormal,     SORA_TEXTURE_DIR L"Glass/GlassNormal.png" },
+		{ GraphicsID::GlassCrackSmall, SORA_TEXTURE_DIR L"Glass/GlassCrackSmall.png" },
+		{ GraphicsID::GlassCrackLarge, SORA_TEXTURE_DIR L"Glass/GlassCrackLarge.png" },
 		// 足場よ
 		{ GraphicsID::OnewayPlatform, SORA_TEXTURE_DIR L"oneway_platform.png" },
 	};

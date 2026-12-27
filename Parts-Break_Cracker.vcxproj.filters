@@ -210,6 +210,9 @@
     <ClCompile Include="Game\Scenes\TutorialScene.cpp">
       <Filter>Game\Scenes</Filter>
     </ClCompile>
+    <ClCompile Include="Library\MyLib\MyLibTextWindow.cpp">
+      <Filter>Library\MyLib</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -369,6 +372,9 @@
     </ClInclude>
     <ClInclude Include="Game\Scenes\TutorialScene.h">
       <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Library\MyLib\MyLibTextWindow.h">
+      <Filter>Library\MyLib</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

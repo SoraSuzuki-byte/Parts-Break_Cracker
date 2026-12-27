@@ -81,7 +81,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 
 	// Wキーが押されたら初期化
     if (keyTrigger & PAD_INPUT_R) {
-        m_boss->Initialize();
+        //m_boss->Initialize();
     }
 
     // Playerの攻撃が触手に当たるか
@@ -156,7 +156,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 void PlayScene::Render()
 {
     // 背景の描画
-    const int bg_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage01);
+    const int bg_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage02);
 	DrawGraph(0, 0, bg_Gh, TRUE);
 
     // 足場を描画

@@ -6,24 +6,53 @@
 */
 
 #pragma once
+#include <memory>
+#include <optional>
+#include <string>
 #include "Game/Scenes/IScene.h"
+#include "Library/MyLib/MyLibTextWindow.h"
 
 // 前方宣言
 class SceneManager;
 struct GameContext;
+class Player;
 
 // クラスの定義
 class TutorialScene final
     : public IScene
 {
 private:
+    // チュートリアルの進行段階
+    enum class Step
+    {
+        BreakGlass,     // ガラスを割る
+        GlassBroken,    // ガラスが割れた後
+    };
+
+    static constexpr int GLASS_HITS_TO_BREAK = 3;  // 割れるまでの攻撃回数
+
     // ゲームコンテキスト
     GameContext& m_gameContext;
 
+    //// シーンで保持するオブジェクト
+    std::unique_ptr<Player> m_player;
+
+    // ガラスケース
+    Vector2D m_glassCenter{};
+    int m_glassHitCount = 0;
+    int m_lastHitAttackId = -1;  // 同じ攻撃が何度も当たるのを防ぐ
+
+    // テキストウィンドウ（上部横長・高速文字送り＆消去・左右中央収縮）
+    mylib::TextWindow m_textWindow;
+
+    std::optional<std::wstring> m_nextMessage;  // 閉じ終わったら表示する文章
+
+    Step m_step = Step::BreakGlass;
+    int m_fontHandle = -1; // チュートリアル文章用フォント
 public:
     // コンストラクタ / デストラクタ
     explicit TutorialScene(GameContext& gameContext);
-    virtual ~TutorialScene() override = default;
+    virtual ~TutorialScene() override;
 
     // 初期化、更新、描画、後始末、デバッグ表示
     virtual void Initialize() override;
@@ -31,4 +60,12 @@ public:
     virtual void Render()override;
     virtual void Finalize() override;
     virtual void DebugDraw() override;
+
+private:
+    void KeepPlayerInGlass();
+    void UpdateGlass();
+    void RenderGlass() const;
+    void ChangeMessage(const std::wstring& message);
+    void UpdateTextWindow(float elapsedTime);
+    void OpenTextWindow(const std::wstring& message);
 };

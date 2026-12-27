@@ -17,7 +17,7 @@ namespace sora
         BgTutorial,
         BgWin,
         BgLose,
-        BgStage01,
+        BgStage02,
         // スライムのHP
         IconHpMax,
         IconHpHalf,
@@ -32,6 +32,12 @@ namespace sora
         TentacleAttack,
         OctopusFace,
         OctopusFaceAttack,
+
+        // ガラスケース
+        GlassNormal,
+        GlassCrackSmall,
+        GlassCrackLarge,
+
         // 足場よ
         OnewayPlatform,
     };

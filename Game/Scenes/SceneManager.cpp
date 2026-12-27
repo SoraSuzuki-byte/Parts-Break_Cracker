@@ -8,6 +8,7 @@
 #include "SceneManager.h"
 #include "Game/Common/GameContext.h"
 #include "TitleScene.h"
+#include "TutorialScene.h"
 #include "PlayScene.h"
 #include "ResultScene.h"
 #include <cassert>
@@ -116,6 +117,11 @@ void SceneManager::CreateScene(SceneID sceneID)
         case SceneID::TitleSceneID:
         {
             m_currentScene = std::make_unique<TitleScene>(m_gameContext);
+            break;
+        }
+        case SceneID::TutorialSceneID:
+        {
+            m_currentScene = std::make_unique<TutorialScene>(m_gameContext);
             break;
         }
         case SceneID::PlaySceneID:
