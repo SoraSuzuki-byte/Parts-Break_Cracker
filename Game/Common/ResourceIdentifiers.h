@@ -14,6 +14,7 @@ namespace sora
     {
         // 背景
         BgTitle,
+        BgTutorial,
         BgWin,
         BgLose,
         BgStage01,

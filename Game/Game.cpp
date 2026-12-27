@@ -54,12 +54,16 @@ void Game::Initialize()
         m_resourceManager.LoadBgm(e.id, e.path);
     }
 
-    // デバッグ描画フラグを初期化する
-    m_isDebugDraw = false;
+    m_isDebugDraw = false;    
+    m_isExitRequested = false;
 
     // ゲームコンテキストを作成する
-    m_gameContext = std::make_unique<GameContext>(m_inputManager, m_resourceManager, m_isDebugDraw);
-
+    m_gameContext = std::make_unique<GameContext>(
+        m_inputManager,
+        m_resourceManager,
+        m_isDebugDraw,
+        m_isExitRequested
+    );
     // シーンマネジャーの作成と初期化をする
     m_sceneManager = std::make_unique<SceneManager>(*m_gameContext);
     m_sceneManager->Initialize();
@@ -126,15 +130,14 @@ void Game::Render()
 /// </summary>
 void Game::Finalize()
 {
+	// シーンマネジャーを終了する
+	m_sceneManager->Finalize();
+
     // すべてのリソースを削除
     m_resourceManager.DeleteAllGraphics();
     m_resourceManager.DeleteAllAnimations();
     m_resourceManager.DeleteAllSe();
     m_resourceManager.DeleteAllBgm();
-
-
-	// シーンマネジャーを終了する
-	m_sceneManager->Finalize();
 
 	// ゲームコンテキストを破棄する
 	m_gameContext.reset();

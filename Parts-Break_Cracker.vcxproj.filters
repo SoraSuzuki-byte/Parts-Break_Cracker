@@ -207,6 +207,9 @@
     <ClCompile Include="Game\Player\States\ChargeState.cpp">
       <Filter>Game\Player\States</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Scenes\TutorialScene.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -363,6 +366,9 @@
     </ClInclude>
     <ClInclude Include="Game\Player\States\ChargeState.h">
       <Filter>Game\Player\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Scenes\TutorialScene.h">
+      <Filter>Game\Scenes</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

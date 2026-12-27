@@ -24,10 +24,11 @@ namespace sora
 	inline constexpr GraphicsEntry GRAPHICS_TABLE[] =
 	{
 		// 背景
-		{ GraphicsID::BgTitle,      SORA_TEXTURE_DIR L"bg_title.jpg" },
+		{ GraphicsID::BgTitle,    SORA_TEXTURE_DIR L"bg_title.jpg" },
+		{ GraphicsID::BgTutorial, SORA_TEXTURE_DIR L"bg_tutorial.png" },
 		{ GraphicsID::BgWin,      SORA_TEXTURE_DIR L"bg_win.jpg" },
-		{ GraphicsID::BgLose,      SORA_TEXTURE_DIR L"bg_lose.jpg" },
-		{ GraphicsID::BgStage01,      SORA_TEXTURE_DIR L"bg_stage01.jpg" },
+		{ GraphicsID::BgLose,     SORA_TEXTURE_DIR L"bg_lose.jpg" },
+		{ GraphicsID::BgStage01,  SORA_TEXTURE_DIR L"bg_stage01.jpg" },
 		// スライムの
 		{ GraphicsID::IconHpMax, SORA_TEXTURE_DIR L"hpIcon_max.png" },
 		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"hpIcon_half.png" },

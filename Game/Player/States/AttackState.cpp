@@ -26,6 +26,9 @@ void AttackState::Enter(Player& player)
 {
 	m_timer = PlayerConstants::ATTACK_TIME;
 
+	// 攻撃中は左右移動させない
+	player.SetVelocityX(0.0f);
+
 	// 今回の攻撃用の新しい識別番号（ID）を発行する
 	player.BeginAttack();
 

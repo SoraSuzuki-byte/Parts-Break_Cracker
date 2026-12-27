@@ -44,6 +44,9 @@ private:
 	// デバッグ描画フラグ
 	bool m_isDebugDraw{};
 
+	// ゲーム終了フラグ
+	bool m_isExitRequested{};
+
 // メンバ関数の宣言 ===============================================================
 public:
 // コンストラクタ / デストラクタ
@@ -56,6 +59,9 @@ public:
 	void Update(float elapsedTime);
 	void Render();
 	void Finalize();
+
+	// ゲーム終了させるか？
+	bool IsExitRequested() const { return m_isExitRequested; }
 
 // 取得 / 設定 
 public:

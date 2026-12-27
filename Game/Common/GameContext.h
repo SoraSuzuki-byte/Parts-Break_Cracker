@@ -16,14 +16,19 @@ struct GameContext
     // デバッグ表示のフラグ
     bool& m_isDebugDraw;
 
+    // ゲーム終了フラグ
+    bool& m_isExitRequested;
+
     // コンストラクタ
     GameContext(
         InputManager& inputManager,
         ResourceManager& resourceManager,
-        bool& isDebugDraw)
+        bool& isDebugDraw,
+        bool& isExitRequested)
         : m_inputManager    { inputManager }
         , m_resourceManager { resourceManager }
         , m_isDebugDraw     { isDebugDraw }
+        , m_isExitRequested{ isExitRequested }
     {
     }
 

@@ -12,6 +12,15 @@
 class SceneManager;
 struct GameContext;
 
+enum TitleMenuOption
+{
+    Tutorial,
+    BossPlay,
+    Exit,
+
+    Count
+};
+
 // クラスの定義
 class TitleScene final // 「final」を付ければ、もし　このクラスの派生クラスを作っちゃっても、コンパイラでエラーにしてくれる
     : public IScene
@@ -20,6 +29,11 @@ private:
     // ゲームコンテキスト
     GameContext& m_gameContext;
 
+    // 選ばれているメニューオプションを保持する変数
+    TitleMenuOption m_currentMenuOption = Tutorial;
+
+
+    int m_renderFrame = 0;
 public:
     // コンストラクタ / デストラクタ
     explicit TitleScene(GameContext& gameContext);
