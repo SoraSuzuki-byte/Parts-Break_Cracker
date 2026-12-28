@@ -40,6 +40,7 @@ namespace sora
         GlassFrame,
 
         // 足場よ
+        OnewayPlatformTutorial,
         OnewayPlatform,
     };
     

@@ -110,7 +110,7 @@ TutorialScene::~TutorialScene()
 void TutorialScene::Initialize()
 {
     // 足場の読み込み
-    const bool loaded = m_oneWay.Load("Resources/Stage/Stage02.csv");
+    const bool loaded = m_oneWay.Load("Resources/Stage/Tutorial.csv");
     assert(loaded && "oneway.csv が読み込めません");
 
     m_step = Step::BreakGlass;
@@ -173,7 +173,7 @@ void TutorialScene::Render()
 
     m_player->Render();
     // 足場を描画
-    const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatform);
+    const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatformTutorial);
     m_oneWay.Render(op_Gh);
 
     m_glass.RenderBack();

@@ -50,7 +50,8 @@ namespace sora
 		{ GraphicsID::GlassCrackLarge, SORA_TEXTURE_DIR L"Glass/GlassCrackLarge.png" },
 		{ GraphicsID::GlassFrame,      SORA_TEXTURE_DIR L"Glass/GlassFrame.png" },
 		// 足場よ
-		{ GraphicsID::OnewayPlatform, SORA_TEXTURE_DIR L"oneway_platform.png" },
+		{ GraphicsID::OnewayPlatformTutorial, SORA_TEXTURE_DIR L"oneway_platform_Tutorial.png" },
+		{ GraphicsID::OnewayPlatform,         SORA_TEXTURE_DIR L"oneway_platform.png" },
 	};
 
 
