@@ -37,6 +37,7 @@ namespace sora
         GlassNormal,
         GlassCrackSmall,
         GlassCrackLarge,
+        GlassFrame,
 
         // 足場よ
         OnewayPlatform,
@@ -66,6 +67,9 @@ namespace sora
         TentacleBroken,
         ChargeEffect,
         BeamEffect,
+
+        // ガラス割れる
+        GlassBreak,
     };
 
 

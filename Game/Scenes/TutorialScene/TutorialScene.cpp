@@ -7,28 +7,23 @@
 
 #include "pch.h"
 #include "TutorialScene.h"
-#include "SceneID.h"
-#include "SceneManager.h"
+#include "Game/Scenes/SceneID.h"
+#include "Game/Scenes/SceneManager.h"
 #include "Game/Screen.h"
-#include "Game/Common/GameContext.h"
 #include "Game/GameConstants.h"
+#include "Game/Common/GameContext.h"
 #include "Library/MyLib/MyLibDrawString.h"
-#include "Library/MyLib/MyLibCircleCollision.h"
+
 #include "Game/Player/PlayerConstants.h"
 #include "Game/Player/Player.h"
 
+#include <cassert>
+//#include <algorithm>
+
+
 namespace
 {
-    // ガラスケースの大きさ（画像に合わせて調整する）
-    constexpr float GLASS_HALF_WIDTH = 118.0f;
-    constexpr float GLASS_HEIGHT = 220.0f;
-    // 位置
-    constexpr float GLASS_CENTER_POS_X = 200.0f;
-
-    // 中で攻撃すれば、向きや位置に関係なく当たる大きさ
-    constexpr float GLASS_HIT_RADIUS = GLASS_HALF_WIDTH * 2.0f;
-
-
+    constexpr float GLASS_CENTER_POS_X = 200.0f;  // ガラスケースの位置
 }
 
 // ウィンドウの文字
@@ -90,6 +85,7 @@ namespace
 /// <param name="gameContext">ゲームコンテキスト</param>
 TutorialScene::TutorialScene(GameContext& gameContext)
     : m_gameContext{ gameContext }
+    , m_glass{ gameContext }
 {
     m_player = std::make_unique<Player>(gameContext);
 
@@ -113,15 +109,16 @@ TutorialScene::~TutorialScene()
 /// </summary>
 void TutorialScene::Initialize()
 {
+    // 足場の読み込み
+    const bool loaded = m_oneWay.Load("Resources/Stage/Stage02.csv");
+    assert(loaded && "oneway.csv が読み込めません");
+
     m_step = Step::BreakGlass;
     m_nextMessage.reset();
 
     m_player->Initialize();
 
-    // プレイヤーの初期位置を囲むように、床の上へ置く
-    m_glassCenter = { GLASS_CENTER_POS_X, GameConstants::GROUND_Y - GLASS_HEIGHT / 2.0f };
-    m_glassHitCount = 0;
-    m_lastHitAttackId = -1;
+    m_glass.Initialize(GLASS_CENTER_POS_X);
 
     OpenTextWindow(MESSAGE_GLASS);
 
@@ -134,7 +131,8 @@ void TutorialScene::Initialize()
 /// <param name="sceneManager">シーンマネージャー</param>
 void TutorialScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCondition, int keyTrigger)
 {
-    if (m_player->GetHp() <= 0) {
+    if (m_player->GetHp() <= 0) 
+    {
         // 負けを設定
         sceneManager.SetBattleResult(BattleResult::PlayerLose);
         // リザルトシーンへ
@@ -149,14 +147,20 @@ void TutorialScene::Update(SceneManager& sceneManager, float elapsedTime, int ke
     }
 
     m_player->Update(elapsedTime, keyCondition, keyTrigger);
+    // 足場とPlayerの当たり判定
+    UpdateOneWayPlatform();
 
-    if (m_step == Step::BreakGlass)
-    {
-        KeepPlayerInGlass();
-        UpdateGlass();
+    m_glass.Update(*m_player, elapsedTime);
+
+    // 割れた瞬間に、次の段階へ進める
+    if (m_step == Step::BreakGlass && m_glass.IsBroken()) {
+        m_step = Step::GlassBroken;
+        ChangeMessage(MESSAGE_BROKEN);
     }
 
+    // テキストウィンドウの更新
     UpdateTextWindow(elapsedTime);
+
 }
 
 /// <summary>
@@ -168,7 +172,12 @@ void TutorialScene::Render()
     DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle, TRUE);
 
     m_player->Render();
-    RenderGlass();  // プレイヤーより手前に描く？？？
+    // 足場を描画
+    const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatform);
+    m_oneWay.Render(op_Gh);
+
+    m_glass.RenderBack();
+    m_glass.RenderFront();
 
     m_textWindow.Render();
 }
@@ -195,73 +204,6 @@ void TutorialScene::DebugDraw()
 }
 
 
-
-/// <summary>
-/// プレイヤーをガラスの内側に押し戻す
-/// </summary>
-void TutorialScene::KeepPlayerInGlass()
-{
-    const Vector2D center = m_player->GetBodyCenter();
-    const float radius = m_player->GetBodyRadius();
-
-    // 体の中心が動ける範囲
-    const float minX = m_glassCenter.x - GLASS_HALF_WIDTH + radius;
-    const float maxX = m_glassCenter.x + GLASS_HALF_WIDTH - radius;
-    const float minY = m_glassCenter.y - GLASS_HEIGHT / 2.0f + radius;
-
-    const Vector2D pushOut{
-        std::clamp(center.x, minX, maxX) - center.x,
-        std::max(center.y, minY) - center.y };
-
-    // 天井にぶつかったら上昇を止める
-    if (pushOut.y > 0.0f)
-    {
-        m_player->SetVelocityY(0.0f);
-    }
-    m_player->ApplyPushOut(pushOut);
-}
-
-
-/// <summary>
-/// ガラスへの攻撃判定
-/// </summary>
-void TutorialScene::UpdateGlass()
-{
-    if (!m_player->CanDealAttackDamage()) return;
-    if (m_player->GetAttackId() == m_lastHitAttackId) return;
-
-    const mylib::BoundingCircle attack{ m_player->GetAttackCenter(), m_player->GetAttackRadius() };
-    const mylib::BoundingCircle glass{ m_glassCenter, GLASS_HIT_RADIUS };
-    if (!mylib::IsCircleHit(attack, glass)) return;
-
-    m_lastHitAttackId = m_player->GetAttackId();
-    ++m_glassHitCount;
-
-    if (m_glassHitCount >= GLASS_HITS_TO_BREAK)
-    {
-        m_step = Step::GlassBroken;
-        ChangeMessage(MESSAGE_BROKEN);
-    }
-}
-
-
-/// <summary>
-/// ガラスの描画（ダメージに応じて画像を変える。割れたら描かない）
-/// </summary>
-void TutorialScene::RenderGlass() const
-{
-    if (m_step != Step::BreakGlass) return;
-
-    // 添字 = 攻撃が当たった回数
-    const std::array<sora::GraphicsID, GLASS_HITS_TO_BREAK> textures{
-        sora::GraphicsID::GlassNormal,
-        sora::GraphicsID::GlassCrackSmall,
-        sora::GraphicsID::GlassCrackLarge };
-
-    const int handle = m_gameContext.m_resourceManager.GetGraphicsHandle(textures[m_glassHitCount]);
-    DrawRotaGraph(static_cast<int>(m_glassCenter.x), static_cast<int>(m_glassCenter.y),
-        1.0, 0.0, handle, TRUE);
-}
 
 
 /// <summary>
@@ -299,4 +241,38 @@ void TutorialScene::UpdateTextWindow(float elapsedTime)
 void TutorialScene::OpenTextWindow(const std::wstring& message)
 {
     m_textWindow.Open(message, MakeTextWindowConfig(m_fontHandle));
+}
+
+
+
+
+/// <summary>
+  /// Playerと足場の当たり判定
+  /// </summary>
+void TutorialScene::UpdateOneWayPlatform()
+{
+    const float x = m_player->GetX();
+    const float y = m_player->GetY();
+    const float half = PlayerConstants::HALF_WIDTH;
+
+    // 立っている = 前後の足元が同じ位置でも着地判定が通る
+    const bool isStanding = m_oneWay.FindLandingY(x, half, y, y).has_value();
+
+    // 下キーで下りる（この回は着地判定をしない）
+    if (isStanding && m_player->WantsToDrop())
+    {
+        m_player->DropThrough();
+        return;
+    }
+
+    // 上昇中はすり抜ける
+    if (m_player->GetVelocityY() < 0.0f) {
+        return;
+    }
+
+    const auto landingY = m_oneWay.FindLandingY(x, half, m_player->GetPrevY(), y);
+    if (landingY)
+    {
+        m_player->LandOn(*landingY);
+    }
 }

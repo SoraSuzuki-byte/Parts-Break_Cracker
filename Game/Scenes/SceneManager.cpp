@@ -8,7 +8,7 @@
 #include "SceneManager.h"
 #include "Game/Common/GameContext.h"
 #include "TitleScene.h"
-#include "TutorialScene.h"
+#include "TutorialScene/TutorialScene.h"
 #include "PlayScene.h"
 #include "ResultScene.h"
 #include <cassert>

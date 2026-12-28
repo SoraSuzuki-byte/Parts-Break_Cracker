@@ -39,7 +39,7 @@ PlayScene::~PlayScene() = default;
 void PlayScene::Initialize()
 {
     // 足場の読み込み
-    const bool loaded = m_oneWay.Load("Resources/Stage/oneway.csv");
+    const bool loaded = m_oneWay.Load("Resources/Stage/Stage02.csv");
     assert(loaded && "oneway.csv が読み込めません");
 
     // プレイヤーの初期化

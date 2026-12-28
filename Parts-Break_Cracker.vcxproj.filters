@@ -60,6 +60,9 @@
     <Filter Include="Game\Stage">
       <UniqueIdentifier>{33ebd2e6-c6a4-4d8e-a29a-b3cbb35daaed}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Scenes\TutorialScene">
+      <UniqueIdentifier>{5273bd9f-33dc-45dc-ba73-29991b0cd6ed}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <!-- ファイル -->
   <ItemGroup>
@@ -207,11 +210,14 @@
     <ClCompile Include="Game\Player\States\ChargeState.cpp">
       <Filter>Game\Player\States</Filter>
     </ClCompile>
-    <ClCompile Include="Game\Scenes\TutorialScene.cpp">
-      <Filter>Game\Scenes</Filter>
-    </ClCompile>
     <ClCompile Include="Library\MyLib\MyLibTextWindow.cpp">
       <Filter>Library\MyLib</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Scenes\TutorialScene\TutorialScene.cpp">
+      <Filter>Game\Scenes\TutorialScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Scenes\TutorialScene\GlassCase.cpp">
+      <Filter>Game\Scenes\TutorialScene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -370,11 +376,14 @@
     <ClInclude Include="Game\Player\States\ChargeState.h">
       <Filter>Game\Player\States</Filter>
     </ClInclude>
-    <ClInclude Include="Game\Scenes\TutorialScene.h">
-      <Filter>Game\Scenes</Filter>
-    </ClInclude>
     <ClInclude Include="Library\MyLib\MyLibTextWindow.h">
       <Filter>Library\MyLib</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Scenes\TutorialScene\TutorialScene.h">
+      <Filter>Game\Scenes\TutorialScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Scenes\TutorialScene\GlassCase.h">
+      <Filter>Game\Scenes\TutorialScene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

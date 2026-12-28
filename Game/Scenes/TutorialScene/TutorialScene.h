@@ -10,6 +10,8 @@
 #include <optional>
 #include <string>
 #include "Game/Scenes/IScene.h"
+#include "Game/Scenes/TutorialScene/GlassCase.h"
+#include "Game/Stage/OneWayPlatform.h"
 #include "Library/MyLib/MyLibTextWindow.h"
 
 // 前方宣言
@@ -36,15 +38,17 @@ private:
 
     //// シーンで保持するオブジェクト
     std::unique_ptr<Player> m_player;
-
+    
     // ガラスケース
-    Vector2D m_glassCenter{};
-    int m_glassHitCount = 0;
-    int m_lastHitAttackId = -1;  // 同じ攻撃が何度も当たるのを防ぐ
+    GlassCase m_glass;
+
+    // 足場クラスのインスタンス
+    OneWayPlatform m_oneWay; 
+
+
 
     // テキストウィンドウ（上部横長・高速文字送り＆消去・左右中央収縮）
     mylib::TextWindow m_textWindow;
-
     std::optional<std::wstring> m_nextMessage;  // 閉じ終わったら表示する文章
 
     Step m_step = Step::BreakGlass;
@@ -62,10 +66,13 @@ public:
     virtual void DebugDraw() override;
 
 private:
-    void KeepPlayerInGlass();
-    void UpdateGlass();
-    void RenderGlass() const;
     void ChangeMessage(const std::wstring& message);
     void UpdateTextWindow(float elapsedTime);
     void OpenTextWindow(const std::wstring& message);
+
+    /// <summary>
+    /// Playerと足場の当たり判定
+    /// </summary>
+    void UpdateOneWayPlatform();
+
 };

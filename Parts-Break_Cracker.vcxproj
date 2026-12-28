@@ -168,7 +168,8 @@
     <ClCompile Include="Game\Scenes\ResultScene.cpp" />
     <ClCompile Include="Game\Scenes\SceneManager.cpp" />
     <ClCompile Include="Game\Scenes\TitleScene.cpp" />
-    <ClCompile Include="Game\Scenes\TutorialScene.cpp" />
+    <ClCompile Include="Game\Scenes\TutorialScene\GlassCase.cpp" />
+    <ClCompile Include="Game\Scenes\TutorialScene\TutorialScene.cpp" />
     <ClCompile Include="Game\Stage\OneWayPlatform.cpp" />
     <ClCompile Include="Game\UI\HpIconEffect.cpp" />
     <ClCompile Include="Game\UI\PlayerHpUI.cpp" />
@@ -221,7 +222,8 @@
     <ClInclude Include="Game\Scenes\SceneID.h" />
     <ClInclude Include="Game\Scenes\SceneManager.h" />
     <ClInclude Include="Game\Scenes\TitleScene.h" />
-    <ClInclude Include="Game\Scenes\TutorialScene.h" />
+    <ClInclude Include="Game\Scenes\TutorialScene\GlassCase.h" />
+    <ClInclude Include="Game\Scenes\TutorialScene\TutorialScene.h" />
     <ClInclude Include="Game\Stage\OneWayPlatform.h" />
     <ClInclude Include="Game\UI\HpIconEffect.h" />
     <ClInclude Include="Game\UI\PlayerHpUI.h" />

@@ -48,6 +48,7 @@ namespace sora
 		{ GraphicsID::GlassNormal,     SORA_TEXTURE_DIR L"Glass/GlassNormal.png" },
 		{ GraphicsID::GlassCrackSmall, SORA_TEXTURE_DIR L"Glass/GlassCrackSmall.png" },
 		{ GraphicsID::GlassCrackLarge, SORA_TEXTURE_DIR L"Glass/GlassCrackLarge.png" },
+		{ GraphicsID::GlassFrame,      SORA_TEXTURE_DIR L"Glass/GlassFrame.png" },
 		// 足場よ
 		{ GraphicsID::OnewayPlatform, SORA_TEXTURE_DIR L"oneway_platform.png" },
 	};
@@ -92,6 +93,9 @@ namespace sora
 		{ AnimationID::TentacleBroken, SORA_TEXTURE_DIR L"OctopusBoss/TentacleBroken.png", 16, 4, 4, 128, 128 },
 		{ AnimationID::ChargeEffect,   SORA_TEXTURE_DIR L"OctopusBoss/charge_effect_sheet.png", 24, 6, 4, 355, 384 },
 		{ AnimationID::BeamEffect,     SORA_TEXTURE_DIR L"OctopusBoss/beam_sheet.png", 8, 4, 2, 256, 128 },
+
+		// ガラス割れる
+		{ AnimationID::GlassBreak,     SORA_TEXTURE_DIR L"Glass/GlassBreakSheet.png", 7, 7, 1, 384, 360 },
 	};
 
 
