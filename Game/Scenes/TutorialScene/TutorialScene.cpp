@@ -215,8 +215,6 @@ void TutorialScene::Finalize()
 /// </summary>
 void TutorialScene::DebugDraw()
 {
-    mylib::DrawStringAligned(Screen::CENTER_X, Screen::CENTER_Y, L"Tutorial Scene", mylib::StringAlign::Center, 50);
-
 #if defined(_DEBUG)
     DrawString(Screen::WIDTH - 120, Screen::HEIGHT - 30, L"Tutorial Scene", Colors::YELLOW);
 #endif

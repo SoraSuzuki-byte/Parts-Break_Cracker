@@ -90,6 +90,11 @@ namespace sora
     };
     enum class SeID : uint8_t
     {
+        //ガラスケース
+        GlassDamage,
+        GlassBreak,
+
+        // ビームボール
         BeamBallCharge,
         BeamBallFlying,
         BeamBallHit,

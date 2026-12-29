@@ -134,6 +134,13 @@ namespace sora
 	};
 	inline constexpr SeEntry SE_TABLE[] =
 	{
+		// ガラスケース
+		{ SeID::GlassDamage, SORA_SE_DIR L"glass_damage.mp3" },
+		{ SeID::GlassBreak,  SORA_SE_DIR L"glass_break.mp3" },
+
+
+
+		// ビームボール
 		{ SeID::BeamBallCharge, SORA_SE_DIR L"beam_ball_charge.wav" },
 		{ SeID::BeamBallFlying, SORA_SE_DIR L"beam_ball_flying.wav" },
 		{ SeID::BeamBallHit,    SORA_SE_DIR L"beam_ball_hit.wav" },

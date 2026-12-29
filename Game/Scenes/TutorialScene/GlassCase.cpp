@@ -93,9 +93,16 @@ void GlassCase::CheckAttack(const Player& player)
 
     if (IsBroken())
     {
+        // 割れた：破壊音を鳴らして、アニメーションを開始
+        m_gameContext.m_resourceManager.PlaySe(sora::SeID::GlassBreak, DX_PLAYTYPE_BACK);
         m_breakAnimator.Play(
             &m_gameContext.m_resourceManager.GetAnimationHandles(sora::AnimationID::GlassBreak),
             BREAK_FRAME_TIME, false);
+    }
+    else
+    {
+        // まだ割れない：ヒビが入る音
+        m_gameContext.m_resourceManager.PlaySe(sora::SeID::GlassDamage, DX_PLAYTYPE_BACK);
     }
 }
 
