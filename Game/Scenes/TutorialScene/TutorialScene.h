@@ -11,6 +11,7 @@
 #include <string>
 #include "Game/Scenes/IScene.h"
 #include "Game/Scenes/TutorialScene/GlassCase.h"
+#include "Game/Scenes/TutorialScene/SwitchDoor.h"
 #include "Game/Stage/OneWayPlatform.h"
 #include "Library/MyLib/MyLibTextWindow.h"
 
@@ -28,21 +29,25 @@ private:
     enum class Step
     {
         BreakGlass,     // ガラスを割る
-        GlassBroken,    // ガラスが割れた後
+        GlassBroken,    // 「割れた」の表示中
+        HitSwitch,      // ビームボールでスイッチを押す
+        ExitDoor,       // 扉の先へ進む
+        Finished,       // 終了（シーン遷移待ち）
     };
-
-    static constexpr int GLASS_HITS_TO_BREAK = 3;  // 割れるまでの攻撃回数
 
     // ゲームコンテキスト
     GameContext& m_gameContext;
 
-    //// シーンで保持するオブジェクト
+    // Playerオブジェクト
     std::unique_ptr<Player> m_player;
     
     // ガラスケース
     GlassCase m_glass;
 
-    // 足場クラスのインスタンス
+    // スイッチドア
+    SwitchDoor m_switchDoor;
+
+    // 足場
     OneWayPlatform m_oneWay; 
 
 
@@ -52,6 +57,7 @@ private:
     std::optional<std::wstring> m_nextMessage;  // 閉じ終わったら表示する文章
 
     Step m_step = Step::BreakGlass;
+    float m_messageTimer = 0.0f;  // 「割れた」を表示している時間
     int m_fontHandle = -1; // チュートリアル文章用フォント
 public:
     // コンストラクタ / デストラクタ
@@ -66,6 +72,7 @@ public:
     virtual void DebugDraw() override;
 
 private:
+    void UpdateStep(SceneManager& sceneManager, float elapsedTime);
     void ChangeMessage(const std::wstring& message);
     void UpdateTextWindow(float elapsedTime);
     void OpenTextWindow(const std::wstring& message);

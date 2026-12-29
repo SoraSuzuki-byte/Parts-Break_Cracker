@@ -169,6 +169,9 @@ public:
 	// 当たり判定用（ビームボールを取得）
 	const BeamBall& GetBeamBall() const { return m_beamBall; } 
 
+	// ビームボール変数を取得
+	BeamBall& GetBeamBall() { return m_beamBall; }
+
 	// ビームボールが当たったか？
 	void OnBeamBallHit() { m_beamBall.OnHit(); }
 

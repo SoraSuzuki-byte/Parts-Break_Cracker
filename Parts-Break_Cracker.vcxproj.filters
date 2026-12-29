@@ -219,6 +219,9 @@
     <ClCompile Include="Game\Scenes\TutorialScene\GlassCase.cpp">
       <Filter>Game\Scenes\TutorialScene</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Scenes\TutorialScene\SwitchDoor.cpp">
+      <Filter>Game\Scenes\TutorialScene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -383,6 +386,9 @@
       <Filter>Game\Scenes\TutorialScene</Filter>
     </ClInclude>
     <ClInclude Include="Game\Scenes\TutorialScene\GlassCase.h">
+      <Filter>Game\Scenes\TutorialScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Scenes\TutorialScene\SwitchDoor.h">
       <Filter>Game\Scenes\TutorialScene</Filter>
     </ClInclude>
   </ItemGroup>

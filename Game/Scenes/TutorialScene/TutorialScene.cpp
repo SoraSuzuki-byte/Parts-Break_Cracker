@@ -24,6 +24,13 @@
 namespace
 {
     constexpr float GLASS_CENTER_POS_X = 200.0f;  // ガラスケースの位置
+
+    // スイッチと扉の位置（ステージに合わせて調整する）
+    constexpr float SWITCH_X = Screen::WIDTH - 100.0f;
+    constexpr float SWITCH_PLATFORM_Y = GameConstants::GROUND_Y - 200.0f;  // 撃つ足場の上面
+    constexpr float DOOR_X = Screen::WIDTH - 100.0f;
+
+    constexpr float BROKEN_MESSAGE_TIME = 3.0f;  // 「割れた」を表示する秒数
 }
 
 // ウィンドウの文字
@@ -37,6 +44,12 @@ namespace
         L"Spaceキーを押して 攻撃をしよう！";
     const wchar_t* const MESSAGE_BROKEN =
         L"ガラスが割れた！";
+    const wchar_t* const MESSAGE_SWITCH =
+        L"スイッチを作動させるには...\n"
+        L"足場の上で Spaceキーを\"長押し\"してみよう";
+    const wchar_t* const MESSAGE_DOOR =
+        L"扉が開いた！\n"
+        L"先へ進もう";
 
     // テキストウィンドウの見た目の設定
     mylib::TextWindowConfig MakeTextWindowConfig(int fontHandle)
@@ -115,10 +128,16 @@ void TutorialScene::Initialize()
 
     m_step = Step::BreakGlass;
     m_nextMessage.reset();
+    m_messageTimer = 0.0f;
 
     m_player->Initialize();
 
     m_glass.Initialize(GLASS_CENTER_POS_X);
+
+    // スイッチは、足場から撃ったビームボールが通る高さに置く
+    m_switchDoor.Initialize(
+        { SWITCH_X, SWITCH_PLATFORM_Y - PlayerConstants::BODY_RADIUS },
+        { DOOR_X, GameConstants::GROUND_Y });
 
     OpenTextWindow(MESSAGE_GLASS);
 
@@ -149,14 +168,11 @@ void TutorialScene::Update(SceneManager& sceneManager, float elapsedTime, int ke
     m_player->Update(elapsedTime, keyCondition, keyTrigger);
     // 足場とPlayerの当たり判定
     UpdateOneWayPlatform();
-
     m_glass.Update(*m_player, elapsedTime);
+    m_switchDoor.Update(*m_player);
 
-    // 割れた瞬間に、次の段階へ進める
-    if (m_step == Step::BreakGlass && m_glass.IsBroken()) {
-        m_step = Step::GlassBroken;
-        ChangeMessage(MESSAGE_BROKEN);
-    }
+    // ステップの進行
+    UpdateStep(sceneManager, elapsedTime);
 
     // テキストウィンドウの更新
     UpdateTextWindow(elapsedTime);
@@ -171,7 +187,9 @@ void TutorialScene::Render()
     const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgTutorial);
     DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle, TRUE);
 
+    m_switchDoor.Render();
     m_player->Render();
+
     // 足場を描画
     const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatformTutorial);
     m_oneWay.Render(op_Gh);
@@ -203,6 +221,57 @@ void TutorialScene::DebugDraw()
 #endif
 }
 
+
+
+
+
+/// <summary>
+/// チュートリアルの進行
+/// </summary>
+void TutorialScene::UpdateStep(SceneManager& sceneManager, float elapsedTime)
+{
+    // スイッチは、案内の表示を待たずに押されても進める
+    if (m_switchDoor.IsOpen() && (m_step == Step::GlassBroken || m_step == Step::HitSwitch))
+    {
+        m_step = Step::ExitDoor;
+        ChangeMessage(MESSAGE_DOOR);
+    }
+
+    switch (m_step)
+    {
+    case Step::BreakGlass:
+        if (m_glass.IsBroken())
+        {
+            m_step = Step::GlassBroken;
+            ChangeMessage(MESSAGE_BROKEN);
+        }
+        break;
+
+    case Step::GlassBroken:
+        // ウィンドウが「割れた」に切り替わってから時間を数える
+        if (m_nextMessage) break;
+
+        m_messageTimer += elapsedTime;
+        if (m_messageTimer >= BROKEN_MESSAGE_TIME)
+        {
+            m_step = Step::HitSwitch;
+            ChangeMessage(MESSAGE_SWITCH);
+        }
+        break;
+
+    case Step::ExitDoor:
+        if (m_switchDoor.IsPassed(*m_player))
+        {
+            m_step = Step::Finished;
+            sceneManager.RequestNextSceneID(SceneID::TitleSceneID);
+        }
+        break;
+
+    case Step::HitSwitch:
+    case Step::Finished:
+        break;
+    }
+}
 
 
 

@@ -67,8 +67,6 @@ public:
 	float    GetRadius() const;
 
 
-
-
 	// リソースマネージャーのポインタをセット
 	void SetResourceManager(const ResourceManager* resourceManager) { m_resourceManager = resourceManager; }
 };
