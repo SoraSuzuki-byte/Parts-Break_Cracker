@@ -94,6 +94,8 @@ namespace sora
         GlassDamage,
         GlassBreak,
 
+        // スライムアタック（近接）
+        SlimeAttack,
         // ビームボール
         BeamBallCharge,
         BeamBallFlying,

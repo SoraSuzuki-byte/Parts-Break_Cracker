@@ -138,7 +138,8 @@ namespace sora
 		{ SeID::GlassDamage, SORA_SE_DIR L"glass_damage.mp3" },
 		{ SeID::GlassBreak,  SORA_SE_DIR L"glass_break.mp3" },
 
-
+		// スライムアタック（近接）
+		{ SeID::SlimeAttack, SORA_SE_DIR L"slime_attack.mp3" },
 
 		// ビームボール
 		{ SeID::BeamBallCharge, SORA_SE_DIR L"beam_ball_charge.wav" },

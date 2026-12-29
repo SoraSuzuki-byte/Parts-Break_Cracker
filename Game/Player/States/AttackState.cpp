@@ -26,6 +26,9 @@ void AttackState::Enter(Player& player)
 {
 	m_timer = PlayerConstants::ATTACK_TIME;
 
+	// 攻撃SEを再生
+	player.GetResourceManager().PlaySe(sora::SeID::SlimeAttack, DX_PLAYTYPE_BACK);
+
 	// 攻撃中は左右移動させない
 	player.SetVelocityX(0.0f);
 
