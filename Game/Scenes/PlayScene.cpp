@@ -112,6 +112,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
         if (dealsDamage)
         {
             m_player->TakeDamage(1);
+            m_gameContext.m_resourceManager.PlaySe(sora::SeID::PlayerDamaged, DX_PLAYTYPE_BACK);
         }
     }
 

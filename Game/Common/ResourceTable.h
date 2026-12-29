@@ -140,11 +140,13 @@ namespace sora
 
 		// スライムアタック（近接）
 		{ SeID::SlimeAttack, SORA_SE_DIR L"slime_attack.mp3" },
-
 		// ビームボール
 		{ SeID::BeamBallCharge, SORA_SE_DIR L"beam_ball_charge.wav" },
 		{ SeID::BeamBallFlying, SORA_SE_DIR L"beam_ball_flying.wav" },
 		{ SeID::BeamBallHit,    SORA_SE_DIR L"beam_ball_hit.wav" },
+
+		// Playerの被ダメージ音
+		{ SeID::PlayerDamaged, SORA_SE_DIR L"player_damaged.mp3" },
 
 		// タコの部位破壊音
 		{ SeID::PartBreakOctopus,    SORA_SE_DIR L"part_break_octopus.mp3" },

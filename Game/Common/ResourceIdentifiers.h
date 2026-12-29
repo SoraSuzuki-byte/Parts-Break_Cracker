@@ -100,6 +100,8 @@ namespace sora
         BeamBallCharge,
         BeamBallFlying,
         BeamBallHit,
+        // Playerの被ダメージ音
+        PlayerDamaged,
 
         // タコの部位破壊音
         PartBreakOctopus
