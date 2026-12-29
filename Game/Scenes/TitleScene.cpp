@@ -143,8 +143,6 @@ void TitleScene::Render()
 
         const int glitchCenterX = Screen::CENTER_X;
         const int glitchCenterY = Screen::CENTER_Y;
-        const int boxHalfWidth = 280; // 文字サイズ50に合わせて少し広め
-        const int boxHalfHeight = 36;
 
         if (label != nullptr && !isDropout)
         {
@@ -161,14 +159,26 @@ void TitleScene::Render()
 
         const float progress = m_enterHoldTime / EnterConfirmDuration;
         // Enter長押し中はチラつき文字の周囲に白い枠を描画
-        if (progress > 0.0f)
+        if (progress > 0.0f && label != nullptr)
         {
+            constexpr int fontSize = 70;  // 上の文字描画と同じサイズ
+            constexpr int paddingX = 24;  // 左右の余白
+            constexpr int paddingY = 12;  // 上下の余白
+
+            // 文字の幅を測る
+            const int oldFontSize = GetFontSize();
+            SetFontSize(fontSize);
+            const int textWidth = GetDrawStringWidth(label, static_cast<int>(wcslen(label)));
+            SetFontSize(oldFontSize);
+
             const int ghostOffsetX = (!isDropout && isGhost) ? 3 : 0;
+            const int centerX = glitchCenterX + ghostOffsetX;
+
             DrawProgressBorder(
-                glitchCenterX + ghostOffsetX - boxHalfWidth,
-                glitchCenterY - boxHalfHeight,
-                glitchCenterX + ghostOffsetX + boxHalfWidth,
-                glitchCenterY + boxHalfHeight,
+                centerX - textWidth / 2 - paddingX,          // 左
+                glitchCenterY - paddingY,                    // 上
+                centerX + textWidth / 2 + paddingX,          // 右
+                glitchCenterY + fontSize + paddingY,         // 下
                 progress);
         }
     }
@@ -182,6 +192,10 @@ void TitleScene::Finalize()
 }
 
 /// <summary>
+/// 
+/// 
+/// 
+/// 
 /// デバッグ表示
 /// </summary>
 void TitleScene::DebugDraw()

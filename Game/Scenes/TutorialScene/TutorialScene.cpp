@@ -26,8 +26,8 @@ namespace
     constexpr float GLASS_CENTER_POS_X = 200.0f;  // ガラスケースの位置
 
     // スイッチと扉の位置（ステージに合わせて調整する）
-    constexpr float SWITCH_X = Screen::WIDTH - 100.0f;
-    constexpr float SWITCH_PLATFORM_Y = GameConstants::GROUND_Y - 200.0f;  // 撃つ足場の上面
+    constexpr float SWITCH_X = Screen::WIDTH - 20.0f;
+    constexpr float SWITCH_PLATFORM_Y = GameConstants::GROUND_Y - 230.0f;  // 撃つ足場の上面
     constexpr float DOOR_X = Screen::WIDTH - 100.0f;
 
     constexpr float BROKEN_MESSAGE_TIME = 3.0f;  // 「割れた」を表示する秒数
@@ -99,6 +99,7 @@ namespace
 TutorialScene::TutorialScene(GameContext& gameContext)
     : m_gameContext{ gameContext }
     , m_glass{ gameContext }
+    , m_switchDoor{ gameContext }
 {
     m_player = std::make_unique<Player>(gameContext);
 

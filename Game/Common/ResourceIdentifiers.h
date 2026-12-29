@@ -39,6 +39,13 @@ namespace sora
         GlassCrackLarge,
         GlassFrame,
 
+        // スイッチ
+        SwitchOff,
+        SwitchOn,
+        // ドア
+        DoorClosed,
+        DoorOpen,
+
         // 足場よ
         OnewayPlatformTutorial,
         OnewayPlatform,

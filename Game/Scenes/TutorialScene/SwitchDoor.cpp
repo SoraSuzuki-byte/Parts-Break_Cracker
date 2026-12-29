@@ -8,6 +8,7 @@
 #include "pch.h"
 #include "SwitchDoor.h"
 
+#include "Game/Common/GameContext.h"
 #include "Game/Player/Player.h"
 #include "Library/MyLib/MyLibCircleCollision.h"
 
@@ -17,6 +18,11 @@ namespace
 
     constexpr float DOOR_HALF_WIDTH = 50.0f;
     constexpr float DOOR_HEIGHT = 200.0f;
+}
+
+SwitchDoor::SwitchDoor(GameContext& gameContext)
+    : m_gameContext{ gameContext }
+{
 }
 
 void SwitchDoor::Initialize(const Vector2D& switchPosition, const Vector2D& doorBottomCenter)
@@ -69,18 +75,33 @@ bool SwitchDoor::IsPassed(const Player& player) const
     return m_isOpen && isReached && isDoorHeight;
 }
 
-// 画像ができるまでの仮表示
 void SwitchDoor::Render() const
 {
-    // スイッチ（OFF:赤、ON:緑）
-    const unsigned int switchColor = m_isOpen ? GetColor(80, 255, 120) : GetColor(255, 80, 80);
-    DrawCircle(static_cast<int>(m_switchPosition.x), static_cast<int>(m_switchPosition.y),
-        static_cast<int>(SWITCH_RADIUS), switchColor, TRUE);
+    RenderSwitch();
+    RenderDoor();
+}
 
-    // 扉（閉:塗りつぶし、開:枠だけ）
-    DrawBox(static_cast<int>(m_doorBottomCenter.x - DOOR_HALF_WIDTH),
-        static_cast<int>(m_doorBottomCenter.y - DOOR_HEIGHT),
-        static_cast<int>(m_doorBottomCenter.x + DOOR_HALF_WIDTH),
-        static_cast<int>(m_doorBottomCenter.y),
-        GetColor(160, 110, 60), m_isOpen ? FALSE : TRUE);
+// スイッチは画像の中心を、当たり判定の中心に合わせる
+void SwitchDoor::RenderSwitch() const
+{
+    const int handle = m_gameContext.m_resourceManager.GetGraphicsHandle(
+        m_isOpen ? sora::GraphicsID::SwitchOn : sora::GraphicsID::SwitchOff);
+
+    DrawRotaGraph(static_cast<int>(m_switchPosition.x), static_cast<int>(m_switchPosition.y),
+        1.0, 0.0, handle, TRUE);
+}
+
+// 扉は画像の下端を、床に合わせる
+void SwitchDoor::RenderDoor() const
+{
+    const int handle = m_gameContext.m_resourceManager.GetGraphicsHandle(
+        m_isOpen ? sora::GraphicsID::DoorOpen : sora::GraphicsID::DoorClosed);
+
+    int width = 0;
+    int height = 0;
+    if (GetGraphSize(handle, &width, &height) == -1) return;
+
+    DrawGraph(static_cast<int>(m_doorBottomCenter.x) - width / 2,
+        static_cast<int>(m_doorBottomCenter.y) - height,
+        handle, TRUE);
 }

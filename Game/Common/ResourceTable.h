@@ -49,6 +49,12 @@ namespace sora
 		{ GraphicsID::GlassCrackSmall, SORA_TEXTURE_DIR L"Glass/GlassCrackSmall.png" },
 		{ GraphicsID::GlassCrackLarge, SORA_TEXTURE_DIR L"Glass/GlassCrackLarge.png" },
 		{ GraphicsID::GlassFrame,      SORA_TEXTURE_DIR L"Glass/GlassFrame.png" },
+		// スイッチ
+		{ GraphicsID::SwitchOff,      SORA_TEXTURE_DIR L"SwitchOff.png" },
+		{ GraphicsID::SwitchOn,       SORA_TEXTURE_DIR L"SwitchOn.png" },
+		// ドア
+		{ GraphicsID::DoorClosed,      SORA_TEXTURE_DIR L"DoorClosed.png" },
+		{ GraphicsID::DoorOpen,      SORA_TEXTURE_DIR L"DoorOpen.png" },
 		// 足場よ
 		{ GraphicsID::OnewayPlatformTutorial, SORA_TEXTURE_DIR L"oneway_platform_Tutorial.png" },
 		{ GraphicsID::OnewayPlatform,         SORA_TEXTURE_DIR L"oneway_platform.png" },

@@ -6,11 +6,26 @@
 */
 #pragma once
 
+struct GameContext;
 class Player;
 
 class SwitchDoor final
 {
+private:
+    void CheckSwitch(Player& player);
+    void BlockPlayer(Player& player) const;
+    void RenderSwitch() const;
+    void RenderDoor() const;
+
+    GameContext& m_gameContext;
+
+    Vector2D m_switchPosition{};
+    Vector2D m_doorBottomCenter{};
+    bool m_isOpen = false;  // スイッチが押されると true
+
 public:
+    explicit SwitchDoor(GameContext& gameContext);
+
     void Initialize(const Vector2D& switchPosition, const Vector2D& doorBottomCenter);
 
     // ビームボールの命中判定と、閉じた扉の押し戻し
@@ -22,12 +37,4 @@ public:
 
     // 開いた扉の先へプレイヤーが進んだか
     bool IsPassed(const Player& player) const;
-
-private:
-    void CheckSwitch(Player& player);
-    void BlockPlayer(Player& player) const;
-
-    Vector2D m_switchPosition{};
-    Vector2D m_doorBottomCenter{};
-    bool m_isOpen = false;  // スイッチが押されると true
 };
