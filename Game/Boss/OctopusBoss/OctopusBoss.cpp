@@ -482,6 +482,15 @@ void OctopusBoss::OnSegmentBroken()
 	ReduceHp(DAMAGE_PER_SEGMENT);
 }
 
+/// <summary>
+/// HPが減ったときの処理
+/// </summary>
+void OctopusBoss::OnHpReduced()
+{
+	m_gameContext.m_resourceManager.PlaySe(sora::SeID::PartBreakOctopus, DX_PLAYTYPE_BACK);
+
+}
+
 
 
 

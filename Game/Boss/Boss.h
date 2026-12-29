@@ -60,6 +60,9 @@ public:
 	void RenderHpBar(const ResourceManager& resources) const;
 	// Hpのリセット
 	void ResetHp();
+
+	// HPが減ったときにする処理
+	virtual void OnHpReduced() {};
 #pragma endregion
 
 protected:

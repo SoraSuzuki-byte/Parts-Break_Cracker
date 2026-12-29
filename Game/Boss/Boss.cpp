@@ -48,6 +48,9 @@ void Boss::ReduceHp(int amount)
 
 	m_hp = (amount < m_hp) ? m_hp - amount : 0;
 	m_hpBar.OnDamaged(static_cast<float>(m_hp) / static_cast<float>(m_maxHp));
+
+	// Hpが減った時にしたい処理
+	OnHpReduced();
 }
 
 

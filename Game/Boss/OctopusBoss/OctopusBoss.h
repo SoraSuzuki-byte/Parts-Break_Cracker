@@ -113,6 +113,9 @@ public:
 	// 部位が1つ壊れたときに呼ばれる）
 	void OnSegmentBroken() override;
 
+	// HPが減ったときの処理
+	void OnHpReduced() override;
+
 #pragma endregion
 
 
