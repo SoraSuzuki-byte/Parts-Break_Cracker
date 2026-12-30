@@ -60,7 +60,7 @@ void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
     if (m_currentScene && m_currentScene->CanPause())
     {
         // ポーズメニューを更新
-        m_pauseMenu.Update(keyTrigger);
+        m_pauseMenu.Update(elapsedTime, keyTrigger);
         //（アクティブ中はシーンを止める）
         if (m_pauseMenu.IsActive()) return;// 早期リターン----------
     }
