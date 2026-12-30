@@ -57,10 +57,20 @@ void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
     if (m_fade.IsFading()) return;// 早期リターン-------------------
 
     // ポーズできるシーンなら
-    if (m_currentScene && m_currentScene->CanPause())
+    if (m_currentScene &&
+        m_currentScene->CanPause())
     {
-        // ポーズメニューを更新
+        // ポーズメニューの更新
         m_pauseMenu.Update(elapsedTime, keyTrigger);
+
+        // タイトルに戻るなら
+        if (m_pauseMenu.IsTitleRequested())
+        {
+            RequestNextSceneID(SceneID::TitleSceneID);
+            m_fade.StartOut();
+            return;
+        }
+
         //（アクティブ中はシーンを止める）
         if (m_pauseMenu.IsActive()) return;// 早期リターン----------
     }
@@ -126,6 +136,7 @@ void SceneManager::DebugDraw()
 /// <param name="sceneID">変更したいシーンのID</param>
 void SceneManager::ChangeScene(SceneID sceneID)
 {
+    m_pauseMenu.Reset();
     DeleteScene();
     CreateScene(sceneID);
 }

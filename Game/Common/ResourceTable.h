@@ -138,6 +138,14 @@ namespace sora
 	};
 	inline constexpr SeEntry SE_TABLE[] =
 	{
+		// 決定音
+		{ SeID::Decide, SORA_SE_DIR L"decide.mp3" },
+
+		// ポーズした時・キャンセル時
+		{ SeID::Pause, SORA_SE_DIR L"pause.mp3" },
+		// ポーズメニューのゲージ
+		{ SeID::PauseGauge, SORA_SE_DIR L"pause_gauge.mp3" },
+
 		// ガラスケース
 		{ SeID::GlassDamage, SORA_SE_DIR L"glass_damage.mp3" },
 		{ SeID::GlassBreak,  SORA_SE_DIR L"glass_break.mp3" },

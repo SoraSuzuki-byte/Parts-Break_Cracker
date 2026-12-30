@@ -94,6 +94,14 @@ namespace sora
     };
     enum class SeID : uint8_t
     {
+        // 決定音
+        Decide,
+
+        // ポーズした時・キャンセル時
+        Pause,
+        // ポーズメニューのゲージ
+        PauseGauge,
+
         //ガラスケース
         GlassDamage,
         GlassBreak,
