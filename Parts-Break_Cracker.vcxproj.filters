@@ -225,6 +225,9 @@
     <ClCompile Include="Game\Scenes\Fade.cpp">
       <Filter>Game\Scenes</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Common\PauseMenu.cpp">
+      <Filter>Game\Common</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -396,6 +399,9 @@
     </ClInclude>
     <ClInclude Include="Game\Scenes\Fade.h">
       <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Common\PauseMenu.h">
+      <Filter>Game\Common</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

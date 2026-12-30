@@ -11,6 +11,7 @@
 #include "IScene.h"
 #include "Fade.h"
 #include "Game/Common/BattleResult.h"
+#include "Game/Common/PauseMenu.h"
 // 前方宣言 =================================================================
 struct GameContext;
 
@@ -18,39 +19,11 @@ struct GameContext;
 
 class SceneManager
 {
-// 公開する定数や列挙型の宣言 ---------------------------------------
-    public:
-
-// 隠蔽する定数や列挙型の宣言 ---------------------------------------
-    private:
-
-
-// データメンバの宣言 -----------------------------------------------
-private:
-    // リクエストされたシーン
-    SceneID m_requedtedSceneID{ SceneID::NoneID };
-
-    // 現在のシーン
-    std::unique_ptr<IScene> m_currentScene{ nullptr };
-
-
-    // 戦闘結果
-    BattleResult m_battleResult = BattleResult::None;
-
-    // ゲームコンテキスト
-    GameContext& m_gameContext;
-
-    // フェードの
-    Fade m_fade;
-
-
     // メンバ関数の宣言 -------------------------------------------------
 public:
     // コンストラクタ / デストラクタ
     explicit SceneManager(GameContext& gameContext);
-    ~SceneManager() = default;
-
-    
+    ~SceneManager() = default;    
 
 // 操作
 public:
@@ -76,11 +49,41 @@ public:
     void SetBattleResult(BattleResult result) { m_battleResult = result; }
     BattleResult GetBattleResult() const { return m_battleResult; }
 
-
-// 内部実装
+// 内部実装------------------------------------------------------------
 private:
     // シーンの変更、生成、破棄
     void ChangeScene(SceneID sceneID);
     void CreateScene(SceneID sceneID);
     void DeleteScene();
+
+
+
+    // 公開する定数や列挙型の宣言 ---------------------------------------
+public:
+
+    // 隠蔽する定数や列挙型の宣言 ---------------------------------------
+private:
+
+
+    // データメンバの宣言 -----------------------------------------------
+private:
+    // ゲームコンテキスト
+    GameContext& m_gameContext;
+    // ポーズメニューの インスタンス
+    PauseMenu m_pauseMenu;
+
+    // フェードの インスタンス
+    Fade m_fade;
+
+    // リクエストされたシーン
+    SceneID m_requedtedSceneID{ SceneID::NoneID };
+
+    // 現在のシーン
+    std::unique_ptr<IScene> m_currentScene{ nullptr };
+
+    // 戦闘結果
+    BattleResult m_battleResult = BattleResult::None;
+
+
+
 };

@@ -91,8 +91,10 @@ void TitleScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCo
 /// </summary>
 void TitleScene::Render()
 {
-    const int graphicsHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgTitle);
-    //DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle, TRUE);
+    const int graphicsHandle_Bg = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgTitle);
+    //DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle_Bg, TRUE);
+    const int graphicsHandle_Logo = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::Logo);
+    DrawRotaGraph(Screen::WIDTH / 2, (Screen::HEIGHT - 600) / 2, 1.0, 0.0, graphicsHandle_Logo, TRUE);
 
 
     const wchar_t* labels[] = {

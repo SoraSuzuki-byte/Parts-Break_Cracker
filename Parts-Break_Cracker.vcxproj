@@ -154,6 +154,7 @@
     <ClCompile Include="Game\Boss\States\PartNormalState.cpp" />
     <ClCompile Include="Game\Common\Animator.cpp" />
     <ClCompile Include="Game\Common\InputManager.cpp" />
+    <ClCompile Include="Game\Common\PauseMenu.cpp" />
     <ClCompile Include="Game\Common\ResourceManager.cpp" />
     <ClCompile Include="Game\Player\BeamBall.cpp" />
     <ClCompile Include="Game\Player\Player.cpp" />
@@ -203,6 +204,7 @@
     <ClInclude Include="Game\Common\BattleResult.h" />
     <ClInclude Include="Game\Common\GameContext.h" />
     <ClInclude Include="Game\Common\InputManager.h" />
+    <ClInclude Include="Game\Common\PauseMenu.h" />
     <ClInclude Include="Game\Common\ResourceIdentifiers.h" />
     <ClInclude Include="Game\Common\ResourceManager.h" />
     <ClInclude Include="Game\Common\ResourceTable.h" />

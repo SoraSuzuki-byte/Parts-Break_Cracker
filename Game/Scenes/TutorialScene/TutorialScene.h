@@ -24,41 +24,6 @@ class Player;
 class TutorialScene final
     : public IScene
 {
-private:
-    // チュートリアルの進行段階
-    enum class Step
-    {
-        BreakGlass,     // ガラスを割る
-        GlassBroken,    // 「割れた」の表示中
-        HitSwitch,      // ビームボールでスイッチを押す
-        ExitDoor,       // 扉の先へ進む
-        Finished,       // 終了（シーン遷移待ち）
-    };
-
-    // ゲームコンテキスト
-    GameContext& m_gameContext;
-
-    // Playerオブジェクト
-    std::unique_ptr<Player> m_player;
-    
-    // ガラスケース
-    GlassCase m_glass;
-
-    // スイッチドア
-    SwitchDoor m_switchDoor;
-
-    // 足場
-    OneWayPlatform m_oneWay; 
-
-
-
-    // テキストウィンドウ（上部横長・高速文字送り＆消去・左右中央収縮）
-    mylib::TextWindow m_textWindow;
-    std::optional<std::wstring> m_nextMessage;  // 閉じ終わったら表示する文章
-
-    Step m_step = Step::BreakGlass;
-    float m_messageTimer = 0.0f;  // 「割れた」を表示している時間
-    int m_fontHandle = -1; // チュートリアル文章用フォント
 public:
     // コンストラクタ / デストラクタ
     explicit TutorialScene(GameContext& gameContext);
@@ -81,5 +46,42 @@ private:
     /// Playerと足場の当たり判定
     /// </summary>
     void UpdateOneWayPlatform();
+
+
+private:
+    // チュートリアルの進行段階
+    enum class Step
+    {
+        BreakGlass,     // ガラスを割る
+        GlassBroken,    // 「割れた」の表示中
+        HitSwitch,      // ビームボールでスイッチを押す
+        ExitDoor,       // 扉の先へ進む
+        Finished,       // 終了（シーン遷移待ち）
+    };
+
+    // ゲームコンテキスト
+    GameContext& m_gameContext;
+
+    // Playerオブジェクト
+    std::unique_ptr<Player> m_player;
+
+    // ガラスケース
+    GlassCase m_glass;
+
+    // スイッチドア
+    SwitchDoor m_switchDoor;
+
+    // 足場
+    OneWayPlatform m_oneWay;
+
+
+    // テキストウィンドウ（上部横長・高速文字送り＆消去・左右中央収縮）
+    mylib::TextWindow m_textWindow;
+    std::optional<std::wstring> m_nextMessage;  // 閉じ終わったら表示する文章
+
+    Step m_step = Step::BreakGlass;
+    float m_messageTimer = 0.0f;  // 「割れた」を表示している時間
+    int m_fontHandle = -1; // チュートリアル文章用フォント
+
 
 };

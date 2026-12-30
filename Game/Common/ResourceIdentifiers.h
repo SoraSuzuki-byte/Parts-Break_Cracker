@@ -18,6 +18,10 @@ namespace sora
         BgWin,
         BgLose,
         BgStage02,
+        // ロゴ
+        Logo,
+        // ポーズ画面
+        Pause,
         // スライムのHP
         IconHpMax,
         IconHpHalf,

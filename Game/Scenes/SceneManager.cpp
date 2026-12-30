@@ -19,6 +19,7 @@
 /// <param name="gameContext">ゲームコンテキスト</param>
 SceneManager::SceneManager(GameContext& gameContext)
     : m_gameContext{ gameContext }
+    , m_pauseMenu{ gameContext }
 {
 }
 
@@ -38,6 +39,7 @@ void SceneManager::Initialize()
 /// </summary>
 void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
 {
+    // フェードの更新（ポーズよりも優先）
     m_fade.Update(elapsedTime);
 
     // 真っ黒になったら、シーンを切り替える
@@ -52,7 +54,12 @@ void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
     }
 
     // フェード中は、シーンを止める
-    if (m_fade.IsFading()) return;
+    if (m_fade.IsFading()) return;// -----------------------------------
+
+    // ポーズメニューを更新
+    m_pauseMenu.Update(keyTrigger);
+    //（アクティブ中はシーンを止める）
+    if (m_pauseMenu.IsActive()) return;// ----------------------------
 
     // 現在のシーンを更新
     if (m_currentScene)
@@ -77,6 +84,9 @@ void SceneManager::Render()
         m_currentScene->Render();
         m_currentScene->DebugDraw();
     }
+    // ポーズメニューを描画
+    m_pauseMenu.Render();
+
     // フェードがあったら描画される
     m_fade.Render();
 }

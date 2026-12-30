@@ -1,8 +1,8 @@
 ﻿/*
-    @file   TitleScene.cpp
-    @brief  タイトルシーンクラス
+    @file   Fade.cpp
+    @brief  フェードクラス
     @author 鈴木蒼良
-    @date   2026年10月28日
+    @date   2026年12月30日
 */
 #include "pch.h"
 #include "Fade.h"
@@ -14,16 +14,6 @@ namespace
     constexpr float FADE_TIME = 0.5f;
     constexpr float MAX_DELTA_TIME = 1.0f / 30.0f;  // 読み込み直後の飛びを防ぐ
 }
-
-
-
-
-
-
-
-
-
-
 
 /// <summary>
 /// だんだん黒く

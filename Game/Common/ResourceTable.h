@@ -29,7 +29,11 @@ namespace sora
 		{ GraphicsID::BgWin,      SORA_TEXTURE_DIR L"bg_win.jpg" },
 		{ GraphicsID::BgLose,     SORA_TEXTURE_DIR L"bg_lose.jpg" },
 		{ GraphicsID::BgStage02,  SORA_TEXTURE_DIR L"bg_stage02.jpg" },
-		// スライムの
+		// ロゴ
+		{ GraphicsID::Logo,  SORA_TEXTURE_DIR L"Logo.png" },
+		// ポーズ画面
+		{ GraphicsID::Pause,  SORA_TEXTURE_DIR L"PauseImage.png" },
+		// スライムのHP
 		{ GraphicsID::IconHpMax,  SORA_TEXTURE_DIR L"hpIcon_max.png" },
 		{ GraphicsID::IconHpHalf, SORA_TEXTURE_DIR L"hpIcon_half.png" },
 		// BossのHP

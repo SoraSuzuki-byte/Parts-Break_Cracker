@@ -24,6 +24,9 @@ public:
     virtual void Render() = 0;
     virtual void Finalize() = 0;
     virtual void DebugDraw() = 0;
+
+    // このシーンでポーズできるか（それぞれシーンでoverrideして true を返す宣言をしない場合、falseを返すことにする）
+    virtual bool CanPause() const { return false; }// ← ここで純粋仮想関数じゃない関数を作っている
 };
 
 /*

@@ -1,5 +1,5 @@
 ﻿/*
-    @file   TitleScene.h
+    @file   Fade.h
     @brief  フェードクラス
     @author 鈴木蒼良
     @date   2026年12月30日

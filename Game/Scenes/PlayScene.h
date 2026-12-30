@@ -21,19 +21,6 @@ class Boss;
 
 class PlayScene final : public IScene
 {
-private:
-    // ゲームコンテキスト
-    GameContext& m_gameContext; // 初期化リストと順番を合わせるため 先に書く
-
-    // PlayerのHPアイコン
-    PlayerHpUI m_playerHpUI;
-
-    //// シーンで保持するオブジェクト
-    std::unique_ptr<Player> m_player;
-    std::unique_ptr<Boss>   m_boss; // ボスを基底クラスで保持
-    //CollisionManager m_collisionManager{};
-    OneWayPlatform m_oneWay; // 足場クラスのインスタンス
-
 public:
     // コンストラクタ / デストラクタ
     explicit PlayScene(GameContext& gameContext);
@@ -52,4 +39,19 @@ private:
     /// Playerと足場の当たり判定
     /// </summary>
     void UpdateOneWayPlatform();
+
+
+private:
+    // ゲームコンテキスト
+    GameContext& m_gameContext; // 初期化リストと順番を合わせるため 先に書く
+
+    // PlayerのHPアイコン
+    PlayerHpUI m_playerHpUI;
+
+    //// シーンで保持するオブジェクト
+    std::unique_ptr<Player> m_player;
+    std::unique_ptr<Boss>   m_boss; // ボスを基底クラスで保持
+    //CollisionManager m_collisionManager{};
+    OneWayPlatform m_oneWay; // 足場クラスのインスタンス
+
 };
