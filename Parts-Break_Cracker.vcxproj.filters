@@ -228,6 +228,9 @@
     <ClCompile Include="Game\Common\PauseMenu.cpp">
       <Filter>Game\Common</Filter>
     </ClCompile>
+    <ClCompile Include="Library\MyLib\MyLibDrawProgressBorder.cpp">
+      <Filter>Library\MyLib</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -402,6 +405,12 @@
     </ClInclude>
     <ClInclude Include="Game\Common\PauseMenu.h">
       <Filter>Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Common\BossID.h">
+      <Filter>Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Library\MyLib\MyLibDrawProgressBorder.h">
+      <Filter>Library\MyLib</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

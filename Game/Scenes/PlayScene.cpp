@@ -21,8 +21,9 @@
 /// コンストラクタ
 /// </summary>
 /// <param name="gameContext">ゲームコンテキスト</param>
-PlayScene::PlayScene(GameContext& gameContext)
+PlayScene::PlayScene(GameContext& gameContext, BossID bossID)
     : m_gameContext{ gameContext }
+    , m_bossID{ bossID }
     , m_playerHpUI{ gameContext.m_resourceManager }
 {
     m_player = std::make_unique<Player>(gameContext);
@@ -50,7 +51,8 @@ void PlayScene::Initialize()
     }
 
     // ボスの生成・初期化
-    m_boss = std::make_unique<OctopusBoss>(m_gameContext);
+    m_boss = CreateBoss();
+    m_boss->Initialize();
 }
 
 
@@ -234,5 +236,35 @@ void PlayScene::UpdateOneWayPlatform()
     if (landingY)
     {
         m_player->LandOn(*landingY);
+    }
+}
+
+
+
+/// <summary>
+/// 選択中のボスIDに応じてBossを生成する
+/// </summary>
+/// <returns>生成したボスの所有権を持つ unique_ptr</returns> 
+std::unique_ptr<Boss> PlayScene::CreateBoss() const
+{
+    switch (m_bossID)
+    {
+        //case BossID::Tank:
+        //{
+        //    return std::make_unique<TankBoss>(m_gameContext);
+        //}
+        case BossID::Octopus:
+        {
+            return std::make_unique<OctopusBoss>(m_gameContext);
+        }
+        //case BossID::Wyrm:
+        //{
+        //    return std::make_unique<WyrmBoss>(m_gameContext);
+        //}
+
+
+        default:
+            assert(!"PlayScene::CreateBoss::未実装のボスです");
+            return nullptr;
     }
 }

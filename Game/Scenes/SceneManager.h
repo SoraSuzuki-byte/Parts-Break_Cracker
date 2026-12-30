@@ -11,6 +11,7 @@
 #include "IScene.h"
 #include "Fade.h"
 #include "Game/Common/BattleResult.h"
+#include "Game/Common/BossID.h"
 #include "Game/Common/PauseMenu.h"
 // 前方宣言 =================================================================
 struct GameContext;
@@ -45,9 +46,13 @@ public:
     // デバッグ表示
     void DebugDraw();
 
-	// 戦闘結果の取得・設定
+	// 戦闘結果をセット・ゲット
     void SetBattleResult(BattleResult result) { m_battleResult = result; }
     BattleResult GetBattleResult() const { return m_battleResult; }
+
+    // セレクトされたBossを セット・ゲット
+    void   SetSelectedBoss(BossID bossID) { m_selectedBoss = bossID; }
+    BossID GetSelectedBoss() const { return m_selectedBoss; }
 
 // 内部実装------------------------------------------------------------
 private:
@@ -84,6 +89,7 @@ private:
     // 戦闘結果
     BattleResult m_battleResult = BattleResult::None;
 
-
+    // セレクトされたBoss
+    BossID m_selectedBoss{ BossID::Octopus };
 
 };

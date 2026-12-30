@@ -177,6 +177,7 @@
     <ClCompile Include="Game\UI\HpIconEffect.cpp" />
     <ClCompile Include="Game\UI\PlayerHpUI.cpp" />
     <ClCompile Include="Library\MyLib\MyLibDrawGraph.cpp" />
+    <ClCompile Include="Library\MyLib\MyLibDrawProgressBorder.cpp" />
     <ClCompile Include="Library\MyLib\MyLibDrawString.cpp" />
     <ClCompile Include="Library\MyLib\MyLibTextWindow.cpp" />
     <ClCompile Include="pch.cpp">
@@ -202,6 +203,7 @@
     <ClInclude Include="Game\Boss\States\PartNormalState.h" />
     <ClInclude Include="Game\Common\Animator.h" />
     <ClInclude Include="Game\Common\BattleResult.h" />
+    <ClInclude Include="Game\Common\BossID.h" />
     <ClInclude Include="Game\Common\GameContext.h" />
     <ClInclude Include="Game\Common\InputManager.h" />
     <ClInclude Include="Game\Common\PauseMenu.h" />
@@ -236,6 +238,7 @@
     <ClInclude Include="Library\GameMath.h" />
     <ClInclude Include="Library\MyLib\MyLibCircleCollision.h" />
     <ClInclude Include="Library\MyLib\MyLibDrawGraph.h" />
+    <ClInclude Include="Library\MyLib\MyLibDrawProgressBorder.h" />
     <ClInclude Include="Library\MyLib\MyLibDrawString.h" />
     <ClInclude Include="Library\MyLib\MyLibInclude.h" />
     <ClInclude Include="Library\MyLib\MyLibTextWindow.h" />

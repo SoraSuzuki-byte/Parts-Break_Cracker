@@ -162,9 +162,15 @@ void SceneManager::CreateScene(SceneID sceneID)
             m_currentScene = std::make_unique<TutorialScene>(m_gameContext);
             break;
         }
+        case SceneID::SelectSceneID:
+        {
+            m_currentScene = std::make_unique<SelectScene>(m_gameContext);
+            break;
+        }
+
         case SceneID::PlaySceneID:
         {
-            m_currentScene = std::make_unique<PlayScene>(m_gameContext);
+            m_currentScene = std::make_unique<PlayScene>(m_gameContext, m_selectedBoss);
             break;
         }
         case SceneID::ResultSceneID:

@@ -11,7 +11,7 @@ enum class SceneID : uint8_t
     NoneID,
     TitleSceneID,
     TutorialSceneID,
-    // SelectSceneID,
+    SelectSceneID,
     PlaySceneID,
     ResultSceneID,
 };

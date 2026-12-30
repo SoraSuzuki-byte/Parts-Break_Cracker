@@ -97,7 +97,6 @@ OctopusBoss::OctopusBoss(GameContext& gameContext)
 	, m_gameContext{ gameContext }
 	, m_position        { INITIAL_FACE_X, 
 						  INITIAL_FACE_Y }
-	, m_attackPhaseTimer{ INITIAL_ATTACK_TIMEINTERVAL }
 {
 	//「叩きつけ攻撃を作って、フェーズ1の技リスト（m_tentaclePatterns）の末尾に追加
 	m_tentaclePatterns.push_back(std::make_unique<SlamPattern>());
@@ -207,7 +206,7 @@ void OctopusBoss::Initialize()
 	m_cancelEffectTimer = 0.0f;
 	m_position = Vector2D{ INITIAL_FACE_X, INITIAL_FACE_Y };
 	m_attackPhase = AttackPhase::Interval;
-	m_attackPhaseTimer = INTERVAL_TIME;
+	m_attackPhaseTimer = INITIAL_ATTACK_TIMEINTERVAL;
 	m_isFacingRight = false;
 	m_turnTimer = 0.0f;
 	m_turnFadeTimer = 0.0f;
@@ -226,7 +225,7 @@ void OctopusBoss::Initialize()
 
 	// --- フェーズ1の状態を戻す ---
 	m_currentTentaclePattern = nullptr;
-	m_phase1Wait = PHASE1_INTERVAL; // コンストラクタの初期値と同じにする
+	m_phase1Wait = 0.0f;
 
 	// 壊れた部位を戻す
 	m_slamTentacle->Restore();
@@ -234,6 +233,7 @@ void OctopusBoss::Initialize()
 
 	// 技の途中で止まっても、状態が残らないようにする
 	m_slamTentacle->SetAttacking(false);
+	m_slamTentacle->SetActive(false);
 	m_thrustTentacle->SetAttacking(false);
 	m_thrustTentacle->SetActive(false);
 }

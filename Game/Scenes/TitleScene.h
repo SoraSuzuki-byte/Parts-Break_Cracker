@@ -65,7 +65,4 @@ public:
 private:
     // 選択中メニューの実行処理
     void ExecuteSelectedOption(SceneManager& sceneManager);
-
-    // 進行度(0.0～1.0)に応じて矩形の周囲に白い枠を描画
-    void DrawProgressBorder(int left, int top, int right, int bottom, float progress) const;
 };
