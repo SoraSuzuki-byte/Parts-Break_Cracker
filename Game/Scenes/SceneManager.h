@@ -9,6 +9,7 @@
 // ヘッダファイルの読み込み ===================================================
 #include "SceneID.h"
 #include "IScene.h"
+#include "Fade.h"
 #include "Game/Common/BattleResult.h"
 // 前方宣言 =================================================================
 struct GameContext;
@@ -38,6 +39,9 @@ private:
 
     // ゲームコンテキスト
     GameContext& m_gameContext;
+
+    // フェードの
+    Fade m_fade;
 
 
     // メンバ関数の宣言 -------------------------------------------------

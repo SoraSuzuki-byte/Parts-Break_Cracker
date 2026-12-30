@@ -90,7 +90,8 @@ int APIENTRY wWinMain(_In_     HINSTANCE hInstance,
     // ゲームの処理
     game.Initialize();    // ゲームの初期化処理
 
-    while (!ProcessMessage() && !CheckHitKey(KEY_INPUT_ESCAPE) && !game.IsExitRequested())
+    //while (!ProcessMessage() && !CheckHitKey(KEY_INPUT_ESCAPE) && !game.IsExitRequested())
+    while (!ProcessMessage() && !game.IsExitRequested())
     {
         frameTimer.Update();      // フレームタイマーの更新
 

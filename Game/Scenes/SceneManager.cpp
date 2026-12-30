@@ -29,6 +29,8 @@ void SceneManager::Initialize()
 {
     // 初回のシーン生成
     CreateScene(SceneID::TitleSceneID);
+
+    m_fade.StartIn();
 }
 
 /// <summary>
@@ -36,6 +38,22 @@ void SceneManager::Initialize()
 /// </summary>
 void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
 {
+    m_fade.Update(elapsedTime);
+
+    // 真っ黒になったら、シーンを切り替える
+    if (m_fade.IsBlackOut())
+    {
+        const SceneID nextID = m_requedtedSceneID;
+        m_requedtedSceneID = SceneID::NoneID;
+
+        ChangeScene(nextID);
+        m_fade.StartIn();
+        return;
+    }
+
+    // フェード中は、シーンを止める
+    if (m_fade.IsFading()) return;
+
     // 現在のシーンを更新
     if (m_currentScene)
     {
@@ -45,14 +63,7 @@ void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
     // シーン切り替えのリクエストが発生していたら
     if (m_requedtedSceneID != SceneID::NoneID)
     {
-        // 保持していたリクエストIDを使用して、次のシーンを指定する
-        const SceneID nextID = m_requedtedSceneID;
-
-        // リクエストのクリア
-        m_requedtedSceneID = SceneID::NoneID;
-
-        // シーンを切り替え
-        ChangeScene(nextID);
+        m_fade.StartOut();
     }
 }
 
@@ -66,6 +77,8 @@ void SceneManager::Render()
         m_currentScene->Render();
         m_currentScene->DebugDraw();
     }
+    // フェードがあったら描画される
+    m_fade.Render();
 }
 
 /// <summary>
