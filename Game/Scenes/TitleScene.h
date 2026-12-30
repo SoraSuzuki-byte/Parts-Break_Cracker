@@ -53,12 +53,14 @@ public:
     explicit TitleScene(GameContext& gameContext);
     virtual ~TitleScene() override = default;
 
-    // 初期化、更新、描画、後始末、デバッグ表示
+    // 初期化、更新、描画、後始末、デバッグ表示、ポーズできるか
     virtual void Initialize() override;
     virtual void Update(SceneManager& sceneManager, float elapsedTime, int keyCondition, int keyTrigger) override;
     virtual void Render()override;
     virtual void Finalize() override;
     virtual void DebugDraw() override;
+    virtual bool CanPause() const override { return false; }
+
 
 private:
     // 選択中メニューの実行処理

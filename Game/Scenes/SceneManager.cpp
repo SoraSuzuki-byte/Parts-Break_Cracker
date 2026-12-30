@@ -54,12 +54,16 @@ void SceneManager::Update(float elapsedTime, int keyCondition, int keyTrigger)
     }
 
     // フェード中は、シーンを止める
-    if (m_fade.IsFading()) return;// -----------------------------------
+    if (m_fade.IsFading()) return;// 早期リターン-------------------
 
-    // ポーズメニューを更新
-    m_pauseMenu.Update(keyTrigger);
-    //（アクティブ中はシーンを止める）
-    if (m_pauseMenu.IsActive()) return;// ----------------------------
+    // ポーズできるシーンなら
+    if (m_currentScene && m_currentScene->CanPause())
+    {
+        // ポーズメニューを更新
+        m_pauseMenu.Update(keyTrigger);
+        //（アクティブ中はシーンを止める）
+        if (m_pauseMenu.IsActive()) return;// 早期リターン----------
+    }
 
     // 現在のシーンを更新
     if (m_currentScene)
