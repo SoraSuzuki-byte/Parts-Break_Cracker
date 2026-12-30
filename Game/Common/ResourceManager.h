@@ -61,6 +61,9 @@ public:
 
 #pragma region サウンド
 private:
+    // ポーズによって止めた SEのハンドル
+    std::vector<int> m_pausedSeHandles{};
+
     // SEハンドルの連想配列
     std::unordered_map<sora::SeID, int> m_seHandles{};
 
@@ -68,6 +71,7 @@ private:
     std::unordered_map<sora::BgmID, int> m_bgmHandles{};
     // 今のBGMを入れる変数
     sora::BgmID m_currentBgmId = sora::BgmID::None;
+
 public:
     // SEを読み込んで登録する（登録済みなら何もしない）
     bool LoadSe(sora::SeID id, const wchar_t* path);
@@ -96,6 +100,10 @@ public:
     // BGMの再生・停止
     void PlayBgm(sora::BgmID id, bool loop = true);
     void StopBgm();
+
+    // 再生中のSEを一時停止・再開する
+    void PauseSe();
+    void ResumeSe();
 
 #pragma endregion
 

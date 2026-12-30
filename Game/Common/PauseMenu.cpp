@@ -63,6 +63,7 @@ void PauseMenu::Update(float elapsedTime, int keyTrigger)
         {
             // ESCキーを押したら
             if (keyTrigger & PAD_INPUT_9) {
+                m_gameContext.m_resourceManager.PauseSe(); // 再生中のSEを停止
                 ChangeState(State::Open);
                 m_gameContext.m_resourceManager.PlaySe(sora::SeID::Pause);
             }
@@ -79,7 +80,11 @@ void PauseMenu::Update(float elapsedTime, int keyTrigger)
         case State::CancelBlink:
         {
             m_timer += elapsedTime;
-            if (m_timer >= BLINK_TIME) Reset();
+            if (m_timer >= BLINK_TIME)
+            {
+                m_gameContext.m_resourceManager.ResumeSe();// 止めていたSEを再開
+                Reset();
+            }
             break;
         }
 

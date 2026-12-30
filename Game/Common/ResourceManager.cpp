@@ -368,4 +368,34 @@ void ResourceManager::StopBgm()
 }
 
 
+/// <summary>
+/// 再生中のSEを一時停止する
+/// </summary>
+void ResourceManager::PauseSe()
+{
+    m_pausedSeHandles.clear();
+
+    for (const auto& [id, handle] : m_seHandles)
+    {
+        if (CheckSoundMem(handle) == 1)  // 再生中のものだけ
+        {
+            StopSoundMem(handle);
+            m_pausedSeHandles.push_back(handle);
+        }
+    }
+}
+
+/// <summary>
+/// 一時停止したSEを、続きから再生する
+/// </summary>
+void ResourceManager::ResumeSe()
+{
+    for (const int handle : m_pausedSeHandles)
+    {
+        // 第3引数 FALSE：止めた位置から再生する
+        PlaySoundMem(handle, DX_PLAYTYPE_BACK, FALSE);
+    }
+    m_pausedSeHandles.clear();
+}
+
 #pragma endregion
