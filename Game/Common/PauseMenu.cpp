@@ -23,12 +23,12 @@ namespace
     constexpr float GAUGE_MAX = 1.0f;  // ゲージの満タン値（割合なので1.0）
 
     // 四角の位置
-    constexpr int BUTTON_LEFT   = 230;
-    constexpr int BUTTON_RIGHT  = 680;
-    constexpr int TITLE_TOP     = 193;
-    constexpr int TITLE_BOTTOM  = 273;
-    constexpr int CANCEL_TOP    = 330;
-    constexpr int CANCEL_BOTTOM = 408;
+    constexpr int BUTTON_LEFT   = 165;
+    constexpr int BUTTON_RIGHT  = 720;
+    constexpr int TITLE_TOP     = 186;
+    constexpr int TITLE_BOTTOM  = 270;
+    constexpr int CANCEL_TOP    = 312;
+    constexpr int CANCEL_BOTTOM = 394;
     constexpr int HIGHLIGHT_ALPHA = 150;
 
     // ボタンを光らせる（rate は横幅の割合）
