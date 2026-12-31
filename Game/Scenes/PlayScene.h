@@ -48,6 +48,11 @@ private:
     /// <returns>生成したボスの所有権を持つ unique_ptr</returns> 
     std::unique_ptr<Boss> CreateBoss() const;
 
+    /// <summary>
+    /// ステージに合わせたロード
+    /// </summary>
+    void LoadStage();
+
 
 private:
     // ゲームコンテキスト
@@ -61,6 +66,7 @@ private:
     std::unique_ptr<Player> m_player;
     std::unique_ptr<Boss>   m_boss; // ボスを基底クラスで保持
     OneWayPlatform m_oneWay; // 足場クラスのインスタンス
+    int m_bgHandle = -1;  // 背景の画像ハンドル
 
 
     //CollisionManager m_collisionManager{};

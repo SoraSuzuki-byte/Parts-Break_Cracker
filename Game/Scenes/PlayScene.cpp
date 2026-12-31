@@ -39,9 +39,8 @@ PlayScene::~PlayScene() = default;
 /// </summary>
 void PlayScene::Initialize()
 {
-    // 足場の読み込み
-    const bool loaded = m_oneWay.Load("Resources/Stage/Stage02.csv");
-    assert(loaded && "oneway.csv が読み込めません");
+    // ステージに合わせたロード
+    LoadStage();
 
     // プレイヤーの初期化
     if (m_player)
@@ -159,8 +158,7 @@ void PlayScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCon
 void PlayScene::Render()
 {
     // 背景の描画
-    const int bg_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage02);
-	DrawGraph(0, 0, bg_Gh, TRUE);
+    DrawGraph(0, 0, m_bgHandle, TRUE);
 
     // 足場を描画
     const int op_Gh = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::OnewayPlatform);
@@ -267,4 +265,31 @@ std::unique_ptr<Boss> PlayScene::CreateBoss() const
             assert(!"PlayScene::CreateBoss::未実装のボスです");
             return nullptr;
     }
+}
+
+/// <summary>
+/// ステージに合わせたロード
+/// </summary>
+void PlayScene::LoadStage()
+{
+    const char* csvPath = nullptr;
+
+    switch (m_bossID)
+    {
+        case BossID::Octopus:
+        {
+            m_bgHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage02);
+            csvPath = "Resources/Stage/Stage02.csv";
+            break;
+        }
+        default:
+        {
+            assert(!"PlayScene::LoadStage::未実装のステージです");
+            return;
+        }
+    }
+
+    const bool loaded = m_oneWay.Load(csvPath);
+    assert(loaded && "足場のCSVが読み込めません");
+
 }
