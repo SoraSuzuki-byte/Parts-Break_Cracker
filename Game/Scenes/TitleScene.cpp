@@ -225,7 +225,7 @@ void TitleScene::ExecuteSelectedOption(SceneManager& sceneManager)
 
         case TitleMenuOption::BossPlay:
         {
-            sceneManager.RequestNextSceneID(SceneID::PlaySceneID);
+            sceneManager.RequestNextSceneID(SceneID::SelectSceneID);
             break;
         }
 

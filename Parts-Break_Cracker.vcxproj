@@ -169,6 +169,7 @@
     <ClCompile Include="Game\Scenes\PlayScene.cpp" />
     <ClCompile Include="Game\Scenes\ResultScene.cpp" />
     <ClCompile Include="Game\Scenes\SceneManager.cpp" />
+    <ClCompile Include="Game\Scenes\SelectScene.cpp" />
     <ClCompile Include="Game\Scenes\TitleScene.cpp" />
     <ClCompile Include="Game\Scenes\TutorialScene\GlassCase.cpp" />
     <ClCompile Include="Game\Scenes\TutorialScene\SwitchDoor.cpp" />
@@ -228,6 +229,7 @@
     <ClInclude Include="Game\Scenes\ResultScene.h" />
     <ClInclude Include="Game\Scenes\SceneID.h" />
     <ClInclude Include="Game\Scenes\SceneManager.h" />
+    <ClInclude Include="Game\Scenes\SelectScene.h" />
     <ClInclude Include="Game\Scenes\TitleScene.h" />
     <ClInclude Include="Game\Scenes\TutorialScene\GlassCase.h" />
     <ClInclude Include="Game\Scenes\TutorialScene\SwitchDoor.h" />

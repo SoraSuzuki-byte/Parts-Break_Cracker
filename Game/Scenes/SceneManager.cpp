@@ -9,6 +9,7 @@
 #include "Game/Common/GameContext.h"
 #include "TitleScene.h"
 #include "TutorialScene/TutorialScene.h"
+#include "SelectScene.h"
 #include "PlayScene.h"
 #include "ResultScene.h"
 #include <cassert>
