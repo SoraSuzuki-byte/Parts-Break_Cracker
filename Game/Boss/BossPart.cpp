@@ -65,25 +65,6 @@ void BossPart::Update(float elapsedTime)
 /// <param name="gameContext">ゲームコンテキストの参照</param>
 void BossPart::Render(const GameContext& gameContext) const
 {
-	//デバッグ描画
-	if (gameContext.m_isDebugDraw)
-	{
-		DrawCircle(
-			static_cast<int>(m_centerPosition.x),
-			static_cast<int>(m_centerPosition.y),
-			static_cast<int>(m_radius),
-			m_state->GetBodyColor(),
-			TRUE
-		);
-
-		DrawFormatString(
-			static_cast<int>(m_centerPosition.x),
-			static_cast<int>(m_centerPosition.y),
-			GetColor(0, 0, 0),
-			L"HP: %d / %d", m_hp, m_maxHp);
-	}
-
-
 	// テクスチャの代入
 	const PartImage stateImage = m_state->GetImage();
 
@@ -105,7 +86,7 @@ void BossPart::Render(const GameContext& gameContext) const
 			int width = 0;
 			int height = 0;
 			GetGraphSize(handle, &width, &height);
-			const double scale = (m_radius * 2.0) / width;
+			const double scale = m_hitBox ? 1.0 : (m_radius * 2.0) / width; // (m_hitBoxが設定されていれば)
 
 			DrawRotaGraph(static_cast<int>(m_centerPosition.x),
 				static_cast<int>(m_centerPosition.y),
@@ -127,6 +108,47 @@ void BossPart::Render(const GameContext& gameContext) const
 				1.0, 0.0, effect, TRUE);
 		}
 	}
+
+
+
+#pragma region デバッグ描画
+	if (gameContext.m_isDebugDraw 
+		&& !m_hitBox) // m_hitBoxが、設定されていなければ
+	{
+		DrawCircle(
+			static_cast<int>(m_centerPosition.x),
+			static_cast<int>(m_centerPosition.y),
+			static_cast<int>(m_radius),
+			m_state->GetBodyColor(),
+			TRUE
+		);
+
+		DrawFormatString(
+			static_cast<int>(m_centerPosition.x),
+			static_cast<int>(m_centerPosition.y),
+			GetColor(0, 0, 0),
+			L"HP: %d / %d", m_hp, m_maxHp);
+	}
+	// 四角のヒットボックスなら（m_hitBoxが設定されていれば）
+	if (gameContext.m_isDebugDraw && m_hitBox)
+	{
+		const float centerX = m_centerPosition.x + m_hitBox->offset.x;
+		const float centerY = m_centerPosition.y + m_hitBox->offset.y;
+
+		DrawBox(
+			static_cast<int>(centerX - m_hitBox->halfSize.x),
+			static_cast<int>(centerY - m_hitBox->halfSize.y),
+			static_cast<int>(centerX + m_hitBox->halfSize.x),
+			static_cast<int>(centerY + m_hitBox->halfSize.y),
+			m_state->GetBodyColor(),
+			FALSE);
+
+		DrawFormatString(
+			static_cast<int>(centerX), static_cast<int>(centerY),
+			GetColor(255, 255, 255),
+			L"HP: %d / %d", m_hp, m_maxHp);
+	}
+#pragma endregion
 }
 
 
@@ -180,6 +202,24 @@ bool BossPart::IsHit(const Vector2D& center, float radius) const
 {
 	if (IsBroken()) return false; // 壊れた部位には当たらない
 
+
+	// 四角の当たり判定が設定されていれば、円と四角の当たり判定をする
+	if (m_hitBox)
+	{
+		const float boxX = m_centerPosition.x + m_hitBox->offset.x;
+		const float boxY = m_centerPosition.y + m_hitBox->offset.y;
+
+		// 四角の中で、円の中心に一番近い点
+		const float nearestX = std::clamp(center.x, boxX - m_hitBox->halfSize.x, boxX + m_hitBox->halfSize.x);
+		const float nearestY = std::clamp(center.y, boxY - m_hitBox->halfSize.y, boxY + m_hitBox->halfSize.y);
+
+		const float dx = center.x - nearestX;
+		const float dy = center.y - nearestY;
+		return (dx * dx + dy * dy) < (radius * radius);
+	}
+
+
+	// 円と円の当たり判定
 	const mylib::BoundingCircle part{
 	m_centerPosition,
 	m_radius

@@ -10,6 +10,7 @@
 #pragma once
 #include <memory>
 #include <vector>
+#include <optional>
 #include "Library/GameMath.h"
 #include "IBossPartObserver.h"
 #include "Game/Boss/States/PartNormalState.h"
@@ -18,6 +19,14 @@
 #include "Game/Common/Animator.h"
 struct GameContext;
 class ResourceManager;
+
+
+// 四角の当たり判定をする場合用の
+struct HitBox
+{
+	Vector2D offset;   // 部位の位置からのずれ
+	Vector2D halfSize;
+};
 
 class BossPart
 {
@@ -73,6 +82,8 @@ private:
 	// 攻撃中か？
 	bool m_isAttacking = false;
 
+	// optional（値あり/なしを保持）：値があれば四角の判定
+	std::optional<HitBox> m_hitBox;  
 
 public:
 	BossPart(const Vector2D& pos, float radius, int maxHp);
@@ -100,6 +111,12 @@ public:
 	/// <param name="isAttacking">trueなら攻撃中になる</param>
 	void SetAttacking(bool isAttacking) { m_isAttacking = isAttacking; }
 
+
+	/// <summary>
+	/// 矩形（AABB）の当たり判定を設定する
+	/// </summary>
+	/// <param name="hitBox">部位の中心からのずれと半サイズを持つ当たり判定情報</param>
+	void SetHitBox(const HitBox& hitBox) { m_hitBox = hitBox; }
 
 	/// <summary>
 	/// 部位で使用する画像セット（通常・ダメージ・攻撃・破壊エフェクト）を設定する

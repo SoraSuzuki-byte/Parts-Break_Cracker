@@ -31,6 +31,10 @@ namespace sora
         BossHpDamage,
         BossHpFill,
         BossHpFrame,
+        // 戦車ボス
+        TankUpper,
+        TankMiddle,
+        TankLower,
         // タコボス
         TentacleNormal,
         TentacleDamaged,

@@ -15,20 +15,30 @@
 // このファイルでのみ使える（複数読まれるヘッダーとは違うので、1つだけになるstaticを付けなくていい）
 namespace
 {
+	// { normal, damaged, attack, breakEffect }
+	const PartImageSet UPPER_IMAGES{ sora::GraphicsID::TankUpper,  sora::GraphicsID::TankUpper,  sora::GraphicsID::TankUpper,  sora::AnimationID::TentacleBroken };
+	const PartImageSet MIDDLE_IMAGES{ sora::GraphicsID::TankMiddle, sora::GraphicsID::TankMiddle, sora::GraphicsID::TankMiddle, sora::AnimationID::TentacleBroken };
+	const PartImageSet LOWER_IMAGES{ sora::GraphicsID::TankLower,  sora::GraphicsID::TankLower,  sora::GraphicsID::TankLower,  sora::AnimationID::TentacleBroken };
+
+
+
+	// TankBoss全体の基準座標（中心位置）
+	const Vector2D TANK_POS{ 900.0f, 490.0f };
+
 	// Upper（上部）
 	constexpr float UPPER_RADIUS = 50.0f;
 	constexpr int   UPPER_HP = 200;
-	const Vector2D  UPPER_POS{ 900.0f, 350.0f };
+	const HitBox UPPER_BOX{ { -4.0f, -48.0f },{ 124.0f, 71.0f } };
 
 	// Middle（中部）
 	constexpr float MIDDLE_RADIUS = 50.0f;
 	constexpr int   MIDDLE_HP = 300;
-	const Vector2D  MIDDLE_POS{ 900.0f, 470.0f };
+	const HitBox MIDDLE_BOX{ { -2.0f,  45.0f },{ 130.0f, 41.0f } };
 
 	// Lower（下部）
 	constexpr float LOWER_RADIUS = 50.0f;
 	constexpr int   LOWER_HP = 500;
-	const Vector2D  LOWER_POS{ 900.0f, 590.0f };
+	const HitBox LOWER_BOX{ { 0.0f, 101.0f },{ 166.0f, 53.0f } };
 
 	// 最大HP
 	constexpr int MAX_HP = UPPER_HP + MIDDLE_HP + LOWER_HP;
@@ -41,11 +51,20 @@ TankBoss::TankBoss(GameContext& gameContext)
 	: Boss{ MAX_HP }
 	, m_gameContext{ gameContext }
 	, m_parts{ {
-	{ UPPER_POS,  UPPER_RADIUS,  UPPER_HP },
-	{ MIDDLE_POS, MIDDLE_RADIUS, MIDDLE_HP },
-	{ LOWER_POS,  LOWER_RADIUS,  LOWER_HP },
+	{ TANK_POS,  UPPER_RADIUS,  UPPER_HP },
+	{ TANK_POS, MIDDLE_RADIUS, MIDDLE_HP },
+	{ TANK_POS,  LOWER_RADIUS,  LOWER_HP },
 } }
 {
+	m_parts[static_cast<int>(TankPart::Upper)].SetHitBox(UPPER_BOX);
+	m_parts[static_cast<int>(TankPart::Middle)].SetHitBox(MIDDLE_BOX);
+	m_parts[static_cast<int>(TankPart::Lower)].SetHitBox(LOWER_BOX);
+
+	const ResourceManager& resources = m_gameContext.m_resourceManager;
+
+	m_parts[static_cast<int>(TankPart::Upper)].SetImages(resources, UPPER_IMAGES);
+	m_parts[static_cast<int>(TankPart::Middle)].SetImages(resources, MIDDLE_IMAGES);
+	m_parts[static_cast<int>(TankPart::Lower)].SetImages(resources, LOWER_IMAGES);
 }
 
 /// <summary>
