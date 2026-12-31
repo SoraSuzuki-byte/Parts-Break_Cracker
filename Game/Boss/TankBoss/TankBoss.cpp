@@ -48,7 +48,6 @@ TankBoss::TankBoss(GameContext& gameContext)
 {
 }
 
-
 /// <summary>
 /// 初期化
 /// </summary>
@@ -92,10 +91,40 @@ bool TankBoss::IsAttacking() const
 	return false;
 }
 
-// プレイヤーの攻撃を受ける（当たった部位の個数を返す）
+
+/// <summary>
+/// プレイヤーの攻撃を受け、実際に減った分だけボス全体のHPを減らす
+/// </summary>
+/// <param name="center">攻撃判定の円の中心座標</param>
+/// <param name="radius">攻撃判定の円の半径</param>
+/// <param name="damage">与えるダメージ量</param>
+/// <param name="attackId">多段ヒット防止用の攻撃識別ID</param>
+/// <returns>ダメージを与えた部位の個数</returns>
 int TankBoss::TakeDamageByCircle(const Vector2D& center, float radius, int damage, int attackId)
 {
-	return 0;
+	int hitCount = 0;
+
+	for (BossPart& part : m_parts)
+	{
+		// 当たっていなければ、スキップ
+		if (!part.IsHit(center, radius)) {
+			continue;
+		}
+
+		// ダメージ計算
+		const int hpBefore = part.GetHp();
+		if (part.TakeDamageFromAttack(damage, attackId))
+		{
+			const int hpAfter = part.GetHp();
+			const int actualDamage = hpBefore - hpAfter;
+			if (actualDamage > 0)
+			{
+				ReduceHp(actualDamage);
+			}
+			++hitCount;
+		}
+	}
+	return hitCount;
 }
 
 // HPが減ったときにする処理

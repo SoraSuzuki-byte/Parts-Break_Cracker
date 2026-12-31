@@ -21,7 +21,7 @@ class BossPartState
 public:
 
 	// デストラクタ
-	virtual ~BossPartState() = default; // virtualを付けると、子クラスのデストラクタから順番に呼ばれるようになるらしい...
+	virtual ~BossPartState() = default; // virtualを付けると、子クラスのデストラクタから順番に呼ばれるようになる...！
 
 	// 状態に入った時の処理
 	virtual void Enter(BossPart& bossPart) { UNREFERENCED_PARAMETER(bossPart); } // UNREFERENCED_PARAMETER(bossPart); を書く理由 → bossPart を使用しない場合に、未使用引数の警告が出ないようにするため。
