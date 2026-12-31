@@ -12,4 +12,6 @@ enum class BossID
     Tank,
     Octopus,
     Wyrm,
+
+    Count// Bossの数
 };

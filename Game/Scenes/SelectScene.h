@@ -36,12 +36,6 @@ private:
 
 
 
-
-    /// 定数
-private:
-    // 決定に必要な長押し時間
-    static constexpr float EnterConfirmDuration = 0.5f;
-
     /// 変数
 private:
     // ゲームコンテキスト
@@ -49,9 +43,6 @@ private:
 
     // Enterキー長押し時間（秒）
     float m_enterHoldTime = 0.0f;
-    // 前フレームのEnterキー押下状態（トリガー検出用）
-    bool m_prevEnterPressed = false;
-
 
     // 今カーソルが指しているボス
     BossID m_cursor{ BossID::Octopus };

@@ -16,7 +16,12 @@
 
 namespace
 {
-    //constexpr float POS_Y = 200.0f;  // ガラスケースの位置
+    // 決定に必要な長押し時間
+    constexpr float ENTER_CONFIRM_DURATION = 0.3f;
+
+    constexpr const wchar_t* BOSS_NAMES[]{ L"Tank", L"Octopus", L"Wyrm" };  // BossIDと同じ順
+    constexpr int BOSS_SPACING = 350;
+    constexpr int NAME_FONT_SIZE = 50;
 }
 
 /// <summary>
@@ -43,15 +48,49 @@ void SelectScene::Initialize()
 void SelectScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCondition, int keyTrigger)
 {
     // 未使用変数の警告を防止
-//UNREFERENCED_PARAMETER(elapsedTime);
     UNREFERENCED_PARAMETER(keyCondition);
-    UNREFERENCED_PARAMETER(keyTrigger);
 
 
     // BakcSpaceキーを押したら
-    if (CheckHitKey(KEY_INPUT_BACK) != 0)
-    {
+    if (CheckHitKey(KEY_INPUT_BACK) != 0) {
         sceneManager.RequestNextSceneID(SceneID::TitleSceneID);
+    }
+
+    // ←→でカーソル移動
+    {
+        constexpr int bossCount = static_cast<int>(std::size(BOSS_NAMES));
+        int index = static_cast<int>(m_cursor);
+
+        if (keyTrigger & PAD_INPUT_LEFT)  index = (index - 1 + bossCount) % bossCount;
+        if (keyTrigger & PAD_INPUT_RIGHT) index = (index + 1) % bossCount;
+
+        const BossID nextCursor = static_cast<BossID>(index);
+        if (nextCursor != m_cursor)
+        {
+            m_cursor = nextCursor;
+            m_enterHoldTime = 0.0f;  // 移動したら長押しをやり直す
+        }
+    }
+
+    // Enterキー長押しと、PlaySceneへ移行
+    {
+        const bool isPressed = CheckHitKey(KEY_INPUT_RETURN) != 0;
+        if (!isPressed) m_waitEnterRelease = false;
+
+        if (isPressed && !m_waitEnterRelease)
+        {
+            m_enterHoldTime += elapsedTime;
+        }
+        else
+        {
+            m_enterHoldTime = (std::max)(m_enterHoldTime - elapsedTime, 0.0f);
+        }
+
+        if (m_enterHoldTime >= ENTER_CONFIRM_DURATION)
+        {
+            sceneManager.SetSelectedBoss(m_cursor);
+            sceneManager.RequestNextSceneID(SceneID::PlaySceneID);
+        }
     }
 }
 
@@ -60,9 +99,42 @@ void SelectScene::Update(SceneManager& sceneManager, float elapsedTime, int keyC
 /// </summary>
 void SelectScene::Render()
 {
+    mylib::DrawStringAligned(Screen::CENTER_X,  200, L"BackSpace：戻る", mylib::StringAlign::Center, 50);
+
+
     constexpr int POS_Y = 80; // 「Bossを選択」を表示するY座標
     int fontSize = 100;
     mylib::DrawStringAligned(Screen::CENTER_X, POS_Y, L"Bossを選択", mylib::StringAlign::Center, fontSize);
+
+    // Bossの名まえを描画
+    for (int i = 0; i < static_cast<int>(std::size(BOSS_NAMES)); ++i)
+    {
+        const int x = Screen::CENTER_X + (i - 1) * BOSS_SPACING;  // 3体なので中央が1
+        mylib::DrawStringAligned(x, Screen::CENTER_Y, BOSS_NAMES[i], mylib::StringAlign::Center, NAME_FONT_SIZE);
+
+        if (i == static_cast<int>(m_cursor))
+        {
+            mylib::DrawStringAligned(x, Screen::CENTER_Y + 70, L"▲", mylib::StringAlign::Center, NAME_FONT_SIZE);
+
+            // 長押しの枠
+            const float progress = m_enterHoldTime / ENTER_CONFIRM_DURATION;
+
+            const int oldFontSize = GetFontSize();
+            SetFontSize(NAME_FONT_SIZE);
+            const int textWidth = GetDrawStringWidth(BOSS_NAMES[i], static_cast<int>(wcslen(BOSS_NAMES[i])));
+            SetFontSize(oldFontSize);
+
+            constexpr int PADDING_X = 24;
+            constexpr int PADDING_Y = 12;
+
+            mylib::DrawProgressBorder(
+                x - textWidth / 2 - PADDING_X,                    // 左
+                Screen::CENTER_Y - PADDING_Y,                     // 上
+                x + textWidth / 2 + PADDING_X,                    // 右
+                Screen::CENTER_Y + NAME_FONT_SIZE + PADDING_Y,    // 下
+                progress);
+        }
+    }
 }
 
 /// <summary>
