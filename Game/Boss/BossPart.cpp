@@ -37,6 +37,8 @@ BossPart::BossPart(const Vector2D& pos, float radius, int maxHp)
 /// </summary>
 void BossPart::Initialize()
 {
+	m_hp = m_maxHp;
+	m_lastAttackId = 0;
 	ChangeState(&m_normalState);
 }
 
@@ -276,21 +278,6 @@ bool BossPart::TakeDamageFromAttack(int damage, int attackId)
 	m_lastAttackId = attackId;
 	TakeDamage(damage);
 	return true;
-}
-
-
-
-
-
-
-/// <summary>
-/// 壊れた部位を初期状態（通常状態・最大HP）に復活させる
-/// </summary>
-void BossPart::Revive()
-{
-	m_hp = m_maxHp;
-	m_lastAttackId = 0;
-	ChangeState(&m_normalState);
 }
 
 

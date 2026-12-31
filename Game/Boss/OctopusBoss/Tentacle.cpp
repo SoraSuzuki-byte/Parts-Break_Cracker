@@ -296,7 +296,7 @@ void Tentacle::Restore()
 {
 	for (auto& part : m_parts)
 	{
-		part->Revive();
+		part->Initialize();
 	}
 
 	m_collapseIndex = -1;

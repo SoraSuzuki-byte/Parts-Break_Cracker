@@ -63,6 +63,9 @@
     <Filter Include="Game\Scenes\TutorialScene">
       <UniqueIdentifier>{5273bd9f-33dc-45dc-ba73-29991b0cd6ed}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Boss\TankBoss">
+      <UniqueIdentifier>{9a4d98c5-78ec-407d-a289-c31a0cfc1be7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <!-- ファイル -->
   <ItemGroup>
@@ -233,6 +236,9 @@
     </ClCompile>
     <ClCompile Include="Game\Scenes\SelectScene.cpp">
       <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\TankBoss\TankBoss.cpp">
+      <Filter>Game\Boss\TankBoss</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -417,6 +423,9 @@
     </ClInclude>
     <ClInclude Include="Game\Scenes\SelectScene.h">
       <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\TankBoss\TankBoss.h">
+      <Filter>Game\Boss\TankBoss</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

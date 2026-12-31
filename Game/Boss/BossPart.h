@@ -198,12 +198,6 @@ public:
 	/// <returns>ダメージを受けた場合はtrue、すでにヒット済みの場合はfalse</returns>
 	bool TakeDamageFromAttack(int damage, int attackId);
 
-
-	/// <summary>
-	/// 壊れた部位を初期状態（通常状態・最大HP）に復活させる
-	/// </summary>
-	void Revive();
-
 #pragma endregion
 
 

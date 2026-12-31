@@ -28,6 +28,7 @@ namespace sora
 		{ GraphicsID::BgTutorial, SORA_TEXTURE_DIR L"bg_tutorial.jpeg" },
 		{ GraphicsID::BgWin,      SORA_TEXTURE_DIR L"bg_win.jpg" },
 		{ GraphicsID::BgLose,     SORA_TEXTURE_DIR L"bg_lose.jpg" },
+		{ GraphicsID::BgStage01,  SORA_TEXTURE_DIR L"bg_stage01.png" },
 		{ GraphicsID::BgStage02,  SORA_TEXTURE_DIR L"bg_stage02.jpg" },
 		// ロゴ
 		{ GraphicsID::Logo,  SORA_TEXTURE_DIR L"Logo.png" },

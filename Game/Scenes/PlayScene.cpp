@@ -14,6 +14,7 @@
 
 #include "Game/Player/Player.h"
 #include "Game/Boss/OctopusBoss/OctopusBoss.h"
+#include "Game/Boss/TankBoss/TankBoss.h"
 #include <cassert>
 #include <algorithm>
 
@@ -247,10 +248,10 @@ std::unique_ptr<Boss> PlayScene::CreateBoss() const
 {
     switch (m_bossID)
     {
-        //case BossID::Tank:
-        //{
-        //    return std::make_unique<TankBoss>(m_gameContext);
-        //}
+        case BossID::Tank:
+        {
+            return std::make_unique<TankBoss>(m_gameContext);
+        }
         case BossID::Octopus:
         {
             return std::make_unique<OctopusBoss>(m_gameContext);
@@ -276,6 +277,13 @@ void PlayScene::LoadStage()
 
     switch (m_bossID)
     {
+        case BossID::Tank:
+        {
+            m_bgHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage01);
+            csvPath = "Resources/Stage/Stage01.csv";
+            break;
+        }
+
         case BossID::Octopus:
         {
             m_bgHandle = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgStage02);

@@ -17,6 +17,7 @@ namespace sora
         BgTutorial,
         BgWin,
         BgLose,
+        BgStage01,
         BgStage02,
         // ロゴ
         Logo,

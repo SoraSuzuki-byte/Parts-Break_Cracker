@@ -31,7 +31,7 @@ public:
     virtual void DebugDraw() override;
     virtual bool CanPause() const override { return false; }
 
-// 内部処理
+// 内部実装
 private:
 
 
