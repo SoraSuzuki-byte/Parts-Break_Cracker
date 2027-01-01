@@ -48,6 +48,11 @@ public:
 
 #pragma region 内部実装（隠ぺいされる関数）
 private:
+	/// <summary>
+	/// 移動
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	void Move(float elapsedTime);
 
 #pragma endregion
 

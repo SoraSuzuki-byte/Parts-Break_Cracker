@@ -29,5 +29,5 @@ public:
 
 	void Enter(BossPart& bossPart) override;// この状態に遷移したときの初期化処理を行なう
 
-	PartImage GetImage() const override { return PartImage::None; }
+	PartImage GetImage() const override { return PartImage::Broken; }
 };

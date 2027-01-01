@@ -15,11 +15,35 @@
 // このファイルでのみ使える（複数読まれるヘッダーとは違うので、1つだけになるstaticを付けなくていい）
 namespace
 {
-	// { normal, damaged, attack, breakEffect }
-	const PartImageSet UPPER_IMAGES{ sora::GraphicsID::TankUpper,  sora::GraphicsID::TankUpper,  sora::GraphicsID::TankUpper,  sora::AnimationID::TentacleBroken };
-	const PartImageSet MIDDLE_IMAGES{ sora::GraphicsID::TankMiddle, sora::GraphicsID::TankMiddle, sora::GraphicsID::TankMiddle, sora::AnimationID::TentacleBroken };
-	const PartImageSet LOWER_IMAGES{ sora::GraphicsID::TankLower,  sora::GraphicsID::TankLower,  sora::GraphicsID::TankLower,  sora::AnimationID::TentacleBroken };
+	// { normal, damaged, attack, breakEffect }それぞれのテクスチャIDをまとめた構造体
+	const PartImageSet UPPER_IMAGES
+	{
+		sora::GraphicsID::TankUpper,
+		sora::GraphicsID::TankUpper,
+		sora::GraphicsID::TankUpper,
+		sora::AnimationID::TentacleBroken,
+		sora::GraphicsID::TankUpperBroken 
+	};
+	const PartImageSet MIDDLE_IMAGES
+	{ 
+		sora::GraphicsID::TankMiddle,
+		sora::GraphicsID::TankMiddle,
+		sora::GraphicsID::TankMiddle,
+		sora::AnimationID::TentacleBroken,
+		sora::GraphicsID::TankMiddleBroken 
+	};
+	const PartImageSet LOWER_IMAGES
+	{ 
+		sora::GraphicsID::TankLower,  
+		sora::GraphicsID::TankLower,  
+		sora::GraphicsID::TankLower,  
+		sora::AnimationID::TentacleBroken, 
+		sora::GraphicsID::TankLowerBroken
+	};
 
+
+	constexpr float MOVE_SPEED = 60.0f;   // 1秒あたりの移動量
+	constexpr float STOP_DISTANCE = 300.0f;  // この距離まで近づいたら止まる
 
 
 	// TankBoss全体の基準座標（中心位置）
@@ -72,6 +96,11 @@ TankBoss::TankBoss(GameContext& gameContext)
 /// </summary>
 void TankBoss::Initialize()
 {
+	// 位置の初期化
+	m_position = TANK_POS;
+	for (BossPart& part : m_parts) part.SetPosition(m_position);
+
+	// HPの初期化
 	ResetHp();
 
 	// 部位を全て初期化
@@ -86,6 +115,17 @@ void TankBoss::Initialize()
 /// <param name="elapsedTime">前フレームからの経過時間</param>
 void TankBoss::Update(float elapsedTime)
 {
+	// 下部が壊れていなければ、移動する
+	if (!m_parts[static_cast<int>(TankPart::Lower)].IsBroken())
+	{
+		Move(elapsedTime);
+	}
+
+	for (BossPart& part : m_parts)
+	{
+		part.SetPosition(m_position);  // 3部位とも同じ座標
+		part.Update(elapsedTime);      // 破壊エフェクト用
+	}
 }
 /// <summary>
 /// 描画
@@ -110,7 +150,11 @@ bool TankBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Vecto
 	return false;
 }
 
-// いま、触れたらダメージを与える状態か
+
+/// <summary>
+/// いま、触れたらダメージを与える状態か
+/// </summary>
+/// <returns>攻撃中ならtrue</returns>
 bool TankBoss::IsAttacking() const
 {
 	return false;
@@ -152,8 +196,25 @@ int TankBoss::TakeDamageByCircle(const Vector2D& center, float radius, int damag
 	return hitCount;
 }
 
-// HPが減ったときにする処理
+
+/// <summary>
+/// HPが減ったときにする処理
+/// </summary>
 void TankBoss::OnHpReduced()
 {
 	// SE鳴らしたり
+}
+
+
+/// <summary>
+/// 移動
+/// </summary>
+/// <param name="elapsedTime">前フレームからの経過時間</param>
+void TankBoss::Move(float elapsedTime)
+{
+	const float distanceX = GetTargetPosition().x - m_position.x;
+	if (std::abs(distanceX) <= STOP_DISTANCE) return;
+
+	const float direction = (distanceX > 0.0f) ? 1.0f : -1.0f;
+	m_position.x += direction * MOVE_SPEED * elapsedTime;
 }

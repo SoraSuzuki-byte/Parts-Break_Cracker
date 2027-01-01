@@ -7,6 +7,7 @@
  *
  * @date   2026年12月5日
  */
+#include <optional>
 #include "Game/Common/ResourceIdentifiers.h"
 
 
@@ -18,6 +19,7 @@ enum class PartImage
 	Damaged,
 	Attack,
 
+	Broken,
 
 	Count,
 };
@@ -33,4 +35,6 @@ struct PartImageSet
 	sora::GraphicsID  damaged;
 	sora::GraphicsID  attack;
 	sora::AnimationID breakEffect;
+
+	std::optional<sora::GraphicsID> broken;  // 空なら壊れたら描かない
 };

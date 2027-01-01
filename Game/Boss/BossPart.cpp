@@ -72,9 +72,10 @@ void BossPart::Render(const GameContext& gameContext) const
 	if (stateImage != PartImage::None)
 	{
 
-		// 攻撃中は、Normal / Damaged の代わりに Attack 画像を使う
+		// 攻撃中かつ、壊れていなければ Attack画像を使う
 		PartImage image = stateImage;
-		if (m_isAttacking) {
+		if (m_isAttacking && !IsBroken()) 
+		{
 			image = PartImage::Attack;
 		}
 
@@ -185,6 +186,12 @@ void BossPart::SetImages(const ResourceManager& rm, const PartImageSet& set)
 	SetImage(PartImage::Damaged, rm.GetGraphicsHandle(set.damaged));
 	SetImage(PartImage::Attack, rm.GetGraphicsHandle(set.attack));
 	SetBreakFrames(&rm.GetAnimationHandles(set.breakEffect));
+
+	// 破壊画像が設定されていれば、Broken状態の画像を設定する
+	if (set.broken)
+	{
+		SetImage(PartImage::Broken, rm.GetGraphicsHandle(*set.broken));
+	}
 }
 
 
