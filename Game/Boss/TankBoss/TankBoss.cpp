@@ -108,12 +108,12 @@ void TankBoss::Initialize()
 
 	// HPの初期化
 	ResetHp();
-
 	// 部位を全て初期化
 	for (BossPart& part : m_parts)
 	{
 		part.Initialize();
 	}
+	m_cannon.Reset();
 }
 /// <summary>
 /// 更新
@@ -126,11 +126,10 @@ void TankBoss::Update(float elapsedTime)
 	{
 		Move(elapsedTime);
 	}
+
 	// 上部が壊れていなければ、主砲を更新する
-	if (!m_parts[static_cast<int>(TankPart::Upper)].IsBroken())
-	{
-		m_cannon.Update(elapsedTime, m_position, GetTargetPosition());
-	}
+	const bool canTurn = !m_parts[static_cast<int>(TankPart::Upper)].IsBroken();
+	m_cannon.Update(elapsedTime, m_position, GetTargetPosition(), canTurn);
 
 	for (BossPart& part : m_parts)
 	{
@@ -151,7 +150,15 @@ void TankBoss::Render() const
 	m_cannon.Render(m_position);
 }
 
-// プレイヤー等の体との判定
+
+/// <summary>
+/// 円との衝突判定	(Playerとの当たり判定に使用)
+/// </summary>
+/// <param name="center">円の中心座標</param>
+/// <param name="radius">円の半径</param>
+/// <param name="pushOut">押し出しベクトル</param>
+/// <param name="dealsDamage">ダメージを与えるか</param>
+/// <returns>衝突していればtrue</returns>
 bool TankBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut, bool& dealsDamage) const
 {
 	dealsDamage = false;  // 攻撃はまだない

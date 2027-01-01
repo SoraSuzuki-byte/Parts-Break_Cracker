@@ -9,14 +9,48 @@
  */
 
 #pragma once
+#include <optional>
 
 class TankCannon
 {
 public:
+	void Reset();
 	void SetImage(int handle) { m_handle = handle; }
+	void Update(float elapsedTime, const Vector2D& tankPosition, const Vector2D& targetPosition, bool canTurn);
 	void Render(const Vector2D& tankPosition) const;
-	void Update(float elapsedTime, const Vector2D& tankPosition, const Vector2D& targetPosition);
 private:
+	/// <summary>
+	/// 主砲を回す
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	/// <param name="tankPosition">Tankの位置</param>
+	/// <param name="targetPosition">ターゲットの位置</param>
+	/// <param name="isTurningAround">旋回中か</param>
+	void Turn(float elapsedTime, const Vector2D& tankPosition, const Vector2D& targetPosition, bool& isTurningAround);
+
+	/// <summary>
+	/// 撃つ
+	/// </summary>
+	/// <param name="tankPosition">Tankの位置</param>
+	void Fire(const Vector2D& tankPosition);
+
+	/// <summary>
+	/// 弾丸を更新
+	/// </summary>
+	/// <param name="elapsedTime">前フレームからの経過時間</param>
+	void UpdateShell(float elapsedTime);
+
+	// 弾1発分の
+	struct Shell
+	{
+		Vector2D position;
+		Vector2D velocity;
+	};
+	std::optional<Shell> m_shell;  // 空なら弾はない
+
+	enum class State { Aim, Warn, Rest };  // 発射は一瞬なので状態にしない
+	State m_state{ State::Aim };
+	float m_timer{ 0.0f };
 	int m_handle{ -1 };
 	float m_angleDegree{ 0.0f }; // 左向きが0度
 };
