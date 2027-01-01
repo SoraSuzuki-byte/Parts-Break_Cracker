@@ -49,6 +49,7 @@ namespace sora
 		{ GraphicsID::TankUpperBroken,  SORA_TEXTURE_DIR L"TankBoss/TankUpperBroken.png" },
 		{ GraphicsID::TankMiddleBroken, SORA_TEXTURE_DIR L"TankBoss/TankMiddleBroken.png" },
 		{ GraphicsID::TankLowerBroken,  SORA_TEXTURE_DIR L"TankBoss/TankLowerBroken.png" },
+		{ GraphicsID::TankBarrel,       SORA_TEXTURE_DIR L"TankBoss/TankBarrel.png" },
 		// タコボス
 		{ GraphicsID::TentacleNormal,    SORA_TEXTURE_DIR L"OctopusBoss/TentacleNormal.png" },
 		{ GraphicsID::TentacleDamaged,   SORA_TEXTURE_DIR L"OctopusBoss/TentacleDamaged.png" },

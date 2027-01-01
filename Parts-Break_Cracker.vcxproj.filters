@@ -240,6 +240,9 @@
     <ClCompile Include="Game\Boss\TankBoss\TankBoss.cpp">
       <Filter>Game\Boss\TankBoss</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\TankBoss\TankCannon.cpp">
+      <Filter>Game\Boss\TankBoss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -425,6 +428,9 @@
       <Filter>Game\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\TankBoss\TankBoss.h">
+      <Filter>Game\Boss\TankBoss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\TankBoss\TankCannon.h">
       <Filter>Game\Boss\TankBoss</Filter>
     </ClInclude>
   </ItemGroup>

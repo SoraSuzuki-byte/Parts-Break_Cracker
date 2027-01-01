@@ -88,7 +88,7 @@ TankBoss::TankBoss(GameContext& gameContext)
 	m_parts[static_cast<int>(TankPart::Upper)].SetImages(resources, UPPER_IMAGES);
 	m_parts[static_cast<int>(TankPart::Middle)].SetImages(resources, MIDDLE_IMAGES);
 	m_parts[static_cast<int>(TankPart::Lower)].SetImages(resources, LOWER_IMAGES);
-
+	m_cannon.SetImage(resources.GetGraphicsHandle(sora::GraphicsID::TankBarrel));
 
 	for (BossPart& part : m_parts)
 	{
@@ -126,6 +126,11 @@ void TankBoss::Update(float elapsedTime)
 	{
 		Move(elapsedTime);
 	}
+	// 上部が壊れていなければ、主砲を更新する
+	if (!m_parts[static_cast<int>(TankPart::Upper)].IsBroken())
+	{
+		m_cannon.Update(elapsedTime, m_position, GetTargetPosition());
+	}
 
 	for (BossPart& part : m_parts)
 	{
@@ -142,6 +147,8 @@ void TankBoss::Render() const
 	{
 		part.Render(m_gameContext);
 	}
+
+	m_cannon.Render(m_position);
 }
 
 // プレイヤー等の体との判定

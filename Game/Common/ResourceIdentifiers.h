@@ -38,6 +38,7 @@ namespace sora
         TankUpperBroken,
         TankMiddleBroken,
         TankLowerBroken,
+        TankBarrel,
         // タコボス
         TentacleNormal,
         TentacleDamaged,

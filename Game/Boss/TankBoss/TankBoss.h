@@ -11,6 +11,7 @@
 #pragma once
 #include <array>
 
+#include "TankCannon.h"
 #include "Game/Boss/Boss.h"
 #include "Game/Boss/BossPart.h"
 #include "Game/Common/Animator.h"
@@ -63,4 +64,7 @@ private:
 
 	std::array<BossPart, static_cast<int>(TankPart::Count)> m_parts;
 	Vector2D m_position{};
+
+	// 主砲
+	TankCannon m_cannon;
 };
