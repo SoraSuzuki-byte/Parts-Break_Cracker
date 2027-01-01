@@ -41,19 +41,14 @@ private:
 	const std::vector<int>* m_breakFrames = nullptr;
 
 
-private:
 	// 通常のステート
 	PartNormalState m_normalState;
-
 	// HPが半分以下のステート
 	PartDamagedState m_damagedState;
-
 	// 壊れたステート
 	PartBrokenState m_brokenState;
-
 	// 今のステート
 	BossPartState*    m_state       {nullptr};
-
 
 	// 部位破壊などのイベントを通知するオブジェクト（通知先）
 	IBossPartObserver* m_observer{ nullptr };
@@ -82,8 +77,11 @@ private:
 	// 攻撃中か？
 	bool m_isAttacking = false;
 
-	// optional（値あり/なしを保持）：値があれば四角の判定
+	// optional（値あり/なしを保持）：値があれば「四角の判定」
 	std::optional<HitBox> m_hitBox;  
+
+	bool m_isSolidWhenBroken = false;  // 壊れてもすり抜けないか
+
 
 public:
 	BossPart(const Vector2D& pos, float radius, int maxHp);
@@ -106,6 +104,9 @@ public:
 
 
 #pragma region 取得・設定
+
+	// 破壊後も押し出し判定を残すかを設定する（既定は false）
+	void SetSolidWhenBroken(bool isSolid) { m_isSolidWhenBroken = isSolid; }
 
 	/// <summary>
 	/// 攻撃中フラグを設定
@@ -231,6 +232,15 @@ private:
 	/// ステートを変更
 	/// </summary>
 	void ChangeState(BossPartState* nextState);
+
+
+/// <summary>
+/// 破壊状態に関わらず、四角と円が重なっているかだけを判定する
+/// </summary>
+/// <param name="center">判定対象の円の中心座標</param>
+/// <param name="radius">判定対象の円の半径</param>
+/// <returns>重なっていれば true、そうでなければ false</returns>
+bool IsOverlappingBox(const Vector2D& center, float radius) const;
 
 };
 

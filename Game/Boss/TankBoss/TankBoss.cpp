@@ -85,10 +85,16 @@ TankBoss::TankBoss(GameContext& gameContext)
 	m_parts[static_cast<int>(TankPart::Lower)].SetHitBox(LOWER_BOX);
 
 	const ResourceManager& resources = m_gameContext.m_resourceManager;
-
 	m_parts[static_cast<int>(TankPart::Upper)].SetImages(resources, UPPER_IMAGES);
 	m_parts[static_cast<int>(TankPart::Middle)].SetImages(resources, MIDDLE_IMAGES);
 	m_parts[static_cast<int>(TankPart::Lower)].SetImages(resources, LOWER_IMAGES);
+
+
+	for (BossPart& part : m_parts)
+	{
+		// 壊れても押し出し判定を残すように設定
+		part.SetSolidWhenBroken(true);
+	}
 }
 
 /// <summary>

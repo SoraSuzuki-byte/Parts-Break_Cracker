@@ -209,21 +209,7 @@ bool BossPart::IsHit(const Vector2D& center, float radius) const
 {
 	if (IsBroken()) return false; // 壊れた部位には当たらない
 
-
-	// 四角の当たり判定が設定されていれば、円と四角の当たり判定をする
-	if (m_hitBox)
-	{
-		const float boxX = m_centerPosition.x + m_hitBox->offset.x;
-		const float boxY = m_centerPosition.y + m_hitBox->offset.y;
-
-		// 四角の中で、円の中心に一番近い点
-		const float nearestX = std::clamp(center.x, boxX - m_hitBox->halfSize.x, boxX + m_hitBox->halfSize.x);
-		const float nearestY = std::clamp(center.y, boxY - m_hitBox->halfSize.y, boxY + m_hitBox->halfSize.y);
-
-		const float dx = center.x - nearestX;
-		const float dy = center.y - nearestY;
-		return (dx * dx + dy * dy) < (radius * radius);
-	}
+	if (m_hitBox) return IsOverlappingBox(center, radius);	// 四角の当たり判定が設定されていれば、円と四角の当たり判定をする
 
 
 	// 円と円の当たり判定
@@ -341,7 +327,7 @@ bool BossPart::TakeDamageFromAttack(int damage, int attackId)
 /// <returns>円と重なっているかどうか</returns>
 bool BossPart::CalcPushOut(const Vector2D& center, float radius, Vector2D& pushOut) const
 {
-	if (IsBroken()) return false; // 壊れた部位は、すり抜ける
+	if (IsBroken() && !m_isSolidWhenBroken) return false; // 壊れた部位は、すり抜ける(すり抜ける設定なら)
 
 	// 四角い当たり判定が設定されていれば、
 	// 円と四角の当たり判定をかわりにする
@@ -394,7 +380,7 @@ bool BossPart::CalcPushOut(const Vector2D& center, float radius, Vector2D& pushO
 /// <returns>重なっていれば true、そうでなければ false</returns>	
 bool BossPart::CalcBoxPushOut(const Vector2D& center, float radius, Vector2D& pushOut) const
 {
-	if (!IsHit(center, radius)) return false;
+	if (!IsOverlappingBox(center, radius)) return false;
 
 	const float boxX = m_centerPosition.x + m_hitBox->offset.x;
 	const float boxY = m_centerPosition.y + m_hitBox->offset.y;
@@ -430,4 +416,28 @@ void BossPart::ChangeState(BossPartState* nextState)
 
 	m_state = nextState; // ポインタを切り替える
 	m_state->Enter(*this); // 新しい状態の開始処理
+}
+
+
+/// <summary>
+/// 破壊状態に関わらず、四角と円が重なっているかだけを判定する
+/// </summary>
+/// <param name="center">判定対象の円の中心座標</param>
+/// <param name="radius">判定対象の円の半径</param>
+/// <returns>重なっていれば true、そうでなければ false</returns>
+bool BossPart::IsOverlappingBox(const Vector2D& center, float radius) const
+{
+	// 四角の当たり判定が設定されていれば、円と四角の当たり判定をする
+	if (!m_hitBox) return false;
+	
+	const float boxX = m_centerPosition.x + m_hitBox->offset.x;
+	const float boxY = m_centerPosition.y + m_hitBox->offset.y;
+
+	// 四角の中で、円の中心に一番近い点
+	const float nearestX = std::clamp(center.x, boxX - m_hitBox->halfSize.x, boxX + m_hitBox->halfSize.x);
+	const float nearestY = std::clamp(center.y, boxY - m_hitBox->halfSize.y, boxY + m_hitBox->halfSize.y);
+
+	const float dx = center.x - nearestX;
+	const float dy = center.y - nearestY;
+	return (dx * dx + dy * dy) < (radius * radius);
 }
