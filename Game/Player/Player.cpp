@@ -264,6 +264,11 @@ void Player::ApplyPushOut(const Vector2D& pushOut)
 			m_velocityY = 0.0f;
 		}
 	}
+	else if (pushOut.y > 0.0f && m_velocityY < 0.0f)
+	{
+		m_velocityY = 0.0f;
+	}
+
 	ClampToScreen(); // 画面から出ないようにする
 }
 

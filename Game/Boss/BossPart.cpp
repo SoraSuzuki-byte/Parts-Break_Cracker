@@ -385,19 +385,22 @@ bool BossPart::CalcBoxPushOut(const Vector2D& center, float radius, Vector2D& pu
 	const float boxX = m_centerPosition.x + m_hitBox->offset.x;
 	const float boxY = m_centerPosition.y + m_hitBox->offset.y;
 
-	// 左・右・上へ出るのに必要な距離（下に押すと地面にめり込むので、下方向は入れていません）
+	// 上下左右へ出るのに必要な距離
 	const float left = center.x + radius - (boxX - m_hitBox->halfSize.x);
 	const float right = boxX + m_hitBox->halfSize.x - (center.x - radius);
 	const float up = center.y + radius - (boxY - m_hitBox->halfSize.y);
+	const float down = boxY + m_hitBox->halfSize.y - (center.y - radius);
 
 	// 一番短い方向に押し出す
-	if (up <= left && up <= right) pushOut = { 0.0f, -up };
-	else if (left < right)         pushOut = { -left, 0.0f };
-	else                           pushOut = { right, 0.0f };
+	const float shortest = (std::min)({ left, right, up, down });
+
+	if (shortest == up)        pushOut = { 0.0f, -up };
+	else if (shortest == down) pushOut = { 0.0f, down };
+	else if (shortest == left) pushOut = { -left, 0.0f };
+	else                       pushOut = { right, 0.0f };
 
 	return true;
 }
-
 
 
 
