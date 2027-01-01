@@ -336,6 +336,10 @@ bool BossPart::CalcPushOut(const Vector2D& center, float radius, Vector2D& pushO
 {
 	if (IsBroken()) return false; // 壊れた部位は、すり抜ける
 
+	// 四角い当たり判定が設定されていれば、
+	// 円と四角の当たり判定をかわりにする
+	if (m_hitBox) return CalcBoxPushOut(center, radius, pushOut);
+
 	// 部位からPlayerへ向かうベクトル
 	const float dx = center.x - m_centerPosition.x;
 	const float dy = center.y - m_centerPosition.y;
@@ -369,6 +373,38 @@ bool BossPart::CalcPushOut(const Vector2D& center, float radius, Vector2D& pushO
 		return true;
 	}
 }
+
+
+
+
+
+/// <summary>
+/// 四角いと円の当たり判定を計算し、重なっていれば押し出すベクトルを計算して処理もする
+/// </summary>
+/// <param name="center">対象円の中心座標</param>
+/// <param name="radius">対象円の半径</param>
+/// <param name="pushOut">重なりを解消するための押し出しベクトル（出力）</param>
+/// <returns>重なっていれば true、そうでなければ false</returns>	
+bool BossPart::CalcBoxPushOut(const Vector2D& center, float radius, Vector2D& pushOut) const
+{
+	if (!IsHit(center, radius)) return false;
+
+	const float boxX = m_centerPosition.x + m_hitBox->offset.x;
+	const float boxY = m_centerPosition.y + m_hitBox->offset.y;
+
+	// 左・右・上へ出るのに必要な距離（下に押すと地面にめり込むので、下方向は入れていません）
+	const float left = center.x + radius - (boxX - m_hitBox->halfSize.x);
+	const float right = boxX + m_hitBox->halfSize.x - (center.x - radius);
+	const float up = center.y + radius - (boxY - m_hitBox->halfSize.y);
+
+	// 一番短い方向に押し出す
+	if (up <= left && up <= right) pushOut = { 0.0f, -up };
+	else if (left < right)         pushOut = { -left, 0.0f };
+	else                           pushOut = { right, 0.0f };
+
+	return true;
+}
+
 
 
 

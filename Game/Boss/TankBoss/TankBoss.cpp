@@ -101,6 +101,12 @@ void TankBoss::Render() const
 // プレイヤー等の体との判定
 bool TankBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut, bool& dealsDamage) const
 {
+	dealsDamage = false;  // 攻撃はまだない
+
+	for (const BossPart& part : m_parts)
+	{
+		if (part.CalcPushOut(center, radius, pushOut)) return true;
+	}
 	return false;
 }
 

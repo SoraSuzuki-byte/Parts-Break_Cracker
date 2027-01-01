@@ -103,6 +103,8 @@ public:
 	// 破壊アニメーションを開始させる
 	void StartBreakEffect();
 
+
+
 #pragma region 取得・設定
 
 	/// <summary>
@@ -111,9 +113,8 @@ public:
 	/// <param name="isAttacking">trueなら攻撃中になる</param>
 	void SetAttacking(bool isAttacking) { m_isAttacking = isAttacking; }
 
-
 	/// <summary>
-	/// 矩形（AABB）の当たり判定を設定する
+	/// 矩形（AABB）の当たり判定を、設定する
 	/// </summary>
 	/// <param name="hitBox">部位の中心からのずれと半サイズを持つ当たり判定情報</param>
 	void SetHitBox(const HitBox& hitBox) { m_hitBox = hitBox; }
@@ -125,7 +126,6 @@ public:
 	/// <param name="set">設定する画像IDのセット</param>
 	void SetImages(const ResourceManager& rm, const PartImageSet& set);
 
-
 	/// <summary>
 	/// 部位の状態に応じた画像ハンドルを設定する
 	/// </summary>
@@ -135,7 +135,6 @@ public:
 	{
 		m_images[static_cast<int>(type)] = handle;
 	}
-
 
 	/// <summary>
 	/// 破壊エフェクト用のアニメーションコマ配列を設定する
@@ -147,32 +146,24 @@ public:
 	}
 
 
-
-
 	// 当たったかどうかの判定
 	bool IsHit(const Vector2D& center, float radius) const;
-
 
 	// ダメージを受け、HPが減る
 	void TakeDamage(int damage);
 
-
 	// HPがあるかどうか
 	bool IsBroken() const { return m_hp <= 0; }
-
 
 	// 現在のHPのゲッター
 	int GetHp() const {	return m_hp; }
 
-
 	// 最大HPのゲッター
 	int GetMaxHp() const { return m_maxHp; }
-
 
 	// 半径・中心のゲッター
 	Vector2D GetCenter() const { return m_centerPosition; }
 	float GetRadius() const { return m_radius; }
-
 
 	// Stateのゲッター
 	PartNormalState* GetPartNormalState() { return &m_normalState; }
@@ -186,7 +177,6 @@ public:
 	/// <param name="pos"></param>
 	void SetPosition(const Vector2D& pos) { m_centerPosition = pos;	}
 
-
 	/// <summary>
 	/// 部位破壊通知用のオブザーバーとパーツのインデックスを設定する
 	/// </summary>
@@ -194,18 +184,15 @@ public:
 	/// <param name="index">設定する部位のインデックス</param>
 	void SetObserver(IBossPartObserver* observer, int index);
 
-
 	/// <summary>
 	/// パーツが破壊されたことをオブザーバーに通知する
 	/// </summary>
 	void NotifyBroken();
 
-
 	/// <summary>
 	/// パーツを強制的に破壊状態にする
 	/// </summary>
 	void ForceBreak();
-
 
 	/// <summary>
 	/// 攻撃IDを確認し、未ヒットの攻撃であればダメージを受ける
@@ -215,7 +202,6 @@ public:
 	/// <returns>ダメージを受けた場合はtrue、すでにヒット済みの場合はfalse</returns>
 	bool TakeDamageFromAttack(int damage, int attackId);
 
-#pragma endregion
 
 
 	/// <summary>
@@ -228,9 +214,17 @@ public:
 	bool CalcPushOut(const Vector2D& center, float radius, Vector2D& pushOut) const;
 
 
+	/// <summary>
+	/// 四角いと円の当たり判定を計算し、重なっていれば押し出すベクトルを計算して処理もする
+	/// </summary>
+	/// <param name="center">対象円の中心座標</param>
+	/// <param name="radius">対象円の半径</param>
+	/// <param name="pushOut">重なりを解消するための押し出しベクトル（出力）</param>
+	/// <returns>重なっていれば true、そうでなければ false</returns>	
+	bool CalcBoxPushOut(const Vector2D& center, float radius, Vector2D& pushOut) const;
 
 
-
+#pragma endregion
 // 内部処理
 private:
 	/// <summary>
