@@ -77,18 +77,20 @@ void TankCannon::Update(float elapsedTime, const Vector2D& tankPosition, const V
 /// <summary>
 /// 描画
 /// </summary>
-void TankCannon::Render(const Vector2D& tankPosition) const
+void TankCannon::Render(const Vector2D& tankPosition, bool isBroken) const
 {
 	// 真上を超えたら右向きなので、上下を反転する
 	const double scaleY = (m_angleDegree > 90.0f) ? -1.0 : 1.0;
 
+	// 画像のハンドルを選ぶ
+	const int handle = isBroken ? m_brokenHandle : m_handle;
 	DrawRotaGraph3(
 		static_cast<int>(tankPosition.x + PIVOT_OFFSET.x),
 		static_cast<int>(tankPosition.y + PIVOT_OFFSET.y),
 		IMAGE_PIVOT_X, IMAGE_PIVOT_Y,
 		1.0, scaleY,
 		m_angleDegree * DX_PI_F / 180.0f,
-		m_handle, TRUE);
+		handle, TRUE);
 
 
 	if (m_state == State::Warn)

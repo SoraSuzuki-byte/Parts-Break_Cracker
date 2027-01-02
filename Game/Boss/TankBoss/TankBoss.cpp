@@ -80,19 +80,24 @@ TankBoss::TankBoss(GameContext& gameContext)
 	{ TANK_POS,  LOWER_RADIUS,  LOWER_HP },
 } }
 {
+	// 部位の当たり判定を設定
 	m_parts[static_cast<int>(TankPart::Upper)].SetHitBox(UPPER_BOX);
 	m_parts[static_cast<int>(TankPart::Middle)].SetHitBox(MIDDLE_BOX);
 	m_parts[static_cast<int>(TankPart::Lower)].SetHitBox(LOWER_BOX);
 
+	// 画像を設定
 	const ResourceManager& resources = m_gameContext.m_resourceManager;
 	m_parts[static_cast<int>(TankPart::Upper)].SetImages(resources, UPPER_IMAGES);
 	m_parts[static_cast<int>(TankPart::Middle)].SetImages(resources, MIDDLE_IMAGES);
 	m_parts[static_cast<int>(TankPart::Lower)].SetImages(resources, LOWER_IMAGES);
-	m_cannon.SetImage(resources.GetGraphicsHandle(sora::GraphicsID::TankBarrel));
+	m_cannon.SetImages(
+		resources.GetGraphicsHandle(sora::GraphicsID::TankBarrel),
+		resources.GetGraphicsHandle(sora::GraphicsID::TankBarrelBroken)
+	);
 
+	// 壊れても押し出し判定を残すように設定
 	for (BossPart& part : m_parts)
 	{
-		// 壊れても押し出し判定を残すように設定
 		part.SetSolidWhenBroken(true);
 	}
 }
@@ -157,9 +162,11 @@ void TankBoss::Render() const
 		part.Render(m_gameContext);
 	}
 
-	m_cannon.Render(m_position);
 	m_bomber.Render();
 	m_missile.Render();
+
+	const bool isUpperBroken = m_parts[static_cast<int>(TankPart::Upper)].IsBroken();
+	m_cannon.Render(m_position, isUpperBroken);
 }
 
 

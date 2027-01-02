@@ -16,9 +16,13 @@ class TankCannon
 public:
 	void Reset();
 	void Update(float elapsedTime, const Vector2D& tankPosition, const Vector2D& targetPosition, bool canTurn);
-	void Render(const Vector2D& tankPosition) const;
+	void Render(const Vector2D& tankPosition, bool isBroken) const;
 	bool IsShellHit(const Vector2D& center, float radius) const;
-	void SetImage(int handle) { m_handle = handle; }
+	void SetImages(int normalHandle, int brokenHandle)
+	{
+		m_handle = normalHandle;
+		m_brokenHandle = brokenHandle;
+	}
 private:
 	/// <summary>
 	/// 主砲を回す
@@ -55,6 +59,7 @@ private:
 	enum class State { Aim, Warn, Rest };  // 発射は一瞬なので状態にしない
 	State m_state{ State::Aim };
 	float m_timer{ 0.0f };
-	int m_handle{ -1 };
+	int m_handle{ -1 };     // 通常の画像（未設定時は -1）
+	int m_brokenHandle{ -1 }; // 破壊後の画像
 	float m_angleDegree{ 0.0f }; // 左向きが0度
 };
