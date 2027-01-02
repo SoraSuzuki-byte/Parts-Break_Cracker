@@ -40,6 +40,10 @@ void TitleScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCo
     //UNREFERENCED_PARAMETER(elapsedTime);
     UNREFERENCED_PARAMETER(keyCondition);
 
+	// カーソル点滅タイマーを減らす
+    m_cursorBlinkTimer--;
+	if (m_cursorBlinkTimer < 0.0f) m_cursorBlinkTimer = CURSOR_BLINK_INTERVAL_MS * 2.0f;
+
     // 上下キーで選択変更
     {
         constexpr int optionCount = static_cast<int>(TitleMenuOption::Count);
@@ -115,9 +119,10 @@ void TitleScene::Render()
         const int centerY = baseY + lineHeight * i;
 
         // ラベル本体だけを中央揃えして、選択中の項目は色やカーソルで強調
-        if (isSelected)
+        if (isSelected 
+            && m_cursorBlinkTimer < CURSOR_BLINK_INTERVAL_MS)
         {
-            mylib::DrawStringAligned(Screen::CENTER_X - 220, centerY, L"▶", mylib::StringAlign::Center, fontSize);
+            mylib::DrawStringAligned(Screen::CENTER_X - 240, centerY, L"▶", mylib::StringAlign::Center, fontSize);
         }
 
         mylib::DrawStringAligned(Screen::CENTER_X, centerY, labels[i], mylib::StringAlign::Center, fontSize);

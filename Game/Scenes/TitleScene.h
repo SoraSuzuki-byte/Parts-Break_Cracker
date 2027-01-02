@@ -30,6 +30,9 @@ private:
     // 決定に必要な長押し時間
     static constexpr float EnterConfirmDuration = 0.5f;
 
+	// カーソルの点滅間隔（秒）
+    static constexpr float CURSOR_BLINK_INTERVAL_MS = 0.5f;
+
 /// 変数
 private: 
     // ゲームコンテキスト
@@ -39,13 +42,16 @@ private:
     TitleMenuOption m_currentMenuOption = Tutorial;
 
     // Enterキー長押し時間（秒）
-    float m_enterHoldTime = 0.0f;
+    float m_enterHoldTime{};
+
+    // 選択中カーソルの点滅タイマー
+    float m_cursorBlinkTimer{};
 
     // 前フレームのEnterキー押下状態（トリガー検出用）
     bool m_prevEnterPressed = false;
 
     // チラつき用のカウンタ
-    int m_renderFrame = 0;
+    int m_renderFrame{};
 
 /// 関数
 public:
