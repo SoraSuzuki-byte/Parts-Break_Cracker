@@ -12,9 +12,13 @@ namespace sora
 {
     enum class GraphicsID : uint16_t
     {
+		// タイトル画面のUI
+        TitleUI,
+
         // 背景
         BgTitle,
         BgTutorial,
+        BgSelect,
         BgWin,
         BgLose,
         BgStage01,

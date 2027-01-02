@@ -99,6 +99,9 @@ void SelectScene::Update(SceneManager& sceneManager, float elapsedTime, int keyC
 /// </summary>
 void SelectScene::Render()
 {
+    const int graphicsHandle_Bg = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgSelect);
+    DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle_Bg, TRUE);
+
     mylib::DrawStringAligned(Screen::CENTER_X,  200, L"BackSpace：戻る", mylib::StringAlign::Center, 50);
 
 

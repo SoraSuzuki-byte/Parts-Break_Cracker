@@ -23,9 +23,13 @@ namespace sora
 	};
 	inline constexpr GraphicsEntry GRAPHICS_TABLE[] =
 	{
+		// タイトル画面のUI
+		{ GraphicsID::TitleUI, SORA_TEXTURE_DIR L"title_UI.png" },
+
 		// 背景
 		{ GraphicsID::BgTitle,    SORA_TEXTURE_DIR L"bg_title.png" },
 		{ GraphicsID::BgTutorial, SORA_TEXTURE_DIR L"bg_tutorial.jpeg" },
+		{ GraphicsID::BgSelect,   SORA_TEXTURE_DIR L"bg_select.png" },
 		{ GraphicsID::BgWin,      SORA_TEXTURE_DIR L"bg_win.jpg" },
 		{ GraphicsID::BgLose,     SORA_TEXTURE_DIR L"bg_lose.jpg" },
 		{ GraphicsID::BgStage01,  SORA_TEXTURE_DIR L"bg_stage01.png" },

@@ -36,7 +36,7 @@ TitleScene::TitleScene(GameContext& gameContext)
     : m_gameContext{ gameContext }
     , m_slime{ gameContext, TitleSlime::Area{
           350.0f,             // 左端
-          Screen::WIDTH - 20.0f ,  // 右端
+          Screen::WIDTH + 60.0f ,  // 右端
           Screen::HEIGHT - 40.0f } }  // 足元
 {
 }
@@ -123,6 +123,8 @@ void TitleScene::Render()
     DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle_Bg, TRUE);
     const int graphicsHandle_Logo = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::Logo);
     DrawRotaGraph(Screen::WIDTH / 2, (Screen::HEIGHT - 350) / 2, 1.0, 0.0, graphicsHandle_Logo, TRUE);
+    const int graphicsHandle_TitleUI = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::TitleUI);
+    DrawGraph(0, 0, graphicsHandle_TitleUI, TRUE);
 
     m_slime.Render();
 
@@ -133,9 +135,10 @@ void TitleScene::Render()
     };
 
     // 画面下部寄りに配置
-    const int baseY = Screen::CENTER_Y + 180;
-    const int lineHeight = 56;
+    const int baseY = Screen::CENTER_Y + 150;
+    const int lineHeight = 70;
     const int fontSize = 40;
+    const int arrowFontSize = 70;
 
     for (int i = 0; i < static_cast<int>(TitleMenuOption::Count); ++i)
     {
@@ -146,7 +149,7 @@ void TitleScene::Render()
         if (isSelected 
             && m_cursorBlinkTimer < CURSOR_BLINK_INTERVAL_MS)
         {
-            mylib::DrawStringAligned(Screen::CENTER_X - 240, centerY, L"▶", mylib::StringAlign::Center, fontSize);
+            mylib::DrawStringAligned(Screen::CENTER_X - 240, centerY - 16.0f, L"▶", mylib::StringAlign::Center, arrowFontSize);
         }
 
         mylib::DrawStringAligned(Screen::CENTER_X, centerY, labels[i], mylib::StringAlign::Center, fontSize);
