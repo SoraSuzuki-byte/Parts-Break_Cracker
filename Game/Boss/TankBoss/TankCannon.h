@@ -15,9 +15,10 @@ class TankCannon
 {
 public:
 	void Reset();
-	void SetImage(int handle) { m_handle = handle; }
 	void Update(float elapsedTime, const Vector2D& tankPosition, const Vector2D& targetPosition, bool canTurn);
 	void Render(const Vector2D& tankPosition) const;
+	bool IsShellHit(const Vector2D& center, float radius) const;
+	void SetImage(int handle) { m_handle = handle; }
 private:
 	/// <summary>
 	/// 主砲を回す
@@ -39,6 +40,9 @@ private:
 	/// </summary>
 	/// <param name="elapsedTime">前フレームからの経過時間</param>
 	void UpdateShell(float elapsedTime);
+
+
+
 
 	// 弾1発分の
 	struct Shell

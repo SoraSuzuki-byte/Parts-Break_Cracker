@@ -31,6 +31,8 @@ namespace
 
 	constexpr float MUZZLE_LENGTH = 270.0f;  // 回転軸から砲口までの距離
 	constexpr float SHELL_SPEED = 600.0f;    // 弾丸の速度（1秒あたりの移動量）
+
+	constexpr float SHELL_RADIUS = 12.0f; // 弾の半径
 }
 
 /// <summary>
@@ -101,12 +103,32 @@ void TankCannon::Render(const Vector2D& tankPosition) const
 		DrawCircle(
 			static_cast<int>(m_shell->position.x),
 			static_cast<int>(m_shell->position.y),
-			8, GetColor(255, 200, 0), TRUE);
+			SHELL_RADIUS, GetColor(255, 200, 0), TRUE);
 	}
 }
 
 
+/// <summary>
+/// 砲弾が指定の円と当たっているか判定する
+/// </summary>
+/// <param name="center">判定する円の中心座標</param>
+/// <param name="radius">判定する円の半径</param>
+/// <returns>当たっていればtrue</returns>
+bool TankCannon::IsShellHit(const Vector2D& center, float radius) const
+{
+	if (!m_shell) return false;
 
+	const float dx = center.x - m_shell->position.x;
+	const float dy = center.y - m_shell->position.y;
+	const float r = radius + SHELL_RADIUS;
+	return (dx * dx + dy * dy) < (r * r);
+}
+
+
+
+
+
+#pragma region 内部実装
 /// <summary>
 /// 主砲を回す
 /// </summary>
@@ -121,7 +143,7 @@ void TankCannon::Turn(float elapsedTime, const Vector2D& tankPosition, const Vec
 
 	// 水平から何度上か（画面は下が＋なので、dy を反転する）
 	float elevation = std::atan2(-dy, std::abs(dx)) * 180.0f / DX_PI_F;
-	elevation = std::clamp(elevation, -20.0f, 45.0f);
+	elevation = std::clamp(elevation, -20.0f, 90.0f);
 
 	// 右側なら、左右を反転した角度にする
 	const float targetDegree = (dx < 0.0f) ? elevation : 180.0f - elevation;
@@ -130,7 +152,7 @@ void TankCannon::Turn(float elapsedTime, const Vector2D& tankPosition, const Vec
 
 	// 反対側へ回っている途中か
 	isTurningAround = 
-		(m_angleDegree > 45.0f && m_angleDegree < 135.0f)
+		(m_angleDegree > 90.0f && m_angleDegree < 135.0f)
 		|| ((m_angleDegree > 90.0f) != (targetDegree > 90.0f));
 
 	m_angleDegree += std::clamp(targetDegree - m_angleDegree, -maxStep, maxStep);
@@ -169,3 +191,4 @@ void TankCannon::UpdateShell(float elapsedTime)
 	const Vector2D& p = m_shell->position;
 	if (p.x < 0.0f || p.x > 1280.0f || p.y < 0.0f || p.y > 720.0f) m_shell.reset();
 }
+#pragma endregion

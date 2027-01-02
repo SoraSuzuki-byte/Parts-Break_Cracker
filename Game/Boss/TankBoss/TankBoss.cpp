@@ -52,16 +52,16 @@ namespace
 	// Upper（上部）
 	constexpr float UPPER_RADIUS = 50.0f;
 	constexpr int   UPPER_HP = 200;
-	const HitBox UPPER_BOX{ { -4.0f, -48.0f },{ 124.0f, 71.0f } };
+	const HitBox UPPER_BOX{ { -4.0f, -20.0f },{ 124.0f, 40.0f } };
 
 	// Middle（中部）
 	constexpr float MIDDLE_RADIUS = 50.0f;
 	constexpr int   MIDDLE_HP = 300;
-	const HitBox MIDDLE_BOX{ { -2.0f,  45.0f },{ 130.0f, 41.0f } };
+	const HitBox MIDDLE_BOX{ { -2.0f,  60.0f },{ 130.0f, 41.0f } };
 
 	// Lower（下部）
 	constexpr float LOWER_RADIUS = 50.0f;
-	constexpr int   LOWER_HP = 500;
+	constexpr int   LOWER_HP = 1000;
 	const HitBox LOWER_BOX{ { 0.0f, 101.0f },{ 166.0f, 53.0f } };
 
 	// 最大HP
@@ -162,6 +162,13 @@ void TankBoss::Render() const
 bool TankBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Vector2D& pushOut, bool& dealsDamage) const
 {
 	dealsDamage = false;  // 攻撃はまだない
+
+	if (m_cannon.IsShellHit(center, radius))
+	{
+		dealsDamage = true;
+		pushOut = { 0.0f, 0.0f };  // 弾は押し出さない
+		return true;
+	}
 
 	for (const BossPart& part : m_parts)
 	{
