@@ -12,6 +12,7 @@
 #include <array>
 
 #include "TankCannon.h"
+#include "TankBomber.h"
 #include "Game/Boss/Boss.h"
 #include "Game/Boss/BossPart.h"
 #include "Game/Common/Animator.h"
@@ -67,4 +68,6 @@ private:
 
 	// 主砲
 	TankCannon m_cannon;
+	// 爆弾投下
+	TankBomber m_bomber;
 };

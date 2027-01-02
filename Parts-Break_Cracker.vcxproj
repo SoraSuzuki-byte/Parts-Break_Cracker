@@ -152,6 +152,7 @@
     <ClCompile Include="Game\Boss\States\PartBrokenState.cpp" />
     <ClCompile Include="Game\Boss\States\PartDamagedState.cpp" />
     <ClCompile Include="Game\Boss\States\PartNormalState.cpp" />
+    <ClCompile Include="Game\Boss\TankBoss\TankBomber.cpp" />
     <ClCompile Include="Game\Boss\TankBoss\TankBoss.cpp" />
     <ClCompile Include="Game\Boss\TankBoss\TankCannon.cpp" />
     <ClCompile Include="Game\Common\Animator.cpp" />
@@ -204,6 +205,7 @@
     <ClInclude Include="Game\Boss\States\PartBrokenState.h" />
     <ClInclude Include="Game\Boss\States\PartDamagedState.h" />
     <ClInclude Include="Game\Boss\States\PartNormalState.h" />
+    <ClInclude Include="Game\Boss\TankBoss\TankBomber.h" />
     <ClInclude Include="Game\Boss\TankBoss\TankBoss.h" />
     <ClInclude Include="Game\Boss\TankBoss\TankCannon.h" />
     <ClInclude Include="Game\Common\Animator.h" />

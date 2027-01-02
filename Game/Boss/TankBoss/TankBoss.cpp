@@ -56,7 +56,7 @@ namespace
 
 	// Middle（中部）
 	constexpr float MIDDLE_RADIUS = 50.0f;
-	constexpr int   MIDDLE_HP = 300;
+	constexpr int   MIDDLE_HP = 600;
 	const HitBox MIDDLE_BOX{ { -2.0f,  60.0f },{ 130.0f, 41.0f } };
 
 	// Lower（下部）
@@ -114,6 +114,7 @@ void TankBoss::Initialize()
 		part.Initialize();
 	}
 	m_cannon.Reset();
+	m_bomber.Reset();
 }
 /// <summary>
 /// 更新
@@ -130,6 +131,10 @@ void TankBoss::Update(float elapsedTime)
 	// 上部が壊れていなければ、主砲を更新する
 	const bool canTurn = !m_parts[static_cast<int>(TankPart::Upper)].IsBroken();
 	m_cannon.Update(elapsedTime, m_position, GetTargetPosition(), canTurn);
+
+	// 中部が壊れていなければ、爆弾投下を更新する
+	const bool canThrow = !m_parts[static_cast<int>(TankPart::Middle)].IsBroken();
+	m_bomber.Update(elapsedTime, m_position, canThrow);
 
 	for (BossPart& part : m_parts)
 	{
@@ -148,6 +153,7 @@ void TankBoss::Render() const
 	}
 
 	m_cannon.Render(m_position);
+	m_bomber.Render();
 }
 
 
