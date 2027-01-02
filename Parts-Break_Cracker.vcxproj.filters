@@ -246,6 +246,12 @@
     <ClCompile Include="Game\Boss\TankBoss\TankBomber.cpp">
       <Filter>Game\Boss\TankBoss</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Boss\TankBoss\TankMissile.cpp">
+      <Filter>Game\Boss\TankBoss</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Boss\TankBoss\Explosion.cpp">
+      <Filter>Game\Boss\TankBoss</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -437,6 +443,12 @@
       <Filter>Game\Boss\TankBoss</Filter>
     </ClInclude>
     <ClInclude Include="Game\Boss\TankBoss\TankBomber.h">
+      <Filter>Game\Boss\TankBoss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\TankBoss\TankMissile.h">
+      <Filter>Game\Boss\TankBoss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Boss\TankBoss\Explosion.h">
       <Filter>Game\Boss\TankBoss</Filter>
     </ClInclude>
   </ItemGroup>

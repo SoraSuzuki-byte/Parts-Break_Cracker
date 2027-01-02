@@ -13,6 +13,7 @@
 
 #include "TankCannon.h"
 #include "TankBomber.h"
+#include "TankMissile.h"
 #include "Game/Boss/Boss.h"
 #include "Game/Boss/BossPart.h"
 #include "Game/Common/Animator.h"
@@ -70,4 +71,6 @@ private:
 	TankCannon m_cannon;
 	// 爆弾投下
 	TankBomber m_bomber;
+	// ミサイル
+	TankMissile m_missile;
 };

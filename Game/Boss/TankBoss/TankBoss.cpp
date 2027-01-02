@@ -115,6 +115,7 @@ void TankBoss::Initialize()
 	}
 	m_cannon.Reset();
 	m_bomber.Reset();
+	m_missile.Reset();
 }
 /// <summary>
 /// 更新
@@ -136,6 +137,10 @@ void TankBoss::Update(float elapsedTime)
 	const bool canThrow = !m_parts[static_cast<int>(TankPart::Middle)].IsBroken();
 	m_bomber.Update(elapsedTime, m_position, canThrow);
 
+	// 中部が壊れていなければ、ミサイルを更新する
+	const bool canFire = !m_parts[static_cast<int>(TankPart::Middle)].IsBroken();
+	m_missile.Update(elapsedTime, m_position, GetTargetPosition(), canFire);
+
 	for (BossPart& part : m_parts)
 	{
 		part.SetPosition(m_position);  // 3部位とも同じ座標
@@ -154,6 +159,7 @@ void TankBoss::Render() const
 
 	m_cannon.Render(m_position);
 	m_bomber.Render();
+	m_missile.Render();
 }
 
 
@@ -169,7 +175,7 @@ bool TankBoss::IsCollidingWithCircle(const Vector2D& center, float radius, Vecto
 {
 	dealsDamage = false;  // 攻撃はまだない
 
-	if (m_cannon.IsShellHit(center, radius) || m_bomber.IsExplosionHit(center, radius)) 
+	if (m_cannon.IsShellHit(center, radius) || m_bomber.IsExplosionHit(center, radius) || m_missile.IsExplosionHit(center, radius)) 
 	{
 		dealsDamage = true;
 		pushOut = { 0.0f, 0.0f };  // 弾は押し出さない
