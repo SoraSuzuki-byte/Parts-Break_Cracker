@@ -5,14 +5,15 @@
     @date   2026年10月28日
 */
 #include "pch.h"
+#include <cassert>
+
 #include "SceneManager.h"
 #include "Game/Common/GameContext.h"
-#include "TitleScene.h"
+#include "TitleScene/TitleScene.h"
 #include "TutorialScene/TutorialScene.h"
 #include "SelectScene.h"
 #include "PlayScene.h"
 #include "ResultScene.h"
-#include <cassert>
 
 /// <summary>
 /// コンストラクタ

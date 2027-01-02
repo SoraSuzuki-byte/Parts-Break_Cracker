@@ -45,7 +45,7 @@ void ResultScene::Update(SceneManager& sceneManager, float elapsedTime, int keyC
     if (keyTrigger & PAD_INPUT_10)
     {
         // シーンを変更する
-        sceneManager.RequestNextSceneID(SceneID::TitleSceneID);
+        sceneManager.RequestNextSceneID(SceneID::SelectSceneID);
     }
 
     // 戦闘結果を取得して保持する

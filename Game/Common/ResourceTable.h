@@ -24,7 +24,7 @@ namespace sora
 	inline constexpr GraphicsEntry GRAPHICS_TABLE[] =
 	{
 		// 背景
-		{ GraphicsID::BgTitle,    SORA_TEXTURE_DIR L"bg_title.jpg" },
+		{ GraphicsID::BgTitle,    SORA_TEXTURE_DIR L"bg_title.png" },
 		{ GraphicsID::BgTutorial, SORA_TEXTURE_DIR L"bg_tutorial.jpeg" },
 		{ GraphicsID::BgWin,      SORA_TEXTURE_DIR L"bg_win.jpg" },
 		{ GraphicsID::BgLose,     SORA_TEXTURE_DIR L"bg_lose.jpg" },

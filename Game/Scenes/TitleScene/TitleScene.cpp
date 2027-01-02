@@ -6,12 +6,27 @@
 */
 #include "pch.h"
 #include "TitleScene.h"
-#include "SceneID.h"
-#include "SceneManager.h"
+#include "Game/Scenes/SceneID.h"
+#include "Game/Scenes/SceneManager.h"
 #include "Game/Screen.h"
 #include "Game/Common/GameContext.h"
 #include "Library/MyLib/MyLibDrawString.h"
 #include "Library/MyLib/MyLibDrawProgressBorder.h"
+
+namespace
+{
+    // centerX を中心に、指定のサイズと色で文字を描画する
+    void DrawCenteredString(int centerX, int topY, const wchar_t* text, int fontSize, unsigned int color)
+    {
+        const int oldFontSize = GetFontSize();
+        SetFontSize(fontSize);
+
+        const int width = GetDrawStringWidth(text, static_cast<int>(wcslen(text)));
+        DrawString(centerX - width / 2, topY, text, color);
+
+        SetFontSize(oldFontSize);
+    }
+}
 
 /// <summary>
 /// コンストラクタ
@@ -19,6 +34,10 @@
 /// <param name="gameContext">ゲームコンテキスト</param>
 TitleScene::TitleScene(GameContext& gameContext)
     : m_gameContext{ gameContext }
+    , m_slime{ gameContext, TitleSlime::Area{
+          350.0f,             // 左端
+          Screen::WIDTH - 20.0f ,  // 右端
+          Screen::HEIGHT - 40.0f } }  // 足元
 {
 }
 
@@ -28,6 +47,7 @@ TitleScene::TitleScene(GameContext& gameContext)
 void TitleScene::Initialize()
 {
     m_gameContext.m_resourceManager.PlayBgm(sora::BgmID::Title, true);
+    m_slime.Initialize();
 }
 
 /// <summary>
@@ -39,6 +59,9 @@ void TitleScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCo
     // 未使用変数の警告を防止
     //UNREFERENCED_PARAMETER(elapsedTime);
     UNREFERENCED_PARAMETER(keyCondition);
+
+    m_slime.Update(elapsedTime, keyCondition);
+
 
 	// カーソル点滅タイマーを減らす
     m_cursorBlinkTimer--;
@@ -97,10 +120,11 @@ void TitleScene::Update(SceneManager& sceneManager, float elapsedTime, int keyCo
 void TitleScene::Render()
 {
     const int graphicsHandle_Bg = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::BgTitle);
-    //DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle_Bg, TRUE);
+    DrawRotaGraph(Screen::WIDTH / 2, Screen::HEIGHT / 2, 1.0, 0.0, graphicsHandle_Bg, TRUE);
     const int graphicsHandle_Logo = m_gameContext.m_resourceManager.GetGraphicsHandle(sora::GraphicsID::Logo);
-    DrawRotaGraph(Screen::WIDTH / 2, (Screen::HEIGHT - 600) / 2, 1.0, 0.0, graphicsHandle_Logo, TRUE);
+    DrawRotaGraph(Screen::WIDTH / 2, (Screen::HEIGHT - 350) / 2, 1.0, 0.0, graphicsHandle_Logo, TRUE);
 
+    m_slime.Render();
 
     const wchar_t* labels[] = {
             L"チュートリアルステージ",
@@ -109,7 +133,7 @@ void TitleScene::Render()
     };
 
     // 画面下部寄りに配置
-    const int baseY = Screen::CENTER_Y + 210;
+    const int baseY = Screen::CENTER_Y + 180;
     const int lineHeight = 56;
     const int fontSize = 40;
 
@@ -152,20 +176,33 @@ void TitleScene::Render()
         const int glitchCenterX = Screen::CENTER_X;
         const int glitchCenterY = Screen::CENTER_Y;
 
-        if (label != nullptr && !isDropout)
+        if (label != nullptr)
         {
-            if (isGhost)
+            constexpr int FRONT_FONT_SIZE = 70;
+            constexpr int BACK_FONT_SIZE = 74;
+            // 大きい分だけ上にずらして、上下の中心を揃える
+            constexpr int BACK_OFFSET_Y = (BACK_FONT_SIZE - FRONT_FONT_SIZE) / 2;
+
+            // 背面の黒文字（チラつかせない）
+            DrawCenteredString(glitchCenterX, glitchCenterY - BACK_OFFSET_Y,
+                label, BACK_FONT_SIZE, GetColor(0, 0, 0));
+
+            // 前面の白文字（チラつかせる）
+            if (!isDropout)
             {
-                // 残像・走査線ズレっぽい薄表示
-                SetDrawBlendMode(DX_BLENDMODE_ALPHA, 90);
-                mylib::DrawStringAligned(glitchCenterX + 3, glitchCenterY, label, mylib::StringAlign::Center, 70);
-                SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+                if (isGhost)
+                {
+                    // 残像・走査線ズレっぽい薄表示
+                    SetDrawBlendMode(DX_BLENDMODE_ALPHA, 90);
+                    DrawCenteredString(glitchCenterX + 3, glitchCenterY,
+                        label, FRONT_FONT_SIZE, GetColor(255, 255, 255));
+                    SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+                }
+
+                DrawCenteredString(glitchCenterX, glitchCenterY,
+                    label, FRONT_FONT_SIZE, GetColor(255, 255, 255));
             }
-
-            mylib::DrawStringAligned(glitchCenterX, glitchCenterY, label, mylib::StringAlign::Center, 70);
-        }
-
-        const float progress = m_enterHoldTime / EnterConfirmDuration;
+        }        const float progress = m_enterHoldTime / EnterConfirmDuration;
         // Enter長押し中はチラつき文字の周囲に白い枠を描画
         if (progress > 0.0f && label != nullptr)
         {

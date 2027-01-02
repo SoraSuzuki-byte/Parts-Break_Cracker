@@ -7,6 +7,7 @@
 
 #pragma once
 #include "Game/Scenes/IScene.h"
+#include "TitleSlime.h"
 
 // 前方宣言
 class SceneManager;
@@ -37,6 +38,9 @@ private:
 private: 
     // ゲームコンテキスト
     GameContext& m_gameContext;
+
+	// タイトル画面のスライム
+    TitleSlime m_slime;
 
     // 選ばれているメニューオプションを保持する変数
     TitleMenuOption m_currentMenuOption = Tutorial;

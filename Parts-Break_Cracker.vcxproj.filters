@@ -66,6 +66,9 @@
     <Filter Include="Game\Boss\TankBoss">
       <UniqueIdentifier>{9a4d98c5-78ec-407d-a289-c31a0cfc1be7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Scenes\TitleScene">
+      <UniqueIdentifier>{87087057-1fc4-4f7e-911c-7d4140b794f2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <!-- ファイル -->
   <ItemGroup>
@@ -124,9 +127,6 @@
       <Filter>Game\Scenes</Filter>
     </ClCompile>
     <ClCompile Include="Game\Scenes\SceneManager.cpp">
-      <Filter>Game\Scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Scenes\TitleScene.cpp">
       <Filter>Game\Scenes</Filter>
     </ClCompile>
     <ClCompile Include="Game\Common\InputManager.cpp">
@@ -252,6 +252,12 @@
     <ClCompile Include="Game\Boss\TankBoss\Explosion.cpp">
       <Filter>Game\Boss\TankBoss</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Scenes\TitleScene\TitleScene.cpp">
+      <Filter>Game\Scenes\TitleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Scenes\TitleScene\TitleSlime.cpp">
+      <Filter>Game\Scenes\TitleScene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -271,9 +277,6 @@
       <Filter>Game\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Game\Scenes\SceneManager.h">
-      <Filter>Game\Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Scenes\TitleScene.h">
       <Filter>Game\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Game\Common\GameContext.h">
@@ -450,6 +453,12 @@
     </ClInclude>
     <ClInclude Include="Game\Boss\TankBoss\Explosion.h">
       <Filter>Game\Boss\TankBoss</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Scenes\TitleScene\TitleScene.h">
+      <Filter>Game\Scenes\TitleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Scenes\TitleScene\TitleSlime.h">
+      <Filter>Game\Scenes\TitleScene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

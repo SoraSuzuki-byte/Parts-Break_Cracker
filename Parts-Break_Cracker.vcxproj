@@ -175,7 +175,8 @@
     <ClCompile Include="Game\Scenes\ResultScene.cpp" />
     <ClCompile Include="Game\Scenes\SceneManager.cpp" />
     <ClCompile Include="Game\Scenes\SelectScene.cpp" />
-    <ClCompile Include="Game\Scenes\TitleScene.cpp" />
+    <ClCompile Include="Game\Scenes\TitleScene\TitleScene.cpp" />
+    <ClCompile Include="Game\Scenes\TitleScene\TitleSlime.cpp" />
     <ClCompile Include="Game\Scenes\TutorialScene\GlassCase.cpp" />
     <ClCompile Include="Game\Scenes\TutorialScene\SwitchDoor.cpp" />
     <ClCompile Include="Game\Scenes\TutorialScene\TutorialScene.cpp" />
@@ -240,7 +241,8 @@
     <ClInclude Include="Game\Scenes\SceneID.h" />
     <ClInclude Include="Game\Scenes\SceneManager.h" />
     <ClInclude Include="Game\Scenes\SelectScene.h" />
-    <ClInclude Include="Game\Scenes\TitleScene.h" />
+    <ClInclude Include="Game\Scenes\TitleScene\TitleScene.h" />
+    <ClInclude Include="Game\Scenes\TitleScene\TitleSlime.h" />
     <ClInclude Include="Game\Scenes\TutorialScene\GlassCase.h" />
     <ClInclude Include="Game\Scenes\TutorialScene\SwitchDoor.h" />
     <ClInclude Include="Game\Scenes\TutorialScene\TutorialScene.h" />
